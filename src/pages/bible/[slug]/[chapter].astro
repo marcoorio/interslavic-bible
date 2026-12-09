@@ -74,13 +74,20 @@ if (chapterText && book.slug === "ruth") {
         const markerStart = embedded.index!;
         const markerEnd = markerStart + embedded[0].length;
         const verseText = firstVerseText.slice(cursor, markerStart).trim();
-        if (verseText) pieces.push({ number: currentNumber, text: verseText });
+
+        if (verseText) {
+          pieces.push({ number: currentNumber, text: verseText });
+        }
+
         currentNumber = Number(embedded[1]);
         cursor = markerEnd;
       }
 
       const finalVerseText = firstVerseText.slice(cursor).trim();
-      if (finalVerseText) pieces.push({ number: currentNumber, text: finalVerseText });
+
+      if (finalVerseText) {
+        pieces.push({ number: currentNumber, text: finalVerseText });
+      }
     }
 
     for (const piece of pieces) {
@@ -88,6 +95,7 @@ if (chapterText && book.slug === "ruth") {
         paragraphs.push(currentParagraph);
         currentParagraph = [];
       }
+
       currentParagraph.push(piece.number + "|" + piece.text);
     }
   }
@@ -112,6 +120,7 @@ function formatParagraphs(sourceParagraphs: string[] | null): string[][] {
           `~${lastVerseNumber}|${trimmedParagraph.slice(1).trim()}`
         ]);
       }
+
       continue;
     }
 
@@ -144,6 +153,7 @@ function formatParagraphs(sourceParagraphs: string[] | null): string[][] {
 }
 
 const jonahFormattedParagraphs = formatParagraphs(jonahParagraphs);
+
 const ecclesiastesFormattedParagraphs =
   formatParagraphs(ecclesiastesParagraphs);
 
@@ -190,7 +200,10 @@ const verseLookup = {
         : book.name} {chapter}
     </h1>
 
-    <div class={`reading-layout ${book.slug === "ruth" ? "has-comparison" : ""}`} id="reading-layout">
+    <div
+      class={`reading-layout ${book.slug === "ruth" ? "has-comparison" : ""}`}
+      id="reading-layout"
+    >
       <section class="main-reading-panel">
         <div class="chapter-text">
           {displayedParagraphs.length > 0 ? (
@@ -200,9 +213,21 @@ const verseLookup = {
                   const [rawNumber, text] = verse.split("|");
                   const isContinuation = rawNumber.startsWith("~");
                   const number = rawNumber.replace("~", "");
+
                   return (
-                    <span class="verse" data-number={number} data-book={book.name} data-chapter={chapter} data-language="interslavic">
-                      {isContinuation ? null : <><strong class="verse-number">{number}</strong>{"\u00A0"}</>}
+                    <span
+                      class="verse"
+                      data-number={number}
+                      data-book={book.name}
+                      data-chapter={chapter}
+                      data-language="interslavic"
+                    >
+                      {isContinuation ? null : (
+                        <>
+                          <strong class="verse-number">{number}</strong>
+                          {"\u00A0"}
+                        </>
+                      )}
                       {text}{" "}
                     </span>
                   );
@@ -216,28 +241,48 @@ const verseLookup = {
       </section>
 
       {book.slug === "ruth" ? (
-        <aside class="comparison-panel" id="comparison-panel" aria-live="polite">
-          <button class="comparison-close" id="comparison-close" type="button" aria-label="Zakryti paralelny prěklad">×</button>
+        <aside
+          class="comparison-panel"
+          id="comparison-panel"
+          aria-live="polite"
+        >
+          <button
+            class="comparison-close"
+            id="comparison-close"
+            type="button"
+            aria-label="Zakryti paralelny prěklad"
+          >
+            ×
+          </button>
+
           <div class="comparison-panel-heading">
             <span class="comparison-kicker">PARALELNE PRĚKLADY</span>
             <h2 id="comparison-reference">Izberite nomer stiha</h2>
             <p>Prěklady izbranogo stiha</p>
           </div>
+
           <div id="comparison-results" class="comparison-results">
-            <div class="comparison-empty">Tu budut pojaviti se naležite prěklady izbranogo stiha</div>
+            <div class="comparison-empty">
+              Tu budut pojaviti se naležite prěklady izbranogo stiha
+            </div>
           </div>
         </aside>
       ) : null}
     </div>
+
     {book.slug === "ruth" ? (
-      <script type="application/json" id="verse-lookup" set:html={JSON.stringify(verseLookup)}></script>
+      <script
+        type="application/json"
+        id="verse-lookup"
+        set:html={JSON.stringify(verseLookup)}
+      ></script>
     ) : null}
 
     <nav class="chapter-navigation">
       {chapter > 1 ? (
         <a
           class="chapter-arrow"
-          href={`${import.meta.env.BASE_URL}bible/${book.slug}/${chapter}/`}
+          href={`${import.meta.env.BASE_URL}bible/${book.slug}/${chapter - 1}/`}
           aria-label="Prědhodna glava"
           title="Prědhodna glava"
         >
@@ -246,7 +291,7 @@ const verseLookup = {
       ) : (
         <a
           class="chapter-arrow"
-          href={`/bible/${book.slug}/`}
+          href={`${import.meta.env.BASE_URL}bible/${book.slug}/`}
           aria-label="K knigě"
           title="K knigě"
         >
@@ -257,7 +302,7 @@ const verseLookup = {
       {chapter < book.chapters ? (
         <a
           class="chapter-arrow"
-          href={`/bible/${book.slug}/${chapter + 1}/`}
+          href={`${import.meta.env.BASE_URL}bible/${book.slug}/${chapter + 1}/`}
           aria-label="Slědujuča glava"
           title="Slědujuča glava"
         >
@@ -266,7 +311,7 @@ const verseLookup = {
       ) : (
         <a
           class="chapter-arrow"
-          href={`/bible/${book.slug}/`}
+          href={`${import.meta.env.BASE_URL}bible/${book.slug}/`}
           aria-label="K knigě"
           title="K knigě"
         >
@@ -284,13 +329,29 @@ const verseLookup = {
   const comparisonResults = document.querySelector<HTMLElement>("#comparison-results");
   const comparisonPanel = document.querySelector<HTMLElement>("#comparison-panel");
   const closeComparison = document.querySelector<HTMLButtonElement>("#comparison-close");
-  const verseLookup = lookupElement ? JSON.parse(lookupElement.textContent ?? "{}") : null;
-  const chapterHeading = document.querySelector("h1")?.textContent?.trim() ?? "Руфь";
+
+  const verseLookup = lookupElement
+    ? JSON.parse(lookupElement.textContent ?? "{}")
+    : null;
+
+  const chapterHeading =
+    document.querySelector("h1")?.textContent?.trim() ?? "Руфь";
 
   function showComparison(number: string, numberElement: HTMLElement) {
-    if (!verseLookup || !comparisonReference || !comparisonResults || !comparisonPanel) return;
+    if (
+      !verseLookup ||
+      !comparisonReference ||
+      !comparisonResults ||
+      !comparisonPanel
+    ) {
+      return;
+    }
 
-    comparisonReference.textContent = `${chapterHeading.replace(/\s+\d+$/, "")} ${document.querySelector("h1")?.textContent?.match(/\d+\s*$/)?.[0]?.trim() ?? ""}:${number}`.trim();
+    comparisonReference.textContent =
+      `${chapterHeading.replace(/\s+\d+$/, "")} ${
+        document.querySelector("h1")?.textContent?.match(/\d+\s*$/)?.[0]?.trim() ?? ""
+      }:${number}`.trim();
+
     comparisonResults.replaceChildren();
 
     const translations = [
@@ -298,35 +359,43 @@ const verseLookup = {
     ];
 
     translations.forEach((translation) => {
-  const text = verseLookup[translation.key]?.[number];
-  if (!text) return;
+      const text = verseLookup[translation.key]?.[number];
 
-  const article = document.createElement("article");
-  article.className = "comparison-translation";
+      if (!text) return;
 
-  const heading = document.createElement("h3");
-  heading.setAttribute("data-no-transliterate", "");
-  heading.textContent = translation.title;
+      const article = document.createElement("article");
+      article.className = "comparison-translation";
 
-  const paragraph = document.createElement("p");
-  paragraph.setAttribute("data-no-transliterate", "");
-  paragraph.textContent = text;
+      const heading = document.createElement("h3");
+      heading.setAttribute("data-no-transliterate", "");
+      heading.textContent = translation.title;
 
-  article.append(heading, paragraph);
-  comparisonResults.append(article);
-});
+      const paragraph = document.createElement("p");
+      paragraph.setAttribute("data-no-transliterate", "");
+      paragraph.textContent = text;
+
+      article.append(heading, paragraph);
+      comparisonResults.append(article);
+    });
 
     comparisonPanel.classList.add("has-selection");
 
     if (window.matchMedia("(max-width: 800px)").matches) {
       comparisonPanel.classList.add("is-mobile-open");
+
       const verseRect = numberElement.getBoundingClientRect();
-      const panelHeight = Math.min(comparisonPanel.scrollHeight, window.innerHeight * 0.62);
+      const panelHeight = Math.min(
+        comparisonPanel.scrollHeight,
+        window.innerHeight * 0.62
+      );
+
       const preferredTop = verseRect.bottom + 8;
       const maxTop = window.innerHeight - panelHeight - 12;
       const top = Math.max(12, Math.min(preferredTop, maxTop));
+
       comparisonPanel.style.top = `${top}px`;
-      comparisonPanel.style.maxHeight = `min(62vh, ${window.innerHeight - top - 12}px)`;
+      comparisonPanel.style.maxHeight =
+        `min(62vh, ${window.innerHeight - top - 12}px)`;
     }
   }
 
@@ -338,7 +407,11 @@ const verseLookup = {
     numberElement.addEventListener("click", (event) => {
       event.preventDefault();
       event.stopPropagation();
-      showComparison(numberElement.textContent?.trim() ?? "", numberElement);
+
+      showComparison(
+        numberElement.textContent?.trim() ?? "",
+        numberElement
+      );
     });
   });
 </script>
@@ -357,7 +430,10 @@ const verseLookup = {
     gap: 38px;
   }
 
-  .main-reading-panel, .comparison-panel { min-width: 0; }
+  .main-reading-panel,
+  .comparison-panel {
+    min-width: 0;
+  }
 
   .comparison-panel {
     position: sticky;
@@ -381,15 +457,51 @@ const verseLookup = {
     cursor: pointer;
   }
 
-  .comparison-panel-heading { padding-bottom: 18px; border-bottom: 1px solid #E8DEDF; }
-  .comparison-kicker { color: #9B4653; font: 700 11px Arial, sans-serif; letter-spacing: .09em; }
-  .comparison-panel-heading h2 { margin: 10px 0 5px; color: #292526; font-size: 25px; font-weight: 700; }
-  .comparison-panel-heading p, .comparison-empty { margin: 0; color: #777174; font-size: 14px; line-height: 1.6; }
-  .comparison-translation { padding: 24px 0; }
-  .comparison-translation h3 { margin: 0 0 14px; color: #292526; font: 700 18px Arial, sans-serif; }
-  :global(.comparison-translation p) { margin: 0; color: #292526; font: 16px/1.8 Georgia, 'Times New Roman', serif; }
-  .comparison-empty { padding: 25px 0; }
+  .comparison-panel-heading {
+    padding-bottom: 18px;
+    border-bottom: 1px solid #E8DEDF;
+  }
 
+  .comparison-kicker {
+    color: #9B4653;
+    font: 700 11px Arial, sans-serif;
+    letter-spacing: .09em;
+  }
+
+  .comparison-panel-heading h2 {
+    margin: 10px 0 5px;
+    color: #292526;
+    font-size: 25px;
+    font-weight: 700;
+  }
+
+  .comparison-panel-heading p,
+  .comparison-empty {
+    margin: 0;
+    color: #777174;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .comparison-translation {
+    padding: 24px 0;
+  }
+
+  .comparison-translation h3 {
+    margin: 0 0 14px;
+    color: #292526;
+    font: 700 18px Arial, sans-serif;
+  }
+
+  :global(.comparison-translation p) {
+    margin: 0;
+    color: #292526;
+    font: 16px/1.8 Georgia, 'Times New Roman', serif;
+  }
+
+  .comparison-empty {
+    padding: 25px 0;
+  }
 
   .home-link {
     display: inline-block;
@@ -416,7 +528,9 @@ const verseLookup = {
     text-indent: 1.5em;
   }
 
-  .verse { border-radius: 2px; }
+  .verse {
+    border-radius: 2px;
+  }
 
   .verse-number {
     font-family: Arial, Helvetica, sans-serif;
@@ -427,7 +541,8 @@ const verseLookup = {
     padding: 0 2px;
   }
 
-  .verse-number:hover, .verse-number:focus-visible {
+  .verse-number:hover,
+  .verse-number:focus-visible {
     background: #F3E5E7;
     outline: none;
   }
@@ -475,9 +590,12 @@ const verseLookup = {
     background: #783540;
   }
 
-
   @media (max-width: 800px) {
-    .reading-layout.has-comparison { grid-template-columns: 1fr; gap: 28px; }
+    .reading-layout.has-comparison {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
     .comparison-panel {
       display: none;
       position: fixed;
@@ -494,7 +612,11 @@ const verseLookup = {
       background: #FFFFFF;
       box-shadow: 0 12px 40px rgba(41, 37, 38, 0.22);
     }
-    .comparison-panel.is-mobile-open { display: block; }
+
+    .comparison-panel.is-mobile-open {
+      display: block;
+    }
+
     .comparison-close {
       display: block;
       position: absolute;
@@ -503,7 +625,10 @@ const verseLookup = {
       width: 36px;
       height: 36px;
     }
-    .comparison-panel-heading { padding-right: 36px; }
+
+    .comparison-panel-heading {
+      padding-right: 36px;
+    }
   }
 
   @media (max-width: 600px) {
@@ -520,4 +645,3 @@ const verseLookup = {
     }
   }
 </style>
-

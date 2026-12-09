@@ -1,15 +1,16 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { oldTestament, newTestament }
-from "../data/books.js";
-
+import { oldTestament, newTestament } from "../data/books.js";
 ---
 
 <BaseLayout
   title="Svečeno Pismo — Medžuslovjanska Biblija"
   description="Biblija na medžuslovjanskom jezyku."
 >
-  <section class="hero">
+  <section
+    class="hero"
+    style={`--hero-image: url("${import.meta.env.BASE_URL}images/hero-bible.jpg")`}
+  >
     <div class="container hero-content">
       <h1>
         Svečeno Pismo
@@ -72,7 +73,7 @@ from "../data/books.js";
       >
         {oldTestament.map((book) => (
           <a
-            href={`/bible/${book.slug}/`}
+            href={`${import.meta.env.BASE_URL}bible/${book.slug}/`}
             class={`book-tile book-${book.tone}`}
             title={book.name}
             aria-label={book.name}
@@ -92,7 +93,7 @@ from "../data/books.js";
       >
         {newTestament.map((book) => (
           <a
-            href={`/bible/${book.slug}/`}
+            href={`${import.meta.env.BASE_URL}bible/${book.slug}/`}
             class={`book-tile book-${book.tone}`}
             title={book.name}
             aria-label={book.name}
@@ -136,7 +137,7 @@ from "../data/books.js";
     min-height: 560px;
     display: flex;
     align-items: center;
-    background-image: url("/images/hero-bible.jpg");
+    background-image: var(--hero-image);
     background-size: cover;
     background-position: center 58%;
     overflow: hidden;
@@ -300,49 +301,49 @@ from "../data/books.js";
 
   /* Плитки библейских книг */
 
-.books-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 240px));
-  justify-content: center;
-  gap: 5px;
-  max-width: 900px;
-  margin: 0 auto;
-}
+  .books-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 240px));
+    justify-content: center;
+    gap: 5px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
 
-.books-grid[hidden] {
-  display: none;
-}
+  .books-grid[hidden] {
+    display: none;
+  }
 
-.book-tile {
-  min-width: 0;
-  height: 64px;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  padding: 8px 18px;
-  border-radius: 7;
-  box-shadow: 0 2px 5 px rgba(41, 37, 38, 0.12);
-  color: #FFFFFF;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 15px;
-  font-weight: 600;
-  text-align: left;
-  text-decoration: none;
-  transition: filter 0.2s ease, transform 0.2s ease;
-}
+  .book-tile {
+    min-width: 0;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 8px 18px;
+    border-radius: 7px;
+    box-shadow: 0 2px 5px rgba(41, 37, 38, 0.12);
+    color: #FFFFFF;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: left;
+    text-decoration: none;
+    transition: filter 0.2s ease, transform 0.2s ease;
+  }
 
-.book-tile:hover {
-  filter: brightness(1.12);
-  transform: translateY(-2px);
-}
+  .book-tile:hover {
+    filter: brightness(1.12);
+    transform: translateY(-2px);
+  }
 
-.book-short {
-  display: none;
-}
+  .book-short {
+    display: none;
+  }
 
-.book-name {
-  display: block;
-}
+  .book-name {
+    display: block;
+  }
 
   /* Пыльно-бордовая палитра */
 
@@ -407,29 +408,27 @@ from "../data/books.js";
     }
 
     .books-grid {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 5px;
-}
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 5px;
+    }
 
-.book-tile {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1 / 1;
-  padding: 2px;
-  border-radius: 0;
-  font-size: clamp(10px, 3vw, 14px);
-  justify-content: center;
-  text-align: center;
-  padding-left: 4px;
-  padding-right: 4px;
-}
+    .book-tile {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      padding: 2px 4px;
+      border-radius: 7px;
+      font-size: clamp(10px, 3vw, 14px);
+      justify-content: center;
+      text-align: center;
+    }
 
-.book-name {
-  display: none;
-}
+    .book-name {
+      display: none;
+    }
 
-.book-short {
-  display: block;
-}
+    .book-short {
+      display: block;
+    }
   }
 </style>

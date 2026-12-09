@@ -48,7 +48,7 @@ const chapters = Array.from(
       {previousBook ? (
         <a
           class="pagination-arrow"
-          href={`/bible/${previousBook.slug}/`}
+          href={`${import.meta.env.BASE_URL}bible/${previousBook.slug}/`}
           aria-label="Предыдущая книга"
           title="Предыдущая книга"
         >
@@ -59,7 +59,7 @@ const chapters = Array.from(
       {nextBook ? (
         <a
           class="pagination-arrow"
-          href={`/bible/${nextBook.slug}/`}
+          href={`${import.meta.env.BASE_URL}bible/${nextBook.slug}/`}
           aria-label="Следующая книга"
           title="Следующая книга"
         >
@@ -112,7 +112,7 @@ const chapters = Array.from(
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 7;
+    border-radius: 7px;
     box-shadow: 0 2px 5px rgba(41, 37, 38, 0.12);
     background-color: #9B4653;
     color: #FFFFFF;
