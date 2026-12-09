@@ -1,0 +1,511 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Svečeno Pismo — Medžuslovjanska Biblija",
+  description = "Medžuslovjansky biblijsky projekt."
+} = Astro.props;
+
+const isHomePage = Astro.url.pathname === "/";
+---
+
+<!doctype html>
+<html lang="isvru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+
+  <body class={isHomePage ? "home-page" : ""}>
+    <header class={isHomePage ? "site-header site-header-home" : "site-header"}>
+      <div class="header-inner">
+        <a href="/" class="logo">
+          <span class="logo-title">Svečeno Pismo</span>
+          <span class="logo-subtitle">Medžuslovjanska Biblija</span>
+        </a>
+
+        <nav class="nav" aria-label="Основная навигация">
+          <a href="/bible" class="nav-link">Biblija</a>
+          <a href="/dictionary" class="nav-link">Slovnik</a>
+          <a href="/articles" class="nav-link">Članky</a>
+          <a href="/about" class="nav-link">O projektu</a>
+        </nav>
+
+        <div class="script-switch">
+          <button
+            type="button"
+            class="script-option"
+            id="script-cyr"
+            aria-label="Кириллица"
+          >Кир</button>
+
+          <span class="script-separator">·</span>
+
+          <button
+            type="button"
+            class="script-option"
+            id="script-lat"
+            aria-label="Латиница"
+          >Лат</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>Svečeno Pismo · Medžuslovjanska Biblija</p>
+      </div>
+    </footer>
+
+    <script is:inline>
+  (() => {
+    const cyrToLat = {
+      "А": "A", "а": "a",
+      "Б": "B", "б": "b",
+      "В": "V", "в": "v",
+      "Г": "G", "г": "g",
+      "Д": "D", "д": "d",
+      "Дж": "Dž", "дж": "dž",
+      "Е": "E", "е": "e",
+      "Є": "Ě", "є": "ě",
+      "Ж": "Ž", "ж": "ž",
+      "З": "Z", "з": "z",
+      "И": "I", "и": "i",
+      "Ј": "J", "ј": "j",
+      "К": "K", "к": "k",
+      "Л": "L", "л": "l",
+      "Љ": "Lj", "љ": "lj",
+      "М": "M", "м": "m",
+      "Н": "N", "н": "n",
+      "Њ": "Nj", "њ": "nj",
+      "О": "O", "о": "o",
+      "П": "P", "п": "p",
+      "Р": "R", "р": "r",
+      "С": "S", "с": "s",
+      "Т": "T", "т": "t",
+      "У": "U", "у": "u",
+      "Ф": "F", "ф": "f",
+      "Х": "H", "х": "h",
+      "Ц": "C", "ц": "c",
+      "Ч": "Č", "ч": "č",
+      "Ш": "Š", "ш": "š",
+      "Ы": "Y", "ы": "y"
+    };
+
+    const latToCyr = {};
+
+    for (const [cyr, lat] of Object.entries(cyrToLat)) {
+      latToCyr[lat] = cyr;
+    }
+
+    const latinKeys = [
+      "DŽ", "Dž", "dž",
+      "LJ", "Lj", "lj",
+      "NJ", "Nj", "nj",
+      ...Object.keys(latToCyr).filter(key => key.length === 1)
+    ].sort((a, b) => b.length - a.length);
+
+    const latinPattern = new RegExp(
+      latinKeys
+        .map(key => key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+        .join("|"),
+      "g"
+    );
+
+    function toLatin(text) {
+      return text.replace(/[А-Яа-яЁёЄєЉљЊњЏџ]/g, char => {
+        return cyrToLat[char] ?? char;
+      });
+    }
+
+    function toCyrillic(text) {
+      return text.replace(latinPattern, match => {
+        return latToCyr[match] ?? match;
+      });
+    }
+
+    const storageKey = "interslavic-script";
+    let currentScript = "lat";
+
+    try {
+      currentScript = localStorage.getItem(storageKey) || "lat";
+    } catch {}
+
+    // Собираем текстовые узлы страницы только один раз.
+    const textNodes = [];
+
+    const walker = document.createTreeWalker(
+      document.body,
+      NodeFilter.SHOW_TEXT
+    );
+
+    let node;
+
+    while ((node = walker.nextNode())) {
+      const parent = node.parentElement;
+
+      if (!parent) continue;
+
+      if (
+        parent.closest(
+          "script, style, noscript, textarea, input, select, option, [data-no-transliterate]"
+        )
+      ) {
+        continue;
+      }
+
+      textNodes.push({
+        node,
+        original: node.nodeValue
+      });
+    }
+
+    // Переключаем письменность без повторного обхода страницы.
+    function processPage() {
+      for (const item of textNodes) {
+        item.node.nodeValue = currentScript === "lat"
+          ? toLatin(item.original)
+          : toCyrillic(item.original);
+      }
+    }
+
+    function updateButtons() {
+      const cyrButton = document.getElementById("script-cyr");
+      const latButton = document.getElementById("script-lat");
+
+      if (!cyrButton || !latButton) return;
+
+      cyrButton.classList.toggle("active", currentScript === "cyr");
+      latButton.classList.toggle("active", currentScript === "lat");
+
+      cyrButton.setAttribute(
+        "aria-pressed",
+        String(currentScript === "cyr")
+      );
+
+      latButton.setAttribute(
+        "aria-pressed",
+        String(currentScript === "lat")
+      );
+    }
+
+    function setScript(script) {
+      currentScript = script;
+
+      try {
+        localStorage.setItem(storageKey, script);
+      } catch {}
+
+      processPage();
+      updateButtons();
+    }
+
+    document.getElementById("script-cyr").addEventListener("click", () => {
+      setScript("cyr");
+    });
+
+    document.getElementById("script-lat").addEventListener("click", () => {
+      setScript("lat");
+    });
+
+    processPage();
+    updateButtons();
+  })();
+</script>
+<script is:inline>
+  (() => {
+    const header = document.querySelector(".site-header");
+    if (!header) return;
+
+    let previousScroll = window.scrollY;
+
+    window.addEventListener("scroll", () => {
+      const currentScroll = window.scrollY;
+
+      if (currentScroll <= 30) {
+  header.style.setProperty("transform", "translateY(0)", "important");
+  header.classList.remove("scrolled-up");
+} else if (currentScroll > previousScroll) {
+  header.style.setProperty("transform", "translateY(-110%)", "important");
+  header.classList.remove("scrolled-up");
+} else if (currentScroll < previousScroll) {
+  header.style.setProperty("transform", "translateY(0)", "important");
+  header.classList.add("scrolled-up");
+}
+
+      previousScroll = currentScroll;
+    }, { passive: true });
+  })();
+</script>
+  </body>
+</html>
+
+<style is:global>
+  /* ОСНОВНАЯ ШАПКА */
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    width: 100%;
+    min-height: 88px;
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--color-border);
+    transform: translateY(0);
+    transition: transform 0.3s ease;
+    will-change: transform;
+  }
+
+  body:not(.home-page) {
+    padding-top: 88px;
+  }
+
+  .header-inner {
+    max-width: var(--container-width);
+    min-height: 88px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+  }
+
+  /* ЛОГОТИП */
+
+  .logo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    text-decoration: none;
+    color: var(--color-text);
+    flex-shrink: 0;
+  }
+
+  .logo-title {
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .logo-subtitle {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+    color: var(--color-text-muted);
+  }
+
+  /* НАВИГАЦИЯ */
+
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 28px;
+  }
+
+  .nav-link {
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--color-text);
+    transition: opacity 0.2s ease;
+  }
+
+  .nav-link:hover {
+    opacity: 0.7;
+  }
+
+  /* ПЕРЕКЛЮЧАТЕЛЬ ПИСЬМЕННОСТИ */
+
+  .script-switch {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .script-option {
+    padding: 4px 0;
+    border: none;
+    background: transparent;
+    color: var(--color-text-muted);
+    opacity: 0.45;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+  }
+
+  .script-option.active {
+    color: var(--color-text);
+    opacity: 1;
+    font-weight: 600;
+  }
+
+  .script-separator {
+    color: var(--color-text-muted);
+    opacity: 0.5;
+    font-size: 13px;
+  }
+
+  /* ШАПКА ГЛАВНОЙ СТРАНИЦЫ */
+
+  body.home-page .site-header-home {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    width: 100%;
+    min-height: 110px;
+    background: transparent;
+    border-bottom: none;
+    isolation: isolate;
+    color: #FFFFFF;
+  }
+
+  body.home-page .site-header-home::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(35, 30, 23, 0.28) 0%,
+    rgba(35, 30, 23, 0.28) 65%,
+    rgba(35, 30, 23, 0.20) 82%,
+    transparent 100%
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 65%,
+    rgba(0, 0, 0, 0.7) 85%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 65%,
+    rgba(0, 0, 0, 0.7) 85%,
+    transparent 100%
+  );
+}
+
+body.home-page .site-header-home.scrolled-up::before {
+  opacity: 1;
+}
+
+  body.home-page .site-header-home .header-inner {
+    position: relative;
+    z-index: 1;
+    min-height: 110px;
+  }
+
+  body.home-page .site-header-home,
+  body.home-page .site-header-home * {
+    color: #FFFFFF !important;
+  }
+
+  body.home-page .site-header-home .script-option {
+    opacity: 0.45;
+  }
+
+  body.home-page .site-header-home .script-option.active {
+    opacity: 1;
+    font-weight: 600;
+  }
+
+  body.home-page .site-header-home a:hover {
+    opacity: 0.75;
+  }
+
+  /* ПОДВАЛ */
+
+  .site-footer {
+    padding: 40px 24px;
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .footer-inner {
+    max-width: var(--container-width);
+    margin: 0 auto;
+  }
+
+  .footer-inner p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--color-text-muted);
+  }
+
+  /* МОБИЛЬНАЯ ВЕРСИЯ */
+
+  @media (max-width: 650px) {
+    .site-header {
+      min-height: 72px;
+    }
+
+    .header-inner {
+      min-height: 72px;
+      padding: 14px 16px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .logo-title {
+      font-size: 19px;
+    }
+
+    .nav {
+      width: 100%;
+      justify-content: flex-start;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      font-size: 13px;
+    }
+
+    .script-switch {
+      margin-left: auto;
+    }
+
+    body.home-page .site-header-home {
+      min-height: 120px;
+    }
+
+    body.home-page .site-header-home .header-inner {
+      min-height: 120px;
+    }
+
+    body:not(.home-page) {
+      padding-top: 72px;
+    }
+  }
+</style>

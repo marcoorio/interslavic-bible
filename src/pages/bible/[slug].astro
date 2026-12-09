@@ -1,0 +1,218 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { allBooks } from "../../data/books.js";
+
+export function getStaticPaths() {
+  return allBooks.map((book, index) => ({
+    params: { slug: book.slug },
+    props: {
+      book,
+      previousBook: allBooks[index - 1] ?? null,
+      nextBook: allBooks[index + 1] ?? null
+    }
+  }));
+}
+
+const { book, previousBook, nextBook } = Astro.props;
+
+const chapters = Array.from(
+  { length: book.chapters },
+  (_, index) => index + 1
+);
+---
+
+<BaseLayout
+  title={book.pageTitle ?? `Книга ${book.name}`}
+  description={`${book.pageTitle ?? book.name} на межславянском языке`}
+>
+  <main class="book-page">
+
+    <header class="book-heading">
+      <a class="home-link" href="/">Na glavnu</a>
+      <h1>{book.pageTitle ?? `Книга ${book.name}`}</h1>
+    </header>
+
+    <nav class="chapter-grid" aria-label={`Главы книги ${book.name}`}>
+      {chapters.map((chapter) => (
+        <a
+          class="chapter-tile"
+          href={`/bible/${book.slug}/${chapter}/`}
+          aria-label={`Глава ${chapter}`}
+        >
+          {chapter}
+        </a>
+      ))}
+    </nav>
+
+    <nav class="book-pagination" aria-label="Переход между книгами">
+      {previousBook ? (
+        <a
+          class="pagination-arrow"
+          href={`/bible/${previousBook.slug}/`}
+          aria-label="Предыдущая книга"
+          title="Предыдущая книга"
+        >
+          <span>⭠</span>
+        </a>
+      ) : <span class="pagination-spacer" />}
+
+      {nextBook ? (
+        <a
+          class="pagination-arrow"
+          href={`/bible/${nextBook.slug}/`}
+          aria-label="Следующая книга"
+          title="Следующая книга"
+        >
+          <span>⭢</span>
+        </a>
+      ) : <span class="pagination-spacer" />}
+    </nav>
+
+  </main>
+</BaseLayout>
+
+<style>
+  .book-page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 70px 24px 100px;
+  }
+
+  .book-heading {
+    margin-bottom: 35px;
+  }
+
+  .home-link {
+    display: inline-block;
+    margin-bottom: 22px;
+    color: #9B4653;
+    text-decoration: none;
+    font-size: 15px;
+  }
+
+  .home-link:hover {
+    text-decoration: underline;
+  }
+
+  .book-heading h1 {
+    margin: 0;
+    font-size: 36px;
+    font-weight: 700;
+  }
+
+  .chapter-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 64px);
+    gap: 5px;
+  }
+
+  .chapter-tile {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7;
+    box-shadow: 0 2px 5px rgba(41, 37, 38, 0.12);
+    background-color: #9B4653;
+    color: #FFFFFF;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    transition: filter 0.2s ease, transform 0.2s ease;
+  }
+
+  .chapter-tile:hover {
+    filter: brightness(1.12);
+    transform: translateY(-2px);
+  }
+
+  .chapter-tile:active {
+    transform: translateY(0);
+  }
+
+  .book-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 60px;
+  }
+
+  .pagination-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 7px;
+    box-shadow: 0 2px 5px rgba(41, 37, 38, 0.12);
+    padding: 0;
+    background: #9B4653;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 36px;
+    line-height: 1;
+    transition: background 0.2s ease;
+  }
+
+  .pagination-arrow span {
+    display: inline-block;
+    transition: transform 0.2s ease;
+  }
+
+  .pagination-arrow:first-child:hover span {
+    transform: translateX(-5px);
+  }
+
+  .pagination-arrow:last-child:hover span {
+    transform: translateX(5px);
+  }
+
+  .pagination-arrow:hover {
+    background: #783540;
+  }
+
+  .pagination-spacer {
+    width: 52px;
+    height: 52px;
+  }
+
+  @media (max-width: 600px) {
+    .book-page {
+      padding: 45px 16px 70px;
+    }
+
+    .book-heading h1 {
+      font-size: 28px;
+    }
+
+    .chapter-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 3px;
+      width: 100%;
+    }
+
+    .chapter-tile {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1;
+      font-size: 18px;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .chapter-grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 350px) {
+    .chapter-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>

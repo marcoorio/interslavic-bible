@@ -1,0 +1,435 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { oldTestament, newTestament }
+from "../data/books.js";
+
+---
+
+<BaseLayout
+  title="Svečeno Pismo — Medžuslovjanska Biblija"
+  description="Biblija na medžuslovjanskom jezyku."
+>
+  <section class="hero">
+    <div class="container hero-content">
+      <h1>
+        Svečeno Pismo
+        <span>na medžuslovjanskom</span>
+      </h1>
+      <p>
+        Čitajte, studiujte i odkryvajte za sebe
+        Svečeno Pismo na medžuslovjanskom jezyku.
+      </p>
+      <a href="#bible-library" class="hero-button">
+        Čitajte Bibliju
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+    <a
+      class="photo-credit"
+      href="https://www.magnific.com/"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span data-no-transliterate>Illustration by Magnific</span>
+    </a>
+  </section>
+
+  <section class="bible-section" id="bible-library">
+    <div class="container">
+      <span class="section-label">BIBLIOTEKA</span>
+      <h2 class="bible-heading">Svečeno Pismo</h2>
+
+      <div class="testament-tabs" role="tablist" aria-label="Izbor zakona">
+        <button
+          class="testament-tab active"
+          id="old-tab"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="old-books"
+          data-testament="old"
+        >
+          Stary Zakon
+        </button>
+        <button
+          class="testament-tab"
+          id="new-tab"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="new-books"
+          data-testament="new"
+        >
+          Novy Zakon
+        </button>
+      </div>
+
+      <div
+        class="books-grid"
+        id="old-books"
+        role="tabpanel"
+        aria-labelledby="old-tab"
+      >
+        {oldTestament.map((book) => (
+          <a
+            href={`/bible/${book.slug}/`}
+            class={`book-tile book-${book.tone}`}
+            title={book.name}
+            aria-label={book.name}
+          >
+            <span class="book-name">{book.name}</span>
+            <span class="book-short">{book.short}</span>
+          </a>
+        ))}
+      </div>
+
+      <div
+        class="books-grid"
+        id="new-books"
+        role="tabpanel"
+        aria-labelledby="new-tab"
+        hidden
+      >
+        {newTestament.map((book) => (
+          <a
+            href={`/bible/${book.slug}/`}
+            class={`book-tile book-${book.tone}`}
+            title={book.name}
+            aria-label={book.name}
+          >
+            <span class="book-name">{book.name}</span>
+            <span class="book-short">{book.short}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>(".testament-tab");
+  const oldBooks = document.querySelector<HTMLElement>("#old-books");
+  const newBooks = document.querySelector<HTMLElement>("#new-books");
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const showOld = tab.dataset.testament === "old";
+
+      oldBooks?.toggleAttribute("hidden", !showOld);
+      newBooks?.toggleAttribute("hidden", showOld);
+
+      tabs.forEach((item) => {
+        const isActive = item === tab;
+        item.classList.toggle("active", isActive);
+        item.setAttribute("aria-selected", String(isActive));
+      });
+    });
+  });
+</script>
+
+<style>
+  /* Главный экран — исходное оформление */
+
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: 560px;
+    display: flex;
+    align-items: center;
+    background-image: url("/images/hero-bible.jpg");
+    background-size: cover;
+    background-position: center 58%;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(15, 18, 24, 0.82) 0%,
+      rgba(15, 18, 24, 0.55) 55%,
+      rgba(15, 18, 24, 0.15) 100%
+    );
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+
+  .hero-label {
+    display: block;
+    margin-bottom: 24px;
+    color: #E5B7BD;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  .hero h1 {
+    max-width: 850px;
+    margin-bottom: 24px;
+    color: #FFFFFF;
+    font-size: clamp(38px, 6vw, 68px);
+    letter-spacing: -2px;
+  }
+
+  .hero h1 span {
+    display: block;
+    color: #E5B7BD;
+  }
+
+  .hero p {
+    max-width: 480px;
+    margin-bottom: 32px;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 17px;
+  }
+
+  .hero-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding: 14px 22px;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 6px;
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.08);
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.25s ease;
+  }
+
+  .hero-button span {
+    font-size: 19px;
+    transition: transform 0.25s ease;
+  }
+
+  .hero-button:hover {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: #FFFFFF;
+  }
+
+  .hero-button:hover span {
+    transform: translateX(4px);
+  }
+
+  .photo-credit {
+    position: absolute;
+    right: 32px;
+    bottom: 20px;
+    z-index: 2;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 12px;
+    transition: color 0.2s ease;
+  }
+
+  .photo-credit:hover {
+    color: rgba(255, 255, 255, 0.95);
+  }
+
+  /* Каталог Библии */
+
+  .bible-section {
+    min-height: 600px;
+    padding: 75px 0 90px;
+    background: linear-gradient(to bottom, #FFFFFF 0px, #F8F6F5 150px);
+    scroll-margin-top: 25px;
+  }
+
+  .section-label {
+    display: block;
+    margin-bottom: 18px;
+    color: var(--color-primary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-align: center;
+  }
+
+  .bible-heading {
+    margin-bottom: 38px;
+    color: var(--color-text);
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-size: clamp(32px, 4vw, 44px);
+    font-weight: 400;
+    text-align: center;
+  }
+
+  /* Вкладки Заветов */
+
+  .testament-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 38px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .testament-tab {
+    position: relative;
+    padding: 14px 28px;
+    border: none;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -1px;
+    color: var(--color-text-muted);
+    background: transparent;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .testament-tab:hover,
+  .testament-tab.active {
+    color: var(--color-primary);
+  }
+
+  .testament-tab.active {
+    border-bottom-color: var(--color-primary);
+  }
+
+  /* Плитки библейских книг */
+
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 240px));
+  justify-content: center;
+  gap: 5px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.books-grid[hidden] {
+  display: none;
+}
+
+.book-tile {
+  min-width: 0;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 8px 18px;
+  border-radius: 7;
+  box-shadow: 0 2px 5 px rgba(41, 37, 38, 0.12);
+  color: #FFFFFF;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.book-tile:hover {
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+}
+
+.book-short {
+  display: none;
+}
+
+.book-name {
+  display: block;
+}
+
+  /* Пыльно-бордовая палитра */
+
+  .book-dark {
+    background-color: #783540;
+  }
+
+  .book-medium {
+    background-color: #9B4653;
+  }
+
+  .book-light {
+    background-color: #B97880;
+  }
+
+  /* Плавная прокрутка */
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Мобильная версия */
+
+  @media (max-width: 700px) {
+    .hero {
+      min-height: 520px;
+      background-position: 55% center;
+    }
+
+    .hero-content {
+      padding-top: 180px;
+      padding-bottom: 70px;
+    }
+
+    .hero h1 {
+      letter-spacing: -1px;
+    }
+
+    .photo-credit {
+      right: 16px;
+      bottom: 14px;
+      font-size: 11px;
+    }
+
+    .bible-section {
+      padding: 55px 0 65px;
+    }
+
+    .bible-heading {
+      margin-bottom: 28px;
+    }
+
+    .testament-tabs {
+      gap: 0;
+      margin-bottom: 25px;
+    }
+
+    .testament-tab {
+      flex: 1;
+      padding: 14px 8px;
+      font-size: 12px;
+    }
+
+    .books-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.book-tile {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  padding: 2px;
+  border-radius: 0;
+  font-size: clamp(10px, 3vw, 14px);
+  justify-content: center;
+  text-align: center;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+.book-name {
+  display: none;
+}
+
+.book-short {
+  display: block;
+}
+  }
+</style>

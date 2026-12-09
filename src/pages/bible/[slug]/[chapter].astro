@@ -1,0 +1,523 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { allBooks } from "../../../data/books.js";
+
+import { ruth } from "../../../data/chapters/ruth.js";
+import { ruthSynodal } from "../../../data/chapters/ruth-synodal.js";
+import { jonah } from "../../../data/chapters/jonah.js";
+import { ecclesiastes } from "../../../data/chapters/ecclesiastes.js";
+
+export function getStaticPaths() {
+  return allBooks.flatMap((book) =>
+    Array.from({ length: book.chapters }, (_, index) => ({
+      params: {
+        slug: book.slug,
+        chapter: String(index + 1)
+      },
+      props: {
+        book,
+        chapter: index + 1
+      }
+    }))
+  );
+}
+
+const { book, chapter } = Astro.props;
+
+const chapterText: string | null =
+  book.slug === "ruth"
+    ? ruth[Number(chapter)] ?? null
+    : null;
+
+const jonahParagraphs: string[] | null =
+  book.slug === "jonah"
+    ? jonah[Number(chapter) as keyof typeof jonah] ?? null
+    : null;
+
+const ecclesiastesParagraphs: string[] | null =
+  book.slug === "ecclesiastes"
+    ? ecclesiastes[Number(chapter) as keyof typeof ecclesiastes] ?? null
+    : null;
+
+const paragraphStarts: Record<number, number[]> = {
+  1: [1, 3, 7, 11, 14, 19],
+  2: [1, 5, 8, 10, 14, 17, 19],
+  3: [1, 5, 14],
+  4: [1, 7, 11, 13, 18]
+};
+
+const paragraphs: string[][] = [];
+
+if (chapterText && book.slug === "ruth") {
+  const starts =
+    paragraphStarts[Number(chapter) as keyof typeof paragraphStarts] ?? [];
+
+  const lines = chapterText.trim().split("\n");
+  let currentParagraph: string[] = [];
+
+  for (const line of lines) {
+    const match = line.match(/^\s*(\d+)\s+(.+)$/);
+    if (!match) continue;
+
+    const firstVerseNumber = Number(match[1]);
+    const firstVerseText = match[2];
+    const embeddedVerses = [...firstVerseText.matchAll(/(?<=[.!?»”])\s+(\d{1,2})\s+/g)];
+    const pieces: { number: number; text: string }[] = [];
+
+    if (embeddedVerses.length === 0) {
+      pieces.push({ number: firstVerseNumber, text: firstVerseText });
+    } else {
+      let currentNumber = firstVerseNumber;
+      let cursor = 0;
+
+      for (const embedded of embeddedVerses) {
+        const markerStart = embedded.index!;
+        const markerEnd = markerStart + embedded[0].length;
+        const verseText = firstVerseText.slice(cursor, markerStart).trim();
+        if (verseText) pieces.push({ number: currentNumber, text: verseText });
+        currentNumber = Number(embedded[1]);
+        cursor = markerEnd;
+      }
+
+      const finalVerseText = firstVerseText.slice(cursor).trim();
+      if (finalVerseText) pieces.push({ number: currentNumber, text: finalVerseText });
+    }
+
+    for (const piece of pieces) {
+      if (starts.includes(piece.number) && currentParagraph.length > 0) {
+        paragraphs.push(currentParagraph);
+        currentParagraph = [];
+      }
+      currentParagraph.push(piece.number + "|" + piece.text);
+    }
+  }
+
+  if (currentParagraph.length > 0) {
+    paragraphs.push(currentParagraph);
+  }
+}
+
+function formatParagraphs(sourceParagraphs: string[] | null): string[][] {
+  const formattedParagraphs: string[][] = [];
+  let lastVerseNumber = "";
+
+  if (!sourceParagraphs) return formattedParagraphs;
+
+  for (const paragraph of sourceParagraphs) {
+    const trimmedParagraph = paragraph.trim();
+
+    if (trimmedParagraph.startsWith("~")) {
+      if (lastVerseNumber) {
+        formattedParagraphs.push([
+          `~${lastVerseNumber}|${trimmedParagraph.slice(1).trim()}`
+        ]);
+      }
+      continue;
+    }
+
+    const matches = [...paragraph.matchAll(/(?:^|\s)(\d{1,2})[.)]?\s+/g)];
+    const verses: string[] = [];
+
+    for (let i = 0; i < matches.length; i++) {
+      const match = matches[i];
+      const verseNumber = Number(match[1]);
+      const start = match.index! + match[0].length;
+      const end =
+        i + 1 < matches.length
+          ? matches[i + 1].index!
+          : paragraph.length;
+
+      const verseText = paragraph.slice(start, end).trim();
+
+      if (verseText) {
+        verses.push(`${verseNumber}|${verseText}`);
+        lastVerseNumber = String(verseNumber);
+      }
+    }
+
+    if (verses.length > 0) {
+      formattedParagraphs.push(verses);
+    }
+  }
+
+  return formattedParagraphs;
+}
+
+const jonahFormattedParagraphs = formatParagraphs(jonahParagraphs);
+const ecclesiastesFormattedParagraphs =
+  formatParagraphs(ecclesiastesParagraphs);
+
+const displayedParagraphs =
+  book.slug === "ruth"
+    ? paragraphs
+    : book.slug === "jonah"
+      ? jonahFormattedParagraphs
+      : book.slug === "ecclesiastes"
+        ? ecclesiastesFormattedParagraphs
+        : [];
+
+const synodalParagraphs: string[][] =
+  book.slug === "ruth"
+    ? formatParagraphs(ruthSynodal[Number(chapter) as keyof typeof ruthSynodal] ?? null)
+    : [];
+
+const verseLookup = {
+  interslavic: Object.fromEntries(
+    displayedParagraphs.flat().map((item) => {
+      const [rawNumber, ...parts] = item.split("|");
+      return [rawNumber.replace("~", ""), parts.join("|")];
+    })
+  ),
+  synodal: Object.fromEntries(
+    synodalParagraphs.flat().map((item) => {
+      const [rawNumber, ...parts] = item.split("|");
+      return [rawNumber.replace("~", ""), parts.join("|")];
+    })
+  )
+};
+---
+
+<BaseLayout
+  title={`${book.name ?? `Kniga ${book.name}`} — glava ${chapter}`}
+  description={`${book.name ?? `Kniga ${book.name}`}, glava ${chapter}`}
+>
+  <main class="chapter-page">
+    <a class="home-link" href="/">Na glavnu</a>
+
+    <h1>
+      {book.name
+        ? book.name.replace(/^Kniga\s+/, "")
+        : book.name} {chapter}
+    </h1>
+
+    <div class={`reading-layout ${book.slug === "ruth" ? "has-comparison" : ""}`} id="reading-layout">
+      <section class="main-reading-panel">
+        <div class="chapter-text">
+          {displayedParagraphs.length > 0 ? (
+            displayedParagraphs.map((paragraph) => (
+              <p>
+                {paragraph.map((verse) => {
+                  const [rawNumber, text] = verse.split("|");
+                  const isContinuation = rawNumber.startsWith("~");
+                  const number = rawNumber.replace("~", "");
+                  return (
+                    <span class="verse" data-number={number} data-book={book.name} data-chapter={chapter} data-language="interslavic">
+                      {isContinuation ? null : <><strong class="verse-number">{number}</strong>{"\u00A0"}</>}
+                      {text}{" "}
+                    </span>
+                  );
+                })}
+              </p>
+            ))
+          ) : (
+            <p>Tuta glava ješče ne jest prěloženoju</p>
+          )}
+        </div>
+      </section>
+
+      {book.slug === "ruth" ? (
+        <aside class="comparison-panel" id="comparison-panel" aria-live="polite">
+          <button class="comparison-close" id="comparison-close" type="button" aria-label="Zakryti paralelny prěklad">×</button>
+          <div class="comparison-panel-heading">
+            <span class="comparison-kicker">PARALELNE PRĚKLADY</span>
+            <h2 id="comparison-reference">Izberite nomer stiha</h2>
+            <p>Prěklady izbranogo stiha</p>
+          </div>
+          <div id="comparison-results" class="comparison-results">
+            <div class="comparison-empty">Tu budut pojaviti se naležite prěklady izbranogo stiha</div>
+          </div>
+        </aside>
+      ) : null}
+    </div>
+    {book.slug === "ruth" ? (
+      <script type="application/json" id="verse-lookup" set:html={JSON.stringify(verseLookup)}></script>
+    ) : null}
+
+    <nav class="chapter-navigation">
+      {chapter > 1 ? (
+        <a
+          class="chapter-arrow"
+          href={`/bible/${book.slug}/${chapter - 1}/`}
+          aria-label="Prědhodna glava"
+          title="Prědhodna glava"
+        >
+          <span>⭠</span>
+        </a>
+      ) : (
+        <a
+          class="chapter-arrow"
+          href={`/bible/${book.slug}/`}
+          aria-label="K knigě"
+          title="K knigě"
+        >
+          <span>⭰</span>
+        </a>
+      )}
+
+      {chapter < book.chapters ? (
+        <a
+          class="chapter-arrow"
+          href={`/bible/${book.slug}/${chapter + 1}/`}
+          aria-label="Slědujuča glava"
+          title="Slědujuča glava"
+        >
+          <span>⭢</span>
+        </a>
+      ) : (
+        <a
+          class="chapter-arrow"
+          href={`/bible/${book.slug}/`}
+          aria-label="K knigě"
+          title="K knigě"
+        >
+          <span>⭲</span>
+        </a>
+      )}
+    </nav>
+  </main>
+</BaseLayout>
+
+<script>
+  const verseNumbers = document.querySelectorAll<HTMLElement>(".verse-number");
+  const lookupElement = document.querySelector<HTMLScriptElement>("#verse-lookup");
+  const comparisonReference = document.querySelector<HTMLElement>("#comparison-reference");
+  const comparisonResults = document.querySelector<HTMLElement>("#comparison-results");
+  const comparisonPanel = document.querySelector<HTMLElement>("#comparison-panel");
+  const closeComparison = document.querySelector<HTMLButtonElement>("#comparison-close");
+  const verseLookup = lookupElement ? JSON.parse(lookupElement.textContent ?? "{}") : null;
+  const chapterHeading = document.querySelector("h1")?.textContent?.trim() ?? "Руфь";
+
+  function showComparison(number: string, numberElement: HTMLElement) {
+    if (!verseLookup || !comparisonReference || !comparisonResults || !comparisonPanel) return;
+
+    comparisonReference.textContent = `${chapterHeading.replace(/\s+\d+$/, "")} ${document.querySelector("h1")?.textContent?.match(/\d+\s*$/)?.[0]?.trim() ?? ""}:${number}`.trim();
+    comparisonResults.replaceChildren();
+
+    const translations = [
+      { key: "synodal", title: "Синодальный перевод" }
+    ];
+
+    translations.forEach((translation) => {
+  const text = verseLookup[translation.key]?.[number];
+  if (!text) return;
+
+  const article = document.createElement("article");
+  article.className = "comparison-translation";
+
+  const heading = document.createElement("h3");
+  heading.setAttribute("data-no-transliterate", "");
+  heading.textContent = translation.title;
+
+  const paragraph = document.createElement("p");
+  paragraph.setAttribute("data-no-transliterate", "");
+  paragraph.textContent = text;
+
+  article.append(heading, paragraph);
+  comparisonResults.append(article);
+});
+
+    comparisonPanel.classList.add("has-selection");
+
+    if (window.matchMedia("(max-width: 800px)").matches) {
+      comparisonPanel.classList.add("is-mobile-open");
+      const verseRect = numberElement.getBoundingClientRect();
+      const panelHeight = Math.min(comparisonPanel.scrollHeight, window.innerHeight * 0.62);
+      const preferredTop = verseRect.bottom + 8;
+      const maxTop = window.innerHeight - panelHeight - 12;
+      const top = Math.max(12, Math.min(preferredTop, maxTop));
+      comparisonPanel.style.top = `${top}px`;
+      comparisonPanel.style.maxHeight = `min(62vh, ${window.innerHeight - top - 12}px)`;
+    }
+  }
+
+  closeComparison?.addEventListener("click", () => {
+    comparisonPanel?.classList.remove("is-mobile-open");
+  });
+
+  verseNumbers.forEach((numberElement) => {
+    numberElement.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      showComparison(numberElement.textContent?.trim() ?? "", numberElement);
+    });
+  });
+</script>
+
+<style>
+  .chapter-page {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 70px 24px 100px;
+  }
+
+  .reading-layout.has-comparison {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(360px, 0.85fr);
+    align-items: start;
+    gap: 38px;
+  }
+
+  .main-reading-panel, .comparison-panel { min-width: 0; }
+
+  .comparison-panel {
+    position: sticky;
+    top: 108px;
+    min-height: 300px;
+    max-height: calc(100vh - 140px);
+    overflow-y: auto;
+    padding: 28px 30px;
+    border: 1px solid #E8DEDF;
+    border-radius: 12px;
+    background: #FFFFFF;
+    box-shadow: 0 5px 22px rgba(41, 37, 38, 0.06);
+  }
+
+  .comparison-close {
+    display: none;
+    border: 0;
+    background: transparent;
+    color: #777174;
+    font: 30px/1 Arial, sans-serif;
+    cursor: pointer;
+  }
+
+  .comparison-panel-heading { padding-bottom: 18px; border-bottom: 1px solid #E8DEDF; }
+  .comparison-kicker { color: #9B4653; font: 700 11px Arial, sans-serif; letter-spacing: .09em; }
+  .comparison-panel-heading h2 { margin: 10px 0 5px; color: #292526; font-size: 25px; font-weight: 700; }
+  .comparison-panel-heading p, .comparison-empty { margin: 0; color: #777174; font-size: 14px; line-height: 1.6; }
+  .comparison-translation { padding: 24px 0; }
+  .comparison-translation h3 { margin: 0 0 14px; color: #292526; font: 700 18px Arial, sans-serif; }
+  :global(.comparison-translation p) { margin: 0; color: #292526; font: 16px/1.8 Georgia, 'Times New Roman', serif; }
+  .comparison-empty { padding: 25px 0; }
+
+
+  .home-link {
+    display: inline-block;
+    margin-bottom: 22px;
+    color: #9B4653;
+    text-decoration: none;
+    font-size: 15px;
+  }
+
+  h1 {
+    font-size: 34px;
+    font-weight: 700;
+  }
+
+  .chapter-text {
+    margin-top: 40px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    line-height: 1.9;
+    font-size: 18px;
+  }
+
+  .chapter-text p {
+    margin: 0;
+    text-indent: 1.5em;
+  }
+
+  .verse { border-radius: 2px; }
+
+  .verse-number {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #9B4653;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 3px;
+    padding: 0 2px;
+  }
+
+  .verse-number:hover, .verse-number:focus-visible {
+    background: #F3E5E7;
+    outline: none;
+  }
+
+  .chapter-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 70px;
+  }
+
+  .chapter-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border-radius: 7px;
+    box-shadow: 0 2px 5px rgba(41, 37, 38, 0.12);
+    background: #9B4653;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 36px;
+    line-height: 1;
+    transition: background 0.2s ease;
+  }
+
+  .chapter-arrow span {
+    display: inline-block;
+    transition: transform 0.2s ease;
+  }
+
+  .chapter-arrow:first-child:hover span {
+    transform: translateX(-5px);
+  }
+
+  .chapter-arrow:last-child:hover span {
+    transform: translateX(5px);
+  }
+
+  .chapter-arrow:hover {
+    background: #783540;
+  }
+
+
+  @media (max-width: 800px) {
+    .reading-layout.has-comparison { grid-template-columns: 1fr; gap: 28px; }
+    .comparison-panel {
+      display: none;
+      position: fixed;
+      z-index: 1200;
+      left: 12px;
+      right: 12px;
+      top: 12px;
+      max-height: 62vh;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 22px;
+      border: 1px solid #E8DEDF;
+      border-radius: 12px;
+      background: #FFFFFF;
+      box-shadow: 0 12px 40px rgba(41, 37, 38, 0.22);
+    }
+    .comparison-panel.is-mobile-open { display: block; }
+    .comparison-close {
+      display: block;
+      position: absolute;
+      top: 10px;
+      right: 13px;
+      width: 36px;
+      height: 36px;
+    }
+    .comparison-panel-heading { padding-right: 36px; }
+  }
+
+  @media (max-width: 600px) {
+    .chapter-page {
+      padding: 45px 20px 70px;
+    }
+
+    h1 {
+      font-size: 28px;
+    }
+
+    .chapter-text {
+      font-size: 17px;
+    }
+  }
+</style>
+
