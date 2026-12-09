@@ -282,7 +282,7 @@ const verseLookup = {
       {chapter > 1 ? (
         <a
           class="chapter-arrow"
-          href={`${import.meta.env.BASE_URL}bible/${book.slug}/${chapter - 1}/`}
+          href={`${import.meta.env.BASE_URL}/bible/${book.slug}/${chapter - 1}/`}
           aria-label="Prědhodna glava"
           title="Prědhodna glava"
         >
@@ -291,7 +291,7 @@ const verseLookup = {
       ) : (
         <a
           class="chapter-arrow"
-          href={`${import.meta.env.BASE_URL}bible/${book.slug}/`}
+          href={`${import.meta.env.BASE_URL}/bible/${book.slug}/`}
           aria-label="K knigě"
           title="K knigě"
         >
@@ -302,7 +302,7 @@ const verseLookup = {
       {chapter < book.chapters ? (
         <a
           class="chapter-arrow"
-          href={`${import.meta.env.BASE_URL}bible/${book.slug}/${chapter + 1}/`}
+          href={`${import.meta.env.BASE_URL}/bible/${book.slug}/${chapter + 1}/`}
           aria-label="Slědujuča glava"
           title="Slědujuča glava"
         >
@@ -311,7 +311,7 @@ const verseLookup = {
       ) : (
         <a
           class="chapter-arrow"
-          href={`${import.meta.env.BASE_URL}bible/${book.slug}/`}
+          href={`${import.meta.env.BASE_URL}/bible/${book.slug}/`}
           aria-label="K knigě"
           title="K knigě"
         >

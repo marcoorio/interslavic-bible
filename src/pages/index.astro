@@ -73,7 +73,7 @@ import { oldTestament, newTestament } from "../data/books.js";
       >
         {oldTestament.map((book) => (
           <a
-            href={`${import.meta.env.BASE_URL}bible/${book.slug}/`}
+            href={`${import.meta.env.BASE_URL}/bible/${book.slug}/`}
             class={`book-tile book-${book.tone}`}
             title={book.name}
             aria-label={book.name}
@@ -93,7 +93,7 @@ import { oldTestament, newTestament } from "../data/books.js";
       >
         {newTestament.map((book) => (
           <a
-            href={`${import.meta.env.BASE_URL}bible/${book.slug}/`}
+            href={`${import.meta.env.BASE_URL}/bible/${book.slug}/`}
             class={`book-tile book-${book.tone}`}
             title={book.name}
             aria-label={book.name}
