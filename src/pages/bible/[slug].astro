@@ -28,7 +28,7 @@ const chapters = Array.from(
   <main class="book-page">
 
     <header class="book-heading">
-      <a class="home-link" href="/">Na glavnu</a>
+      <a class="home-link" href={import.meta.env.BASE_URL}>Na glavnu</a>
       <h1>{book.pageTitle ?? `Книга ${book.name}`}</h1>
     </header>
 
@@ -36,7 +36,7 @@ const chapters = Array.from(
       {chapters.map((chapter) => (
         <a
           class="chapter-tile"
-          href={`/bible/${book.slug}/${chapter}/`}
+          href={`${import.meta.env.BASE_URL}bible/${book.slug}/${chapter}/`}
           aria-label={`Глава ${chapter}`}
         >
           {chapter}
