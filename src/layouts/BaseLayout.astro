@@ -220,31 +220,7 @@ const isHomePage = Astro.url.pathname === "/";
     updateButtons();
   })();
 </script>
-<script is:inline>
-  (() => {
-    const header = document.querySelector(".site-header");
-    if (!header) return;
 
-    let previousScroll = window.scrollY;
-
-    window.addEventListener("scroll", () => {
-      const currentScroll = window.scrollY;
-
-      if (currentScroll <= 30) {
-  header.style.setProperty("transform", "translateY(0)", "important");
-  header.classList.remove("scrolled-up");
-} else if (currentScroll > previousScroll) {
-  header.style.setProperty("transform", "translateY(-110%)", "important");
-  header.classList.remove("scrolled-up");
-} else if (currentScroll < previousScroll) {
-  header.style.setProperty("transform", "translateY(0)", "important");
-  header.classList.add("scrolled-up");
-}
-
-      previousScroll = currentScroll;
-    }, { passive: true });
-  })();
-</script>
   </body>
 </html>
 
@@ -254,7 +230,7 @@ const isHomePage = Astro.url.pathname === "/";
     position: sticky; top: 0; z-index: 1000; width: 100%;
     background: rgba(255,254,250,.88); border-bottom: 1px solid rgba(231,225,217,.85);
     backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-    transition: transform .28s ease, background .28s ease;
+    transition: background .28s ease;
   }
   .header-inner {
     width: min(calc(100% - 56px), var(--container-width)); min-height: 78px;
