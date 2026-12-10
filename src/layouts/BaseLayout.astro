@@ -35,22 +35,13 @@ const isHomePage = Astro.url.pathname === "/";
           <a href={`${import.meta.env.BASE_URL}#bible-library`} class="nav-link">Biblija</a>
         </nav>
 
-        <div class="script-switch">
-          <button
-            type="button"
-            class="script-option"
-            id="script-cyr"
-            aria-label="Кириллица"
-          >Кир</button>
-
-          <span class="script-separator">·</span>
-
-          <button
-            type="button"
-            class="script-option"
-            id="script-lat"
-            aria-label="Латиница"
-          >Лат</button>
+        <div class="header-controls">
+          <div class="script-switch">
+            <button type="button" class="script-option" id="script-cyr" aria-label="Кириллица">Кир</button>
+            <span class="script-separator">·</span>
+            <button type="button" class="script-option" id="script-lat" aria-label="Латиница">Лат</button>
+          </div>
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Включить тёмную тему" title="Включить тёмную тему"><span aria-hidden="true">☾</span></button>
         </div>
       </div>
     </header>
@@ -221,6 +212,33 @@ const isHomePage = Astro.url.pathname === "/";
   })();
 </script>
 
+    <script is:inline>
+      (() => {
+        const storageKey = "interslavic-theme";
+        const root = document.documentElement;
+        const button = document.getElementById("theme-toggle");
+        let theme = "light";
+        try { theme = localStorage.getItem(storageKey) || "light"; } catch {}
+        function applyTheme(nextTheme) {
+          theme = nextTheme;
+          root.dataset.theme = theme;
+          if (!button) return;
+          const dark = theme === "dark";
+          button.innerHTML = dark ? '<span aria-hidden="true">☀</span>' : '<span aria-hidden="true">☾</span>';
+          const label = dark ? "Включить светлую тему" : "Включить тёмную тему";
+          button.setAttribute("aria-label", label);
+          button.setAttribute("title", label);
+          button.setAttribute("aria-pressed", String(dark));
+        }
+        applyTheme(theme);
+        button?.addEventListener("click", () => {
+          const nextTheme = theme === "dark" ? "light" : "dark";
+          try { localStorage.setItem(storageKey, nextTheme); } catch {}
+          applyTheme(nextTheme);
+        });
+      })();
+    </script>
+
   </body>
 </html>
 
@@ -228,7 +246,7 @@ const isHomePage = Astro.url.pathname === "/";
   html { scroll-behavior: smooth; }
   .site-header {
     position: sticky; top: 0; z-index: 1000; width: 100%;
-    background: rgba(255,254,250,.88); border-bottom: 1px solid rgba(231,225,217,.85);
+    background: var(--header-background); border-bottom: 1px solid var(--header-border);
     backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
     transition: background .28s ease;
   }
@@ -240,15 +258,18 @@ const isHomePage = Astro.url.pathname === "/";
   .logo-title { font-family:var(--font-main); font-size:23px; line-height:1.15; letter-spacing:-.045em; }
   .logo-subtitle { color:var(--color-text-muted); font-size:10px; letter-spacing:.13em; text-transform:uppercase; }
   .nav { display:flex; align-items:center; justify-content:center; gap:30px; }
-  .nav-link { position:relative; padding:8px 0; color:#5e5852; font-size:13px; font-weight:600; transition:color .2s ease; }
+  .nav-link { position:relative; padding:8px 0; color:var(--color-text-muted); font-size:13px; font-weight:600; transition:color .2s ease; }
   .nav-link::after { content:""; position:absolute; left:0; right:100%; bottom:1px; height:1px; background:var(--color-primary); transition:right .2s ease; }
   .nav-link:hover { color:var(--color-primary); }
   .nav-link:hover::after { right:0; }
-  .script-switch { display:flex; align-items:center; gap:8px; padding:5px 10px; border:1px solid var(--color-border); border-radius:4px; background:#fffefa; white-space:nowrap; }
+  .header-controls { display:flex; align-items:center; gap:10px; }
+  .script-switch { display:flex; align-items:center; gap:8px; padding:5px 10px; border:1px solid var(--color-border); border-radius:4px; background:var(--color-surface); white-space:nowrap; }
+  .theme-toggle { width:34px; height:34px; display:grid; place-items:center; border:1px solid var(--color-border); border-radius:4px; color:var(--color-primary); background:var(--color-surface); font-size:19px; line-height:1; cursor:pointer; transition:background .2s ease,border-color .2s ease,color .2s ease; }
+  .theme-toggle:hover { border-color:var(--color-primary); background:var(--color-primary-soft); }
   .script-option { border:0; padding:3px 2px; background:transparent; color:var(--color-text-muted); opacity:.65; font-size:11px; font-weight:600; cursor:pointer; transition:color .2s ease,opacity .2s ease; }
   .script-option.active { color:var(--color-primary); opacity:1; }
   .script-separator { color:#c7beb5; font-size:11px; }
-  .site-footer { margin-top:0; padding:30px 28px; border-top:1px solid var(--color-border); background:#f0ede7; }
+  .site-footer { margin-top:0; padding:30px 28px; border-top:1px solid var(--color-border); background:var(--color-surface-muted); }
   .footer-inner { width:min(100%,var(--container-width)); margin:0 auto; }
   .footer-inner p { margin:0; color:var(--color-text-muted); font-family:var(--font-main); font-size:14px; }
   @media(max-width:760px) {
@@ -257,7 +278,8 @@ const isHomePage = Astro.url.pathname === "/";
     .logo-subtitle { font-size:9px; }
     .nav { order:3; width:100%; justify-content:flex-start; gap:22px; overflow-x:auto; }
     .nav-link { font-size:12px; }
-    .script-switch { margin-left:auto; }
+    .header-controls { margin-left:auto; gap:7px; }
+    .script-switch { margin-left:0; }
   }
   @media(max-width:390px) { .header-inner { gap:8px 12px; } .nav { gap:17px; } }
 </style>
