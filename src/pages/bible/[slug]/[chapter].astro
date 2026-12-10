@@ -217,6 +217,7 @@ const verseLookup = {
                   return (
                     <span
                       class="verse"
+                      id={`verse-${number}`}
                       data-number={number}
                       data-book={book.name}
                       data-chapter={chapter}
@@ -286,7 +287,7 @@ const verseLookup = {
           aria-label="Prědhodna glava"
           title="Prědhodna glava"
         >
-          <span>⭠</span>
+          <span aria-hidden="true">←</span>
         </a>
       ) : (
         <a
@@ -295,7 +296,7 @@ const verseLookup = {
           aria-label="K knigě"
           title="K knigě"
         >
-          <span>⭰</span>
+          <span aria-hidden="true">←</span>
         </a>
       )}
 
@@ -306,7 +307,7 @@ const verseLookup = {
           aria-label="Slědujuča glava"
           title="Slědujuča glava"
         >
-          <span>⭢</span>
+          <span aria-hidden="true">→</span>
         </a>
       ) : (
         <a
@@ -315,7 +316,7 @@ const verseLookup = {
           aria-label="K knigě"
           title="K knigě"
         >
-          <span>⭲</span>
+          <span aria-hidden="true">→</span>
         </a>
       )}
     </nav>
