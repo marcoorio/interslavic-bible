@@ -85,9 +85,7 @@ const chapters = Array.from(
     background:var(--tile-tint-2); font-family:var(--font-main); font-size:17px;
     transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease;
   }
-  .chapter-tile:nth-child(3n+1) { background:var(--tile-tint-1); }
-  .chapter-tile:nth-child(3n+2) { background:var(--tile-tint-2); }
-  .chapter-tile:nth-child(3n) { background:var(--tile-tint-3); }
+  .chapter-tile { background:var(--tile-tint-2); }
   .chapter-tile:hover { border-color:var(--color-primary); color:var(--color-primary); background:var(--color-primary-soft); box-shadow:0 3px 12px rgba(49,39,33,.08); }
   .book-pagination { display:flex; justify-content:space-between; align-items:center; margin-top:58px; }
   .pagination-arrow { width:46px; height:46px; display:grid; place-items:center; border:1px solid var(--color-border); border-radius:4px; color:var(--color-primary); background:var(--color-surface); font-size:23px; transition:.2s ease; }
