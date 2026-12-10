@@ -52,7 +52,7 @@ const chapters = Array.from(
           aria-label="Предыдущая книга"
           title="Предыдущая книга"
         >
-          <span>⭠</span>
+          <span aria-hidden="true">←</span>
         </a>
       ) : <span class="pagination-spacer" />}
 
@@ -63,7 +63,7 @@ const chapters = Array.from(
           aria-label="Следующая книга"
           title="Следующая книга"
         >
-          <span>⭢</span>
+          <span aria-hidden="true">→</span>
         </a>
       ) : <span class="pagination-spacer" />}
     </nav>
