@@ -43,7 +43,7 @@ const isHomePage = Astro.url.pathname === "/";
             <span class="script-separator">·</span>
             <button type="button" class="script-option" id="script-lat" aria-label="Латиница">Лат</button>
           </div>
-          <button type="button" class="search-toggle" id="search-toggle" aria-label="Поиск по тексту Библии" title="Поиск по тексту Библии"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"></circle><path d="m16 16 5 5"></path></svg></button>
+          <button type="button" class="search-toggle" id="search-toggle" aria-label="Iskanje po biblijskomu tekstu" title="Iskanje po biblijskomu tekstu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"></circle><path d="m16 16 5 5"></path></svg></button>
           <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Включить тёмную тему" title="Включить тёмную тему"><span aria-hidden="true">☾</span></button>
         </div>
       </div>
@@ -53,20 +53,20 @@ const isHomePage = Astro.url.pathname === "/";
       <slot />
     </main>
 
-    <section class="bible-search" id="bible-search" aria-label="Поиск по тексту Библии" aria-hidden="true">
+    <section class="bible-search" id="bible-search" aria-label="Iskanje po biblijskomu tekstu" aria-hidden="true">
       <div class="search-backdrop" id="search-backdrop"></div>
       <div class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title">
         <div class="search-topline">
-          <h2 id="search-title">Поиск по тексту Библии</h2>
+          <h2 id="search-title">Iskanje po biblijskomu tekstu</h2>
           <button type="button" class="search-close" id="search-close" aria-label="Закрыть поиск">×</button>
         </div>
         <label class="search-input-wrap">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"></circle><path d="m16 16 5 5"></path></svg>
-          <input id="bible-search-input" type="search" placeholder="Введите слово или выражение…" autocomplete="off" />
+          <input id="bible-search-input" type="search" placeholder="Vpišite slovo abo izraz…" autocomplete="off" />
         </label>
-        <p class="search-hint">Поиск сейчас охватывает загруженные тексты Руфи, Ионы и Экклезиаста.</p>
+        <p class="search-hint">Tutčas iskanje možlivo jedino po knigam Rut, Propovědnik i Jona.</p>
         <div class="search-results" id="bible-search-results" aria-live="polite">
-          <p class="search-empty">Начните вводить слово или выражение.</p>
+          <p class="search-empty">Počnite vpisyvati slovo abo izraz.</p>
         </div>
       </div>
       <script type="application/json" id="bible-search-index" set:html={JSON.stringify(searchIndex)}></script>
@@ -303,7 +303,7 @@ const isHomePage = Astro.url.pathname === "/";
           if (!query) {
             const empty = document.createElement("p");
             empty.className = "search-empty";
-            empty.textContent = "Начните вводить слово или выражение.";
+            empty.textContent = "Počnite vpisyvati slovo abo izraz.";
             results.append(empty);
             return;
           }
