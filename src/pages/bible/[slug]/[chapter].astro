@@ -424,7 +424,8 @@ const verseLookup = {
   .reading-layout.has-comparison { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr); align-items:stretch; gap:64px; }
   .main-reading-panel,.comparison-panel { min-width:0; }
   .chapter-text { margin-top:0; color:var(--color-text); font-family:var(--font-reading); font-size:19px; line-height:2.05; }
-  .chapter-text p { margin:0; text-indent:1.5em; }
+  .chapter-text p,
+  .reading-layout.has-comparison .chapter-text p { margin-block:0 !important; text-indent:1.5em !important; }
   .verse { border-radius:3px; }
   .verse-number { padding:0 3px; color:var(--color-primary); font-family:var(--font-main); font-size:.68em; font-weight:700; vertical-align:super; cursor:pointer; }
   .verse-number:hover,.verse-number:focus-visible { border-radius:3px; background:var(--color-primary-soft); outline:none; }
