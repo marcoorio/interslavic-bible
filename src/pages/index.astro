@@ -176,7 +176,7 @@ import { oldTestament, newTestament } from "../data/books.js";
   .book-tile:hover { border-color:#c9a6aa; box-shadow:0 3px 12px rgba(49,39,33,.06); }
   .book-tile:hover::after { transform:translate(2px,-2px); color:var(--color-primary); }
   .book-name { font-family:var(--font-main); font-size:15px; line-height:1.3; }
-  .book-short { margin-left:auto; color:#a49b92; font-size:10px; font-weight:600; letter-spacing:.04em; }
+  .book-short { margin-left:auto; color:#a49b92; font-family:var(--font-main); font-size:17px; font-weight:400; letter-spacing:normal; }
   .book-dark { background:var(--tile-tint-1); border-color:color-mix(in srgb,var(--color-primary) 34%,var(--color-border)); }
   .book-medium { background:var(--tile-tint-2); border-color:color-mix(in srgb,var(--color-primary) 25%,var(--color-border)); }
   .book-light { background:var(--tile-tint-3); border-color:color-mix(in srgb,var(--color-primary) 18%,var(--color-border)); }
@@ -191,7 +191,7 @@ import { oldTestament, newTestament } from "../data/books.js";
     .books-grid { grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; }
     .book-tile { min-height:0; aspect-ratio:1; justify-content:center; padding:6px 3px; }
     .book-tile::after,.book-name { display:none; }
-    .book-short { margin:0; font-size:clamp(16.5px,4.65vw,21px); font-weight:700; letter-spacing:0; text-align:center; }
+    .book-short { margin:0; text-align:center; }
     .testament-tabs { margin-bottom:30px; }
     .testament-tab { padding:10px 17px; font-size:11px; }
   }
