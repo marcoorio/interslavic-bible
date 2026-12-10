@@ -17,7 +17,7 @@ function extractVerses(source) {
       continue;
     }
 
-    const matches = [...line.matchAll(/(?:^|\\s)(\\d{1,2})[.)]?\\s+/g)];
+    const matches = [...line.matchAll(/(?:^|\s)(\d{1,2})[.)]?\s+/g)];
     if (!matches.length) continue;
 
     for (let i = 0; i < matches.length; i++) {
