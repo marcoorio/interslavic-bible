@@ -130,7 +130,7 @@ import { oldTestament, newTestament } from "../data/books.js";
 
 <style>
   .hero {
-    position:relative; isolation:isolate; min-height:min(690px, calc(100svh - 78px));
+    position:relative; isolation:isolate; min-height:min(820px, calc(100svh - 78px));
     display:flex; align-items:center; overflow:hidden; color:#fff;
     background-image:var(--hero-image); background-size:cover; background-position:center 54%;
   }
@@ -182,18 +182,18 @@ import { oldTestament, newTestament } from "../data/books.js";
   .book-light { background:var(--tile-tint-3); border-color:color-mix(in srgb,var(--color-primary) 18%,var(--color-border)); }
   @media(max-width:900px) { .books-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
   @media(max-width:620px) {
-    .hero { min-height:590px; min-height:72svh; background-position:58% center; }
+    .hero { min-height:max(640px, calc(100svh - 72px)); background-position:58% center; }
     .hero::before { background:linear-gradient(90deg,rgba(24,22,20,.75),rgba(24,22,20,.3)),linear-gradient(0deg,rgba(24,22,20,.22),transparent); }
     .hero-content { padding-top:64px; padding-bottom:76px; }
     .hero h1 { font-size:clamp(48px,13vw,72px); }
     .hero p { max-width:340px; font-size:14px; }
     .bible-section { padding:76px 0 82px; }
-    .books-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
-    .book-tile { min-height:68px; padding:13px 12px; }
-    .book-name { font-size:13px; }
-    .book-short { font-size:9px; }
+    .books-grid { grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; }
+    .book-tile { min-height:0; aspect-ratio:1; justify-content:center; padding:6px 3px; }
+    .book-tile::after,.book-name { display:none; }
+    .book-short { margin:0; font-size:clamp(9px,2.6vw,12px); letter-spacing:0; text-align:center; }
     .testament-tabs { margin-bottom:30px; }
     .testament-tab { padding:10px 17px; font-size:11px; }
   }
-  @media(max-width:360px) { .books-grid { grid-template-columns:1fr; } }
+  @media(max-width:360px) { .books-grid { grid-template-columns:repeat(5,minmax(0,1fr)); gap:5px; } }
 </style>
