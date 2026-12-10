@@ -162,17 +162,18 @@ import { oldTestament, newTestament } from "../data/books.js";
   .section-label { display:block; margin-bottom:16px; color:var(--color-primary); font-size:10px; font-weight:700; letter-spacing:.22em; text-align:center; }
   .bible-heading { margin-bottom:42px; color:var(--color-text); font-family:var(--font-main); font-size:clamp(36px,4vw,52px); font-weight:400; letter-spacing:-.045em; text-align:center; }
   .testament-tabs { display:flex; justify-content:center; gap:8px; margin:0 auto 42px; }
-  .testament-tab { padding:11px 22px; border:1px solid transparent; border-radius:999px; color:var(--color-text-muted); background:transparent; font-size:12px; font-weight:600; cursor:pointer; transition:.2s ease; }
+  .testament-tab { padding:11px 22px; border:1px solid transparent; border-radius:4px; color:var(--color-text-muted); background:transparent; font-size:12px; font-weight:600; cursor:pointer; transition:.2s ease; }
   .testament-tab:hover { color:var(--color-primary); }
   .testament-tab.active { border-color:#e3d3d2; color:var(--color-primary); background:#fffefa; box-shadow:0 3px 12px rgba(49,39,33,.04); }
-  .books-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; max-width:1000px; margin:0 auto; }
+  .books-grid[hidden] { display:none; }
+  .books-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; max-width:1080px; margin:0 auto; }
   .book-tile {
     position:relative; min-height:76px; display:flex; align-items:center; justify-content:space-between; gap:12px;
     padding:17px 18px; border:1px solid var(--color-border); border-radius:4px;
     color:var(--color-text); background:var(--color-surface); transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
   }
   .book-tile::after { content:"↗"; color:#b4a9a0; font-size:15px; transition:transform .2s ease,color .2s ease; }
-  .book-tile:hover { transform:translateY(-3px); border-color:#d4b8b8; box-shadow:0 12px 28px rgba(49,39,33,.07); }
+  .book-tile:hover { border-color:#c9a6aa; box-shadow:0 3px 12px rgba(49,39,33,.06); }
   .book-tile:hover::after { transform:translate(2px,-2px); color:var(--color-primary); }
   .book-name { font-family:var(--font-main); font-size:15px; line-height:1.3; }
   .book-short { margin-left:auto; color:#a49b92; font-size:10px; font-weight:600; letter-spacing:.04em; }
