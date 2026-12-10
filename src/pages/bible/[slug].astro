@@ -52,7 +52,7 @@ const chapters = Array.from(
           aria-label="Предыдущая книга"
           title="Предыдущая книга"
         >
-          <span aria-hidden="true">←</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
         </a>
       ) : <span class="pagination-spacer" />}
 
@@ -63,7 +63,7 @@ const chapters = Array.from(
           aria-label="Следующая книга"
           title="Следующая книга"
         >
-          <span aria-hidden="true">→</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" /></svg>
         </a>
       ) : <span class="pagination-spacer" />}
     </nav>
@@ -88,8 +88,12 @@ const chapters = Array.from(
   .chapter-tile { background:var(--tile-tint-2); }
   .chapter-tile:hover { border-color:var(--color-primary); color:var(--color-primary); background:var(--color-primary-soft); box-shadow:0 3px 12px rgba(49,39,33,.08); }
   .book-pagination { display:flex; justify-content:space-between; align-items:center; margin-top:58px; }
-  .pagination-arrow { width:46px; height:46px; display:grid; place-items:center; border:1px solid var(--color-border); border-radius:4px; color:var(--color-primary); background:var(--color-surface); font-size:23px; transition:.2s ease; }
-  .pagination-arrow:hover { border-color:var(--color-primary); color:#fff; background:var(--color-primary); }
+  .pagination-arrow { width:42px; height:42px; display:grid; place-items:center; border:1px solid var(--color-border); border-radius:4px; color:var(--color-primary); background:var(--color-surface); transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease; }
+  .pagination-arrow svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; transition:transform .2s ease; }
+  .pagination-arrow:hover { border-color:var(--color-primary); color:var(--color-primary); background:var(--color-primary-soft); transform:translateY(-1px); }
+  .pagination-arrow:first-child:hover svg { transform:translateX(-2px); }
+  .pagination-arrow:last-child:hover svg { transform:translateX(2px); }
+  .pagination-arrow:active { transform:translateY(0); }
   .pagination-spacer { width:46px; height:46px; }
   @media(max-width:700px) {
     .book-page { width:calc(100% - 36px); padding:54px 0 76px; }
