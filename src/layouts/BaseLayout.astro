@@ -26,16 +26,13 @@ const isHomePage = Astro.url.pathname === "/";
   <body class={isHomePage ? "home-page" : ""}>
     <header class={isHomePage ? "site-header site-header-home" : "site-header"}>
       <div class="header-inner">
-        <a href="/" class="logo">
+        <a href={import.meta.env.BASE_URL} class="logo">
           <span class="logo-title">Svečeno Pismo</span>
           <span class="logo-subtitle">Medžuslovjanska Biblija</span>
         </a>
 
         <nav class="nav" aria-label="Основная навигация">
-          <a href="/bible" class="nav-link">Biblija</a>
-          <a href="/dictionary" class="nav-link">Slovnik</a>
-          <a href="/articles" class="nav-link">Članky</a>
-          <a href="/about" class="nav-link">O projektu</a>
+          <a href={`${import.meta.env.BASE_URL}#bible-library`} class="nav-link">Biblija</a>
         </nav>
 
         <div class="script-switch">
@@ -252,260 +249,39 @@ const isHomePage = Astro.url.pathname === "/";
 </html>
 
 <style is:global>
-  /* ОСНОВНАЯ ШАПКА */
-
-  html {
-    scroll-behavior: smooth;
-  }
-
+  html { scroll-behavior: smooth; }
   .site-header {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 1000;
-    width: 100%;
-    min-height: 88px;
-    background: #FFFFFF;
-    border-bottom: 1px solid var(--color-border);
-    transform: translateY(0);
-    transition: transform 0.3s ease;
-    will-change: transform;
+    position: sticky; top: 0; z-index: 1000; width: 100%;
+    background: rgba(255,254,250,.88); border-bottom: 1px solid rgba(231,225,217,.85);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    transition: transform .28s ease, background .28s ease;
   }
-
-  body:not(.home-page) {
-    padding-top: 88px;
-  }
-
   .header-inner {
-    max-width: var(--container-width);
-    min-height: 88px;
-    margin: 0 auto;
-    padding: 12px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 30px;
+    width: min(calc(100% - 56px), var(--container-width)); min-height: 78px;
+    margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 28px;
   }
-
-  /* ЛОГОТИП */
-
-  .logo {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 5px;
-    text-decoration: none;
-    color: var(--color-text);
-    flex-shrink: 0;
+  .logo { display:flex; flex-direction:column; gap:1px; flex-shrink:0; color:var(--color-text); }
+  .logo-title { font-family:var(--font-reading); font-size:23px; line-height:1.15; letter-spacing:-.045em; }
+  .logo-subtitle { color:var(--color-text-muted); font-size:10px; letter-spacing:.13em; text-transform:uppercase; }
+  .nav { display:flex; align-items:center; justify-content:center; gap:30px; }
+  .nav-link { position:relative; padding:8px 0; color:#5e5852; font-size:13px; font-weight:600; transition:color .2s ease; }
+  .nav-link::after { content:""; position:absolute; left:0; right:100%; bottom:1px; height:1px; background:var(--color-primary); transition:right .2s ease; }
+  .nav-link:hover { color:var(--color-primary); }
+  .nav-link:hover::after { right:0; }
+  .script-switch { display:flex; align-items:center; gap:8px; padding:5px 10px; border:1px solid var(--color-border); border-radius:999px; background:#fffefa; white-space:nowrap; }
+  .script-option { border:0; padding:3px 2px; background:transparent; color:var(--color-text-muted); opacity:.65; font-size:11px; font-weight:600; cursor:pointer; transition:color .2s ease,opacity .2s ease; }
+  .script-option.active { color:var(--color-primary); opacity:1; }
+  .script-separator { color:#c7beb5; font-size:11px; }
+  .site-footer { margin-top:0; padding:30px 28px; border-top:1px solid var(--color-border); background:#f0ede7; }
+  .footer-inner { width:min(100%,var(--container-width)); margin:0 auto; }
+  .footer-inner p { margin:0; color:var(--color-text-muted); font-family:var(--font-reading); font-size:14px; }
+  @media(max-width:760px) {
+    .header-inner { width:calc(100% - 36px); min-height:72px; flex-wrap:wrap; gap:10px 18px; padding:12px 0; }
+    .logo-title { font-size:20px; }
+    .logo-subtitle { font-size:9px; }
+    .nav { order:3; width:100%; justify-content:flex-start; gap:22px; overflow-x:auto; }
+    .nav-link { font-size:12px; }
+    .script-switch { margin-left:auto; }
   }
-
-  .logo-title {
-    font-size: 21px;
-    font-weight: 700;
-    line-height: 1.2;
-  }
-
-  .logo-subtitle {
-    font-size: 12px;
-    font-weight: 400;
-    line-height: 1.4;
-    letter-spacing: 0.04em;
-    color: var(--color-text-muted);
-  }
-
-  /* НАВИГАЦИЯ */
-
-  .nav {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 28px;
-  }
-
-  .nav-link {
-    font-size: 14px;
-    font-weight: 500;
-    text-decoration: none;
-    color: var(--color-text);
-    transition: opacity 0.2s ease;
-  }
-
-  .nav-link:hover {
-    opacity: 0.7;
-  }
-
-  /* ПЕРЕКЛЮЧАТЕЛЬ ПИСЬМЕННОСТИ */
-
-  .script-switch {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    flex-shrink: 0;
-    white-space: nowrap;
-  }
-
-  .script-option {
-    padding: 4px 0;
-    border: none;
-    background: transparent;
-    color: var(--color-text-muted);
-    opacity: 0.45;
-    font: inherit;
-    font-size: 13px;
-    cursor: pointer;
-    transition: opacity 0.2s ease;
-  }
-
-  .script-option.active {
-    color: var(--color-text);
-    opacity: 1;
-    font-weight: 600;
-  }
-
-  .script-separator {
-    color: var(--color-text-muted);
-    opacity: 0.5;
-    font-size: 13px;
-  }
-
-  /* ШАПКА ГЛАВНОЙ СТРАНИЦЫ */
-
-  body.home-page .site-header-home {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 1000;
-    width: 100%;
-    min-height: 110px;
-    background: transparent;
-    border-bottom: none;
-    isolation: isolate;
-    color: #FFFFFF;
-  }
-
-  body.home-page .site-header-home::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background: linear-gradient(
-    to bottom,
-    rgba(35, 30, 23, 0.28) 0%,
-    rgba(35, 30, 23, 0.28) 65%,
-    rgba(35, 30, 23, 0.20) 82%,
-    transparent 100%
-  );
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-  mask-image: linear-gradient(
-    to bottom,
-    black 0%,
-    black 65%,
-    rgba(0, 0, 0, 0.7) 85%,
-    transparent 100%
-  );
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    black 0%,
-    black 65%,
-    rgba(0, 0, 0, 0.7) 85%,
-    transparent 100%
-  );
-}
-
-body.home-page .site-header-home.scrolled-up::before {
-  opacity: 1;
-}
-
-  body.home-page .site-header-home .header-inner {
-    position: relative;
-    z-index: 1;
-    min-height: 110px;
-  }
-
-  body.home-page .site-header-home,
-  body.home-page .site-header-home * {
-    color: #FFFFFF !important;
-  }
-
-  body.home-page .site-header-home .script-option {
-    opacity: 0.45;
-  }
-
-  body.home-page .site-header-home .script-option.active {
-    opacity: 1;
-    font-weight: 600;
-  }
-
-  body.home-page .site-header-home a:hover {
-    opacity: 0.75;
-  }
-
-  /* ПОДВАЛ */
-
-  .site-footer {
-    padding: 40px 24px;
-    background: var(--color-surface);
-    border-top: 1px solid var(--color-border);
-  }
-
-  .footer-inner {
-    max-width: var(--container-width);
-    margin: 0 auto;
-  }
-
-  .footer-inner p {
-    margin: 0;
-    font-size: 13px;
-    color: var(--color-text-muted);
-  }
-
-  /* МОБИЛЬНАЯ ВЕРСИЯ */
-
-  @media (max-width: 650px) {
-    .site-header {
-      min-height: 72px;
-    }
-
-    .header-inner {
-      min-height: 72px;
-      padding: 14px 16px;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    .logo-title {
-      font-size: 19px;
-    }
-
-    .nav {
-      width: 100%;
-      justify-content: flex-start;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-
-    .nav-link {
-      font-size: 13px;
-    }
-
-    .script-switch {
-      margin-left: auto;
-    }
-
-    body.home-page .site-header-home {
-      min-height: 120px;
-    }
-
-    body.home-page .site-header-home .header-inner {
-      min-height: 120px;
-    }
-
-    body:not(.home-page) {
-      padding-top: 72px;
-    }
-  }
+  @media(max-width:390px) { .header-inner { gap:8px 12px; } .nav { gap:17px; } }
 </style>
