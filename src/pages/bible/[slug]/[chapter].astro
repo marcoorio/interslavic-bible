@@ -166,27 +166,6 @@ const displayedParagraphs =
         ? ecclesiastesFormattedParagraphs
         : [];
 
-function isPoeticParagraph(paragraph: string[], paragraphIndex: number): boolean {
-  if (book.slug === "jonah" && Number(chapter) === 2) {
-    // In Jonah, the opening prose paragraph remains prose; poetry begins
-    // with the following paragraph, starting "Kogda ja jesm okazal se..."
-    return paragraphIndex > 0;
-  }
-
-  if (book.slug !== "ecclesiastes") return false;
-
-  const poeticRanges: Record<number, number[][]> = {
-    1: [[1, 11], [14, 15], [18, 18]],
-    2: [[1, 26]],
-    3: [[1, 8]]
-  };
-
-  const ranges = poeticRanges[Number(chapter)] ?? [];
-  return paragraph.some((verse) => {
-    const number = Number(verse.split("|")[0].replace("~", ""));
-    return ranges.some(([start, end]) => number >= start && number <= end);
-  });
-}
 
 const synodalParagraphs: string[][] =
   book.slug === "ruth"
@@ -229,8 +208,8 @@ const verseLookup = {
       <section class="main-reading-panel">
         <div class="chapter-text">
           {displayedParagraphs.length > 0 ? (
-            displayedParagraphs.map((paragraph, paragraphIndex) => (
-              <p class={isPoeticParagraph(paragraph, paragraphIndex) ? "poetry-line" : undefined}>
+            displayedParagraphs.map((paragraph) => (
+              <p>
                 {paragraph.map((verse) => {
                   const [rawNumber, text] = verse.split("|");
                   const isContinuation = rawNumber.startsWith("~");
@@ -318,7 +297,7 @@ const verseLookup = {
           aria-label="K knigě"
           title="K knigě"
         >
-          <span aria-hidden="true">←</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
         </a>
       )}
 
@@ -338,7 +317,7 @@ const verseLookup = {
           aria-label="K knigě"
           title="K knigě"
         >
-          <span aria-hidden="true">→</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" /></svg>
         </a>
       )}
     </nav>
@@ -445,8 +424,7 @@ const verseLookup = {
   .reading-layout.has-comparison { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr); align-items:stretch; gap:64px; }
   .main-reading-panel,.comparison-panel { min-width:0; }
   .chapter-text { margin-top:0; color:var(--color-text); font-family:var(--font-reading); font-size:19px; line-height:2.05; }
-  .chapter-text p { margin:0 0 1.1em; text-indent:0; }
-  .chapter-text p.poetry-line { margin:0 0 .48em 1.35em; text-align:center; text-indent:0; }
+  .chapter-text p { margin:0; text-indent:1.5em; }
   .verse { border-radius:3px; }
   .verse-number { padding:0 3px; color:var(--color-primary); font-family:var(--font-main); font-size:.68em; font-weight:700; vertical-align:super; cursor:pointer; }
   .verse-number:hover,.verse-number:focus-visible { border-radius:3px; background:var(--color-primary-soft); outline:none; }
@@ -468,5 +446,5 @@ const verseLookup = {
   .chapter-arrow:last-child:hover svg { transform:translateX(2px); }
   .chapter-arrow:active { transform:translateY(0); }
   @media(max-width:850px) { .reading-layout.has-comparison { grid-template-columns:1fr; gap:30px; } .comparison-panel { position:fixed; z-index:1200; display:none; height:auto; left:14px; right:14px; top:14px; max-height:62vh; min-height:0; padding:22px; background:var(--color-surface); box-shadow:0 18px 60px rgba(32,25,22,.22); } .comparison-panel.is-mobile-open { display:block; } .comparison-close { position:absolute; top:10px; right:12px; display:block; width:36px; height:36px; } .comparison-panel-heading { padding-right:34px; } }
-  @media(max-width:600px) { .chapter-page { width:calc(100% - 36px); padding:46px 0 72px; } .chapter-page > h1 { margin-bottom:28px; } .chapter-text { font-size:17px; line-height:1.95; } .chapter-text p.poetry-line { margin-left:1.15em; margin-right:.15em; } }
+  @media(max-width:600px) { .chapter-page { width:calc(100% - 36px); padding:46px 0 72px; } .chapter-page > h1 { margin-bottom:28px; } .chapter-text { font-size:17px; line-height:1.95; } }
 </style>
