@@ -158,13 +158,13 @@ import { oldTestament, newTestament } from "../data/books.js";
   .hero-button:hover span { transform:translateX(4px); }
   .photo-credit { position:absolute; right:28px; bottom:22px; z-index:2; color:rgba(255,255,255,.55); font-size:10px; letter-spacing:.04em; }
   .photo-credit:hover { color:#fff; }
-  .bible-section { min-height:600px; padding:104px 0 112px; background:var(--color-background); scroll-margin-top:30px; }
+  .bible-section { min-height:600px; padding:104px 0 112px; background:var(--color-background); scroll-margin-top:96px; }
   .section-label { display:block; margin-bottom:16px; color:var(--color-primary); font-size:10px; font-weight:700; letter-spacing:.22em; text-align:center; }
   .bible-heading { margin-bottom:42px; color:var(--color-text); font-family:var(--font-main); font-size:clamp(36px,4vw,52px); font-weight:400; letter-spacing:-.045em; text-align:center; }
   .testament-tabs { display:flex; justify-content:center; gap:8px; margin:0 auto 42px; }
   .testament-tab { padding:11px 22px; border:1px solid transparent; border-radius:4px; color:var(--color-text-muted); background:transparent; font-size:12px; font-weight:600; cursor:pointer; transition:.2s ease; }
   .testament-tab:hover { color:var(--color-primary); }
-  .testament-tab.active { border-color:#e3d3d2; color:var(--color-primary); background:#fffefa; box-shadow:0 3px 12px rgba(49,39,33,.04); }
+  .testament-tab.active { border-color:var(--color-primary-soft); color:var(--color-primary); background:var(--color-surface); box-shadow:0 3px 12px rgba(49,39,33,.04); }
   .books-grid[hidden] { display:none; }
   .books-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; max-width:1080px; margin:0 auto; }
   .book-tile {
@@ -177,9 +177,9 @@ import { oldTestament, newTestament } from "../data/books.js";
   .book-tile:hover::after { transform:translate(2px,-2px); color:var(--color-primary); }
   .book-name { font-family:var(--font-main); font-size:15px; line-height:1.3; }
   .book-short { margin-left:auto; color:#a49b92; font-size:10px; font-weight:600; letter-spacing:.04em; }
-  .book-dark { background:#f4efea; }
-  .book-medium { background:#faf7f2; }
-  .book-light { background:#fffefa; }
+  .book-dark { background:var(--tile-tint-1); border-color:color-mix(in srgb,var(--color-primary) 24%,var(--color-border)); }
+  .book-medium { background:var(--tile-tint-2); }
+  .book-light { background:var(--tile-tint-3); }
   @media(max-width:900px) { .books-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
   @media(max-width:620px) {
     .hero { min-height:590px; min-height:72svh; background-position:58% center; }
