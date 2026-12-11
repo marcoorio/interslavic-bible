@@ -132,7 +132,7 @@ import { oldTestament, newTestament } from "../data/books.js";
   .hero {
     position:relative; isolation:isolate; min-height:100svh;
     display:flex; align-items:center; overflow:hidden; color:#fff;
-    background-image:var(--hero-image); background-size:cover; background-position:center 54%; margin-top:-78px;
+    background-image:var(--hero-image); background-size:cover; background-position:center 54%; margin-top:-79px;
   }
   .hero::before {
     content:""; position:absolute; inset:0; z-index:-1;
@@ -182,7 +182,7 @@ import { oldTestament, newTestament } from "../data/books.js";
   .book-light { background:var(--tile-tint-3); border-color:color-mix(in srgb,var(--color-primary) 18%,var(--color-border)); }
   @media(max-width:900px) { .books-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
   @media(max-width:620px) {
-    .hero { min-height:max(640px, calc(100svh - 72px)); background-position:58% center; }
+    .hero { min-height:max(640px, 100svh); margin-top:-96px; background-position:58% center; }
     .hero::before { background:linear-gradient(90deg,rgba(24,22,20,.75),rgba(24,22,20,.3)),linear-gradient(0deg,rgba(24,22,20,.22),transparent); }
     .hero-content { padding-top:136px; padding-bottom:76px; }
     .hero h1 { font-size:clamp(48px,13vw,72px); }
