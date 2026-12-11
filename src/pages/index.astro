@@ -108,6 +108,17 @@ import { oldTestament, newTestament } from "../data/books.js";
 </BaseLayout>
 
 <script>
+  const readButton = document.querySelector<HTMLAnchorElement>(".hero-button");
+  const hero = document.querySelector<HTMLElement>(".hero");
+
+  readButton?.addEventListener("click", (event) => {
+    event.preventDefault();
+    if (!hero) return;
+
+    const heroBottom = hero.getBoundingClientRect().bottom + window.scrollY;
+    window.scrollTo({ top: heroBottom, behavior: "smooth" });
+  });
+
   const tabs = document.querySelectorAll<HTMLButtonElement>(".testament-tab");
   const oldBooks = document.querySelector<HTMLElement>("#old-books");
   const newBooks = document.querySelector<HTMLElement>("#new-books");
