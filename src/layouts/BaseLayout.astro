@@ -64,7 +64,7 @@ const isHomePage = Astro.url.pathname === "/";
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"></circle><path d="m16 16 5 5"></path></svg>
           <input id="bible-search-input" type="search" placeholder="Vpišite slovo abo izraz…" autocomplete="off" />
         </label>
-        <p class="search-hint">Поиск работает по текстам всех книг, добавленных на сайт.</p>
+        <p class="search-hint">Поиск работает по текстам всех книг, добавленных на сайт. Нажмите /, чтобы открыть поиск.</p>
         <div class="search-results" id="bible-search-results" aria-live="polite">
           <p class="search-empty">Počnite vpisyvati slovo abo izraz.</p>
         </div>
@@ -348,6 +348,16 @@ const isHomePage = Astro.url.pathname === "/";
         document.addEventListener("keydown", event => {
           if (event.key === "Escape" && modal.classList.contains("is-open")) closeSearch();
           if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+            event.preventDefault();
+            openSearch();
+            return;
+          }
+          const target = event.target;
+          const isTyping = target instanceof HTMLElement && (
+            target.isContentEditable ||
+            ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName)
+          );
+          if (event.key === "/" && !isTyping && !event.altKey && !event.ctrlKey && !event.metaKey) {
             event.preventDefault();
             openSearch();
           }
