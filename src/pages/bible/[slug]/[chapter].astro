@@ -47,6 +47,11 @@ const ecclesiastesParagraphs: string[] | null =
     ? ecclesiastes[Number(chapter) as keyof typeof ecclesiastes] ?? null
     : null;
 
+const songOfSolomonParagraphs: string[] | null =
+  book.slug === "song-of-solomon"
+    ? songOfSolomon[Number(chapter) as keyof typeof songOfSolomon] ?? null
+    : null;
+
 const paragraphStarts: Record<number, number[]> = {
   1: [1, 3, 7, 11, 14, 19],
   2: [1, 5, 8, 10, 14, 17, 19],
@@ -165,6 +170,9 @@ const jonahFormattedParagraphs = formatParagraphs(jonahParagraphs);
 const ecclesiastesFormattedParagraphs =
   formatParagraphs(ecclesiastesParagraphs);
 
+const songOfSolomonFormattedParagraphs =
+  formatParagraphs(songOfSolomonParagraphs);
+
 const displayedParagraphs =
   book.slug === "ruth"
     ? paragraphs
@@ -177,7 +185,7 @@ const displayedParagraphs =
         : book.slug === "luke" ? luke[Number(chapter)] ?? []
         : book.slug === "john" ? john[Number(chapter)] ?? []
         : book.slug === "acts" ? acts[Number(chapter)] ?? []
-        : book.slug === "song-of-solomon" ? songOfSolomon[Number(chapter)] ?? []
+        : book.slug === "song-of-solomon" ? songOfSolomonFormattedParagraphs
         : book.slug === "obadiah" ? obadiah[Number(chapter)] ?? []
         : book.slug === "nahum" ? nahum[Number(chapter)] ?? []
         : [];
