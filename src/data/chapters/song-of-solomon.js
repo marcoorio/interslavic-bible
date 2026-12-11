@@ -3,128 +3,48 @@
  * @type {Record<number, string[][]>}
  */
 export const songOfSolomon = {
-  1:     [
-      [
-        "1|Pěsnja Šlomo, najkrasnějša iz vsih pěsnej."
-      ],
-      [
-        "2|«Cěluj mene, cěluj mene něžno,"
-      ],
-      [
-        "~2|Zatom že tvoja ljubov jest lěpše než vino."
-      ],
-      [
-        "3|Kak jest lagodny aromat tvojih olejev!"
-      ],
-      [
-        "~3|Tvoje ime jest kako aromatny olej, ktory lije se na glavu."
-      ],
-      [
-        "~3|Zatom i ljubet tebe děvčiny."
-      ],
-      [
-        "4|Vozmi mene s soboju, davajmo uběžimo!"
-      ],
-      [
-        "~4|Kralj je privedl mene do svojih vnutrnyh komor!"
-      ],
-      [
-        "~4|Budmo radovati se i veseliti se zajedno,"
-      ],
-      [
-        "~4|Budmo besědovati o tvojej ljubvi, ktora jest lěpše než vino."
-      ],
-      [
-        "~4|Ne divno je, že ljubet tebe děvčiny."
-      ],
-      [
-        "5|O dočery Jeršalaima, potemněla ja jesm, ale jesm krasna,"
-      ],
-      [
-        "~5|Kako šatory Kedara, kako platna šatora Šlomo."
-      ],
-      [
-        "6|Ne gledajte na to, že moja koža jest temnoju, —"
-      ],
-      [
-        "~6|To jest solnce opalilo mene."
-      ],
-      [
-        "~6|Moji brati razsrdili se na mene,"
-      ],
-      [
-        "~6|Nakazali strěgti vinogradniky,"
-      ],
-      [
-        "~6|A svojego vinogradnika ja jesm ne strěgla."
-      ],
-      [
-        "7|Rěkni mně, omiljeny moj,"
-      ],
-      [
-        "~7|Kde ty paseš svojih ovc,"
-      ],
-      [
-        "~7|Kde v poldenj oddyhaješ so svojim stadom?"
-      ],
-      [
-        "~7|Začto mně hoditi vsrěd stad tvojih prijateljev,"
-      ],
-      [
-        "~7|Kako by žena, ktora je zakryla lice pokryvalom?»"
-      ],
-      [
-        "8|«Ako li ne znaješ, najkrasnějša iz žen,"
-      ],
-      [
-        "~8|Idi po slědam stada"
-      ],
-      [
-        "~8|I pasi svojih kozlet u pastyrnyh šatorov»."
-      ],
-      [
-        "9|«Ja budu sravniti tebe, omiljena, s kobyliceju vpreženoju v faraonovo kolo."
-      ],
-      [
-        "10|Prělěpe sut tvoje lica v ukrašenjah, a šija tvoja — v ogrlici."
-      ],
-      [
-        "11|My budemo sdělati dlja tebe zlate ukrašenja s srěbrnoju opravoju»."
-      ],
-      [
-        "12|«Poka kralj sědi za stolom,"
-      ],
-      [
-        "~12|Moj prafum vydavaje svoj aromat dlja mojego omiljenogo."
-      ],
-      [
-        "13|Moj mily dlja mene jest kako vonjajuča vrěčica s miroju,"
-      ],
-      [
-        "~13|Ktora cělu noč leži u mene medžu prsami."
-      ],
-      [
-        "14|Moj mily dlja mene jest kako cvěty heny"
-      ],
-      [
-        "~14|Vsrěd vinogradnikov En-Gedi»."
-      ],
-      [
-        "15|«Ty jesi prělěpa, omiljena!"
-      ],
-      [
-        "~15|Ty jesi prělěpa! Očesa tvoji sut kako u golubice»."
-      ],
-      [
-        "16|«Kako krasny jesi ty, moj mily! Ty jesi takym prěkrasnym!"
-      ],
-      [
-        "~16|Naše lože jest vsrěd listvy."
-      ],
-      [
-        "17|Opory našego doma sut kedry, a jegovy pokryv — jalovce."
-      ]
-    ],
+  1: [
+    "1 Pěsnja Šlomo, najkrasnějša iz vsih pěsnej.",
+    "2 «Cěluj mene, cěluj mene něžno,",
+    "~Zatom že tvoja ljubov jest lěpše než vino.",
+    "3 Kak jest lagodny aromat tvojih olejev!",
+    "~Tvoje ime jest kako aromatny olej, ktory lije se na glavu.",
+    "~Zatom i ljubet tebe děvčiny.",
+    "4 Vozmi mene s soboju, davajmo uběžimo!",
+    "~Kralj je privedl mene do svojih vnutrnyh komor!",
+    "~Budmo radovati se i veseliti se zajedno,",
+    "~Budmo besědovati o tvojej ljubvi, ktora jest lěpše než vino.",
+    "~Ne divno je, že ljubet tebe děvčiny.",
+    "5 O dočery Jeršalaima, potemněla ja jesm, ale jesm krasna,",
+    "~Kako šatory Kedara, kako platna šatora Šlomo.",
+    "6 Ne gledajte na to, že moja koža jest temnoju, —",
+    "~To jest solnce opalilo mene.",
+    "~Moji brati razsrdili se na mene,",
+    "~Nakazali strěgti vinogradniky,",
+    "~A svojego vinogradnika ja jesm ne strěgla.",
+    "7 Rěkni mně, omiljeny moj,",
+    "~Kde ty paseš svojih ovc,",
+    "~Kde v poldenj oddyhaješ so svojim stadom?",
+    "~Začto mně hoditi vsrěd stad tvojih prijateljev,",
+    "~Kako by žena, ktora je zakryla lice pokryvalom?»",
+    "8 «Ako li ne znaješ, najkrasnějša iz žen,",
+    "~Idi po slědam stada",
+    "~I pasi svojih kozlet u pastyrnyh šatorov».",
+    "9 «Ja budu sravniti tebe, omiljena, s kobyliceju vpreženoju v faraonovo kolo.",
+    "10 Prělěpe sut tvoje lica v ukrašenjah, a šija tvoja — v ogrlici.",
+    "11 My budemo sdělati dlja tebe zlate ukrašenja s srěbrnoju opravoju».",
+    "12 «Poka kralj sědi za stolom,",
+    "~Moj prafum vydavaje svoj aromat dlja mojego omiljenogo.",
+    "13 Moj mily dlja mene jest kako vonjajuča vrěčica s miroju,",
+    "~Ktora cělu noč leži u mene medžu prsami.",
+    "14 Moj mily dlja mene jest kako cvěty heny",
+    "~Vsrěd vinogradnikov En-Gedi».",
+    "15 «Ty jesi prělěpa, omiljena!",
+    "~Ty jesi prělěpa! Očesa tvoji sut kako u golubice».",
+    "16 «Kako krasny jesi ty, moj mily! Ty jesi takym prěkrasnym!",
+    "~Naše lože jest vsrěd listvy.",
+    "17 Opory našego doma sut kedry, a jegovy pokryv — jalovce.",
+  ],
   2:     [
       [
         "1|Ja jesm jedino šafran, ktory raste na pribrěžnoj ravnině,"
