@@ -95,7 +95,7 @@ export const songOfSolomon = {
     "17 Dopoka ne je povějal větr i ne uběgli těnji,",
     "~Vrati se skorěje, moj mily,",
     "~Běgi kako gazela, kako mlady jelenj po goram, ktore razděljaut nas.",
-      ]
+
     ],
   3: [
     "1 Noč za nočju",
@@ -137,7 +137,7 @@ export const songOfSolomon = {
     "~Ktory je splela dlja njego mati",
     "~V denj jegovoj svatby,",
     "~V denj, kogda je radovalo se jegovo srdce».",
-      ]
+
     ],
   4: [
     "1 «Omiljena, jesi prěkrasna!",
@@ -194,7 +194,7 @@ export const songOfSolomon = {
     "~Nehaj bude raznesti se jegovy prijemny aromat».",
     "~«Nehaj moj mily bude prijdti v svoj sad",
     "~I bude pojesti jegovyh lěpših plodov».",
-      ]
+
     ],
   5: [
     "1 «Ja prišel jesm v svoj sad,",
@@ -252,7 +252,7 @@ export const songOfSolomon = {
     "16 Usta jegove sut sama sladkost,",
     "~I vsečto v njem jest poželano.",
     "~Takovy jest moj mily, takovy jest moj omiljeny, o dočery Jeršalaima».",
-      ]
+
     ],
   6: [
     "1 «Kudy je pošel tvoj mily,",
@@ -304,7 +304,7 @@ export const songOfSolomon = {
     "~Da bysmo my pogleděli na tebe!».",
     "~«Čto vy tako gledite na šulamitu?»",
     "~«Ona jest kako mahanaimsky tanec!»",
-      ]
+
     ],
   7: [
     "1 «Kak sut prěkrasne tvoje nogy v sandalah,",
@@ -349,7 +349,7 @@ export const songOfSolomon = {
     "~I u naših dverij obilje najlěpših plodov.",
     "~Plody nove i stare,",
     "~Moj mily, shranila ja jesm dlja tebe.",
-      ]
+
     ],
   8: [
     "1 Ako li bys ty byl kako moj brat,",
@@ -404,6 +404,6 @@ export const songOfSolomon = {
     "~Goni se, kako gazela,",
     "~Kako mlady jelenj po goram,",
     "~Kde rastut aromatne travy».",
-      ]
+
     ],
 };
