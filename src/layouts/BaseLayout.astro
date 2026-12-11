@@ -328,7 +328,7 @@ const isHomePage = Astro.url.pathname === "/";
             const heading = document.createElement("strong");
             heading.textContent = item.book + " " + item.chapter + ":" + item.verse;
             const excerpt = document.createElement("span");
-            appendHighlighted(excerpt, item.text, rawQuery.split(/\\s+/)[0]);
+            appendHighlighted(excerpt, item.text, rawQuery.split(/\s+/)[0]);
             link.append(heading, excerpt);
             link.addEventListener("click", closeSearch);
             results.append(link);

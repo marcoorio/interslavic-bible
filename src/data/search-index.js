@@ -30,7 +30,7 @@ function extractVerses(source) {
     if (!line) continue;
 
     // Новые файлы хранят стихи в формате "номер|текст".
-    const structured = line.match(/^(~?)(\\d+)\\|(.*)$/);
+    const structured = line.match(/^(~?)(\d+)\|(.*)$/);
     if (structured) {
       if (structured[1] === "~") {
         if (lastVerse) lastVerse.text += " " + structured[3].trim();
@@ -50,7 +50,7 @@ function extractVerses(source) {
       continue;
     }
 
-    const matches = [...line.matchAll(/(?:^|\\s)(\\d{1,2})[.)]?\\s+/g)];
+    const matches = [...line.matchAll(/(?:^|\s)(\d{1,2})[.)]?\s+/g)];
     if (!matches.length) continue;
 
     for (let i = 0; i < matches.length; i++) {
