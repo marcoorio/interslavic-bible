@@ -116,7 +116,12 @@ import { oldTestament, newTestament } from "../data/books.js";
     if (!hero) return;
 
     const heroBottom = hero.getBoundingClientRect().bottom + window.scrollY;
-    window.scrollTo({ top: heroBottom, behavior: "smooth" });
+    const header = document.querySelector<HTMLElement>(".site-header");
+    const headerHeight = header?.getBoundingClientRect().height ?? 0;
+    window.scrollTo({
+      top: heroBottom - headerHeight,
+      behavior: "smooth",
+    });
   });
 
   const tabs = document.querySelectorAll<HTMLButtonElement>(".testament-tab");
