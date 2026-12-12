@@ -2,17 +2,17 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { biblicalPlaces } from "../../data/biblical-places.js";
 ---
-<BaseLayout title="Biblijsky atlas — Svečeno Pismo" description="Geografična karta biblijskih mest i sobytij.">
+<BaseLayout title="Biblijsky atlas — Svečeno Pismo" description="Istoričny atlas biblijskih zemij i mest.">
   <main class="atlas-page">
     <div class="atlas-intro">
       <a class="back-link" href={import.meta.env.BASE_URL}>← Na glavnu</a>
-      <span class="eyebrow">GEOGRAFIJA SVEČENEGO PISMA</span>
+      <span class="eyebrow">ISTORIČNA GEOGRAFIJA SVEČENEGO PISMA</span>
       <h1>Biblijsky atlas</h1>
       <p>Odkryvajte mesta, v kotoryh razvijali se biblijske sobytija. Izberite oznaku na kartě ili mesto iz spiska, da pročitate kratko opisanje i najdete povezane glavy.</p>
     </div>
     <div class="atlas-layout">
       <section class="map-panel" aria-label="Geografična karta biblijskih zemij">
-        <div class="map-heading"><span>VOSTOČNO SREDOZEMNO MORE</span><span class="map-note">Realna karta · OpenStreetMap</span></div>
+        <div class="map-heading"><span>VOSTOČNO SREDOZEMNO MORE</span><span class="map-note">Istorična karta · istočno Sredozemje</span></div>
         <div id="biblical-map" class="map" role="region" aria-label="Interaktivna geografična karta biblijskih mest"></div>
         <div class="map-legend"><span><i class="dot"></i> Grad / mesto</span><span><i class="dot water-dot"></i> Voda</span><span class="map-hint">Povećajte i poměščajte kartu</span></div>
       </section>
@@ -29,7 +29,7 @@ import { biblicalPlaces } from "../../data/biblical-places.js";
         </article>
       </aside>
     </div>
-    <p class="atlas-disclaimer">Karta prikazuje realne geografske kontury i nazvy iz OpenStreetMap. Oznake biblijskih mest služe orientaciji; nekotorye drevne lokacije sut približne.</p>
+    <p class="atlas-disclaimer">Geografična osnova prikazuje realne kontury pobrěžij i suši. Nazvy oblastij odražajut biblijsku i antičnu geografiju, no ne predstavljajut točne politične granice od ednoj konkretnoj epohi. Položenja nekotoryh drevnyh mest sut približne.</p>
   </main>
   <script type="application/json" id="atlas-data" set:html={JSON.stringify(biblicalPlaces)}></script>
 </BaseLayout>
@@ -40,9 +40,9 @@ import { biblicalPlaces } from "../../data/biblical-places.js";
   const detail = document.querySelector("#place-detail");
   const rows = [...document.querySelectorAll(".place-row")];
   const search = document.querySelector("#place-search");
-  const map = L.map("biblical-map", { scrollWheelZoom: false }).setView([35.1, 30.5], 5);
+  const map = L.map("biblical-map", { scrollWheelZoom: false }).setView([34.2, 29.5], 4.7);
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    maxZoom: 18,
+    maxZoom: 13,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   }).addTo(map);
   const icons = {
@@ -51,6 +51,8 @@ import { biblicalPlaces } from "../../data/biblical-places.js";
     island: L.divIcon({className:"atlas-pin island-pin", html:"<span></span>", iconSize:[18,18], iconAnchor:[9,9]})
   };
   const markerById = new Map();
+  const ancientRegions = [["MALA AZIJA",38.7,30.0],["SIRIA",35.5,38.0],["FENIKIJA",33.9,35.3],["GALILEJA",32.9,35.4],["SAMARIJA",32.2,35.2],["JUDEJA",31.5,35.1],["EGIPET",29.5,30.5],["ARAVIJA",28.7,37.0],["KRETA",35.1,24.8],["GRČIJA",38.1,22.5]];
+  ancientRegions.forEach(([name,lat,lon]) => L.marker([lat,lon],{interactive:false,icon:L.divIcon({className:"ancient-region-label",html:name,iconSize:null})}).addTo(map));
   function selectPlace(id, pan = false) {
     const place = data.find(item => item.id === id);
     if (!place || !detail) return;
@@ -96,16 +98,16 @@ import { biblicalPlaces } from "../../data/biblical-places.js";
 .atlas-intro h1{margin:12px 0 16px;font-family:var(--font-main);font-size:clamp(42px,7vw,68px);font-weight:400;letter-spacing:-.055em}
 .atlas-intro p{max-width:650px;margin:0 auto;color:var(--color-text-muted);font-size:14px;line-height:1.8}
 .atlas-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,.8fr);gap:18px;align-items:start}
-.map-panel,.place-panel{border:1px solid var(--color-border);border-radius:5px;background:var(--color-surface);overflow:hidden}
+.map-panel,.place-panel{border:1px solid #c8b995;border-radius:2px;background:#f2e8d2;overflow:hidden;box-shadow:inset 0 0 0 4px #e7dcc0,inset 0 0 0 5px #c8b995}
 .map-heading,.place-panel-top{display:flex;justify-content:space-between;gap:12px;padding:17px 20px;border-bottom:1px solid var(--color-border);color:var(--color-primary);font-size:10px;font-weight:700;letter-spacing:.13em}
 .map-note,.place-count{color:var(--color-text-muted);font-weight:400;letter-spacing:0}
-.map{width:100%;height:620px;background:#e8edf0}
-:global(.leaflet-container){font-family:inherit;z-index:0}
+.map{width:100%;height:620px;background:#e7dcc0}
+:global(.leaflet-container){font-family:inherit;z-index:0;background:#e7dcc0}\n:global(.leaflet-tile){filter:sepia(.78) saturate(.58) contrast(.91) brightness(1.04)}\n:global(.leaflet-control-zoom a){color:#66553d!important;background:#f1e6cc!important;border-color:#b8a681!important}\n:global(.leaflet-control-attribution){background:#eee2c8cc!important;color:#76664c!important}
 :global(.atlas-pin){background:transparent;border:0}
-:global(.atlas-pin span){display:block;width:13px;height:13px;border:2px solid white;border-radius:50%;background:#9b4653;box-shadow:0 1px 5px #26323880}
-:global(.atlas-pin.water-pin span){background:#438da2}
-:global(.atlas-pin.island-pin span){background:#b18b4b}
-:global(.atlas-pin.active span){width:17px;height:17px;margin:-2px;outline:3px solid #9b465355}
+:global(.atlas-pin span){display:block;width:12px;height:12px;border:2px solid #f3e6c9;border-radius:50%;background:#8b3f35;box-shadow:0 1px 3px #44351f99}
+:global(.atlas-pin.water-pin span){background:#557d82}
+:global(.atlas-pin.island-pin span){background:#9a7742}
+:global(.atlas-pin.active span){width:17px;height:17px;margin:-2px;outline:3px solid #8b3f3544}\n:global(.ancient-region-label){background:transparent;border:0;color:#76664b;font-family:Georgia,serif;font-size:11px;font-style:italic;font-weight:700;letter-spacing:.17em;text-shadow:0 1px 0 #f5ebd5,1px 0 #f5ebd5,-1px 0 #f5ebd5,0 -1px #f5ebd5;white-space:nowrap;text-align:center}
 .map-legend{display:flex;align-items:center;gap:20px;padding:14px 20px;border-top:1px solid var(--color-border);color:var(--color-text-muted);font-size:11px}
 .map-legend span{display:flex;align-items:center;gap:7px}.dot{display:block;width:10px;height:10px;border-radius:50%;background:#9b4653}.water-dot{background:#438da2}.map-hint{margin-left:auto}
 .place-panel{display:flex;flex-direction:column}
@@ -113,10 +115,10 @@ import { biblicalPlaces } from "../../data/biblical-places.js";
 .place-search input{width:100%;padding:11px 12px;border:1px solid var(--color-border);border-radius:4px;background:var(--color-background);color:var(--color-text);font:inherit;font-size:13px}
 .place-list{max-height:330px;overflow:auto;border-bottom:1px solid var(--color-border)}
 .place-row{display:flex;width:100%;justify-content:space-between;align-items:center;padding:11px 18px;border:0;border-bottom:1px solid var(--color-border);background:transparent;color:var(--color-text);text-align:left;cursor:pointer}
-.place-row:hover,.place-row.active{background:var(--tile-tint-2)}
+.place-row:hover,.place-row.active{background:#e8dcc2}
 .place-row[hidden]{display:none}.place-row strong,.place-row small{display:block}.place-row strong{font-family:var(--font-main);font-size:15px;font-weight:400}.place-row small{margin-top:3px;color:var(--color-text-muted);font-size:10px}
 .place-row>span:last-child{color:var(--color-primary)}
-.place-detail{padding:22px 20px 24px}.place-detail h2{margin:9px 0 10px;font-family:var(--font-main);font-size:27px;font-weight:400}.place-detail p{color:var(--color-text-muted);font-size:12px;line-height:1.75}
+.place-detail{padding:22px 20px 24px}.place-detail h2{margin:9px 0 10px;font-family:Georgia,serif;font-size:27px;font-weight:400;color:#493f30}.place-detail p{color:var(--color-text-muted);font-size:12px;line-height:1.75}
 .reference-label{display:block;margin:20px 0 9px;color:var(--color-text-muted);font-size:10px;font-weight:700;letter-spacing:.12em}
 .reference-links{display:flex;flex-wrap:wrap;gap:7px}.reference-links a{padding:7px 10px;border:1px solid var(--color-border);border-radius:4px;color:var(--color-primary);font-size:11px}
 .atlas-disclaimer{margin:18px 0 0;color:var(--color-text-muted);font-size:10px;line-height:1.6;text-align:center}
