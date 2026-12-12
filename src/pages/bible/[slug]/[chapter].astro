@@ -281,13 +281,7 @@ const verseLookup = {
                           {"\u00A0"}
                         </>
                       )}
-                      {book.slug === "acts" && Number(chapter) === 13 && number === "4" ? (
-                        <>
-                          Oni togdy poslani byvši od Duha Svetogo, prišli do <a class="geo-place-link" href="#geo-explorer" data-place="seleucia">Seleuciji</a>, a odtud pluli do <a class="geo-place-link" href="#geo-explorer" data-place="cyprus">Kipra</a>.
-                        </>
-                      ) : (
-                        <>{text}{" "}</>
-                      )}
+                      {text}{" "}
                     </span>
                   );
                 })}
@@ -332,20 +326,6 @@ const verseLookup = {
         </aside>
       ) : null}
     </div>
-
-    {book.slug === "acts" && Number(chapter) === 13 ? (
-      <section class="geo-explorer" id="geo-explorer" aria-labelledby="geo-title">
-        <div class="geo-heading">
-          <span class="geo-kicker">GEOGRAFIJA BIBLIJE · DEJANJA 13:4</span>
-          <h2 id="geo-title">Put iz Seleucije do Kipra</h2>
-          <p>Izberite geografsko ime v stihu, aby otvoriti opis i pokazati jego na kartě.</p>
-        </div>
-        <div class="geo-details" id="geo-details" aria-live="polite">
-          <p class="geo-placeholder">Kliknite na <strong>Seleuciju</strong> ili <strong>Kipr</strong> v stihu 4.</p>
-        </div>
-        <a class="geo-map-link" id="geo-map-link" href="https://www.openstreetmap.org/#map=6/35.55/34.95" target="_blank" rel="noopener noreferrer">Otvoriť kartu v OpenStreetMap ↗</a>
-      </section>
-    ) : null}
 
     {hasComparison ? (
       <script
@@ -400,51 +380,6 @@ const verseLookup = {
 </BaseLayout>
 
 <script>
-  const geoExplorer = document.querySelector<HTMLElement>("#geo-explorer");
-  const geoDetails = document.querySelector<HTMLElement>("#geo-details");
-  const geoMapLink = document.querySelector<HTMLAnchorElement>("#geo-map-link");
-
-  const geoPlaces = {
-    seleucia: {
-      name: "Seleucija Pierija",
-      kind: "Morsko pristanišče pri Antiohiji v Siriji",
-      description: "Od tod su Pavel i Barnabas krenuli morskim putem. Grad se nalazil na obali Sredozemnogo morja, blizko ustja Oronta i Antiohije.",
-      coordinates: "35.92,36.00",
-      map: "https://www.openstreetmap.org/?mlat=36.00&mlon=35.92#map=11/36.00/35.92"
-    },
-    cyprus: {
-      name: "Kipr",
-      kind: "Ostrov v istočnom Sredozemnom morju",
-      description: "Stih govori o plovbě do Kipra. Slědujuči stih (Dějanja 13:5) naziva Salamisu jako město, kde oni prědali slovo Božje.",
-      coordinates: "35.18,33.90",
-      map: "https://www.openstreetmap.org/?mlat=35.18&mlon=33.90#map=9/35.18/33.90"
-    }
-  };
-
-  geoExplorer?.querySelectorAll<HTMLAnchorElement>("[data-place]").forEach((link) => {
-    link.addEventListener("click", (event) => {
-      event.preventDefault();
-      const place = geoPlaces[link.dataset.place as keyof typeof geoPlaces];
-      if (!place || !geoDetails || !geoMapLink) return;
-
-      geoDetails.replaceChildren();
-      const title = document.createElement("h3");
-      title.textContent = place.name;
-      const kind = document.createElement("p");
-      kind.className = "geo-kind";
-      kind.textContent = place.kind;
-      const description = document.createElement("p");
-      description.textContent = place.description;
-      const coordinates = document.createElement("p");
-      coordinates.className = "geo-coordinates";
-      coordinates.textContent = "Približne koordinate: " + place.coordinates;
-      geoDetails.append(title, kind, description, coordinates);
-      geoMapLink.href = place.map;
-      geoMapLink.textContent = "Pokazati " + place.name + " v OpenStreetMap ↗";
-      geoExplorer?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    });
-  });
-
   const verseNumbers = document.querySelectorAll<HTMLElement>(".verse-number");
   const lookupElement = document.querySelector<HTMLScriptElement>("#verse-lookup");
   const comparisonReference = document.querySelector<HTMLElement>("#comparison-reference");
@@ -556,20 +491,6 @@ const verseLookup = {
   :global(.comparison-translation h3) { margin:0 0 12px; color:var(--color-primary); font:600 17px/1.4 var(--font-main); letter-spacing:0; text-transform:none; }
   :global(.comparison-translation p) { margin:0; color:var(--color-text); font:14px/1.65 var(--font-main); }
   .comparison-empty { padding:24px 0; }
-  .geo-explorer { margin-top:42px; padding:25px 28px; border:1px solid var(--color-border); border-radius:4px; background:var(--color-surface); }
-  .geo-heading { padding-bottom:16px; border-bottom:1px solid var(--color-border); }
-  .geo-kicker { color:var(--color-primary); font:700 10px var(--font-main); letter-spacing:.14em; }
-  .geo-heading h2 { margin:9px 0 7px; color:var(--color-text); font:400 25px/1.3 var(--font-main); }
-  .geo-heading p,.geo-details p { color:var(--color-text-muted); font:14px/1.7 var(--font-main); }
-  .geo-details { min-height:112px; padding:15px 0 8px; }
-  .geo-details h3 { margin:0 0 5px; color:var(--color-text); font:500 20px/1.4 var(--font-main); }
-  .geo-details p { margin:6px 0; }
-  .geo-details .geo-kind { color:var(--color-primary); font-weight:600; }
-  .geo-details .geo-coordinates { font-size:12px; }
-  .geo-place-link { color:var(--color-primary); text-decoration:underline; text-decoration-color:color-mix(in srgb,var(--color-primary) 45%,transparent); text-underline-offset:3px; cursor:pointer; }
-  .geo-place-link:hover,.geo-place-link:focus-visible { text-decoration-color:var(--color-primary); outline:none; }
-  .geo-map-link { display:inline-flex; align-items:center; min-height:42px; padding:0 14px; border:1px solid var(--color-primary); border-radius:4px; color:var(--color-primary); font:600 13px var(--font-main); text-decoration:none; }
-  .geo-map-link:hover { background:var(--color-primary-soft); }
   .chapter-navigation { display:flex; justify-content:space-between; align-items:center; margin-top:60px; padding-top:26px; border-top:1px solid var(--color-border); }
   .chapter-arrow { width:42px; height:42px; display:grid; place-items:center; border:1px solid var(--color-border); border-radius:4px; color:var(--color-primary); background:var(--color-surface); transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease; }
   .chapter-arrow svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; transition:transform .2s ease; }
