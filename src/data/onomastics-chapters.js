@@ -18,6 +18,16 @@ import { onomastics } from "./onomastics.js";
  * }
  */
 export const onomasticsByChapter = {
+  "song-of-solomon": {
+    1: { people: ["solomon", "pharaoh"], places: ["jerusalem", "kedar", "en-gedi"], peoples: [], divine: [] },
+    2: { people: [], places: ["jerusalem"], peoples: [], divine: [] },
+    3: { people: ["solomon"], places: ["jerusalem", "zion"], peoples: ["israelites"], divine: [] },
+    4: { people: ["david"], places: ["gilead", "lebanon", "amana", "senir", "hermon"], peoples: [], divine: [] },
+    5: { people: [], places: ["jerusalem", "lebanon"], peoples: [], divine: [] },
+    6: { people: [], places: ["tirzah", "jerusalem", "mahanaim", "gilead"], peoples: [], divine: [] },
+    7: { people: [], places: ["heshbon", "bath-rabbim", "damascus", "carmel", "lebanon"], peoples: [], divine: [] },
+    8: { people: ["solomon"], places: ["jerusalem", "baal-hamon"], peoples: [], divine: ["jah"] }
+  },
   ecclesiastes: {
     1: { people: ["david"], places: ["jerusalem", "israel"], peoples: [], divine: ["god"] },
     2: { people: [], places: [], peoples: [], divine: ["god"] },
