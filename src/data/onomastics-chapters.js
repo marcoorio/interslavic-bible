@@ -1,3 +1,5 @@
+import { onomastics } from "./onomastics.js";
+
 /**
  * Привязка ономастических статей к отдельным главам.
  *
@@ -45,7 +47,7 @@ export function getOnomasticGroups(bookSlug, chapterNumber) {
   return categories
     .map(([key, title]) => ({
       title,
-      entries: [...new Set(chapterData[key] ?? [])]
+      entries: [...new Set(chapterData[key] ?? [])].filter((slug) => Object.hasOwn(onomastics, slug))
     }))
     .filter((group) => group.entries.length > 0);
 }
