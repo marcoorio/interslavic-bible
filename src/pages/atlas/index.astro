@@ -112,9 +112,8 @@ import { biblicalPlaces } from "../../data/biblical-places.js";
     markers.each(function(d){markerNodes.set(d.id,this);});
     zoomBehavior = d3.zoom().scaleExtent([1,8]).on("zoom",event=>{
       mapLayer.attr("transform",event.transform);
-      markerLayer.selectAll("circle").attr("r",5/event.transform.k);
-      markerLayer.selectAll("text").attr("font-size",10/event.transform.k).attr("stroke-width",3/event.transform.k);
-      markerLayer.selectAll("circle").attr("stroke-width",1.6/event.transform.k);
+      markerLayer.selectAll("circle").style("r",5/event.transform.k).style("stroke-width",1.6/event.transform.k);
+      markerLayer.selectAll("text").style("font-size",10/event.transform.k).style("stroke-width",3/event.transform.k);
     });
     svg.call(zoomBehavior);
     status.textContent = "Fizična karta · bez državnyh granic";
