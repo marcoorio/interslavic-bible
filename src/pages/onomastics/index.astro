@@ -1,0 +1,124 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { onomastics } from "../../data/onomastics.js";
+
+const base = import.meta.env.BASE_URL;
+const collator = new Intl.Collator("ru", { sensitivity: "base" });
+
+const sections = [
+  { id: "people", label: "Люди", matches: (category) => category === "Имя человека" || category === "Титул правителя" },
+  { id: "places", label: "Географические названия", matches: (category) => category.startsWith("Географическое название") },
+  { id: "peoples", label: "Народы и группы жителей", matches: (category) => category.startsWith("Название народа") || category.startsWith("Название жителей") },
+  { id: "divine", label: "Божественные наименования", matches: (category) => category.startsWith("Божественное") }
+];
+
+const entriesBySection = Object.fromEntries(
+  sections.map((section) => [
+    section.id,
+    Object.entries(onomastics)
+      .filter(([, entry]) => section.matches(entry.category))
+      .map(([slug, entry]) => ({ slug, ...entry }))
+      .sort((a, b) => collator.compare(a.title, b.title))
+  ])
+);
+---
+
+<BaseLayout title="Slovnik — Svečeno Pismo" description="Алфавитный ономастический словарь библейских имён и названий.">
+  <main class="dictionary-page" lang="ru" data-no-transliterate>
+    <div class="dictionary-container">
+      <a class="back-link" href={base}>← На главную</a>
+      <header class="dictionary-heading">
+        <span class="section-label">ОНОМАСТИКА БИБЛИИ</span>
+        <h1>Slovnik</h1>
+        <p>Библейские имена и названия, их происхождение и формы в славянских языках.</p>
+      </header>
+
+      <div class="dictionary-tabs" role="tablist" aria-label="Категории словаря">
+        {sections.map((section, index) => (
+          <button
+            class:list={["dictionary-tab", { active: index === 0 }]}
+            id={`tab-${section.id}`}
+            type="button"
+            role="tab"
+            aria-selected={index === 0 ? "true" : "false"}
+            aria-controls={`panel-${section.id}`}
+            data-section={section.id}
+          >
+            {section.label}
+            <span class="tab-count">{entriesBySection[section.id].length}</span>
+          </button>
+        ))}
+      </div>
+
+      {sections.map((section, index) => (
+        <section
+          class="dictionary-panel"
+          id={`panel-${section.id}`}
+          role="tabpanel"
+          aria-labelledby={`tab-${section.id}`}
+          hidden={index !== 0}
+        >
+          <div class="entries-list">
+            {entriesBySection[section.id].map((entry) => (
+              <a class="dictionary-entry" href={`${base}onomastics/${entry.slug}/`}>
+                <span class="entry-main">
+                  <strong>{entry.title}</strong>
+                  <span>{entry.transliteration}</span>
+                </span>
+                <span class="entry-original" dir="auto">{entry.original}</span>
+                <span class="entry-arrow" aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </div>
+          {!entriesBySection[section.id].length && <p class="empty-note">В этой категории пока нет статей.</p>}
+        </section>
+      ))}
+    </div>
+  </main>
+</BaseLayout>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>(".dictionary-tab");
+  const panels = document.querySelectorAll<HTMLElement>(".dictionary-panel");
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const selected = tab.dataset.section;
+      tabs.forEach((item) => {
+        const active = item === tab;
+        item.classList.toggle("active", active);
+        item.setAttribute("aria-selected", String(active));
+      });
+      panels.forEach((panel) => {
+        panel.hidden = panel.id !== `panel-${selected}`;
+      });
+    });
+  });
+</script>
+
+<style>
+  .dictionary-page{min-height:calc(100vh - 180px);padding:54px 20px 100px;color:var(--color-text);background:var(--color-background)}
+  .dictionary-container{width:min(100%,900px);margin:0 auto}
+  .back-link{display:inline-block;margin-bottom:34px;color:var(--color-primary);font-size:14px;text-decoration:none}
+  .back-link:hover{text-decoration:underline}
+  .dictionary-heading{text-align:center;margin:0 auto 38px}
+  .section-label{display:block;margin-bottom:13px;color:var(--color-primary);font-size:10px;font-weight:700;letter-spacing:.2em}
+  .dictionary-heading h1{margin:0 0 13px;font:400 clamp(42px,7vw,64px)/1.05 var(--font-main);letter-spacing:-.05em}
+  .dictionary-heading p{max-width:560px;margin:0 auto;color:var(--color-text-muted);font-size:15px;line-height:1.7}
+  .dictionary-tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin:0 auto 28px}
+  .dictionary-tab{display:inline-flex;align-items:center;gap:9px;padding:11px 15px;border:1px solid transparent;border-radius:4px;color:var(--color-text-muted);background:transparent;font-size:12px;font-weight:600;cursor:pointer;transition:.2s ease}
+  .dictionary-tab:hover{color:var(--color-primary)}
+  .dictionary-tab.active{border-color:var(--color-primary-soft);color:var(--color-primary);background:var(--color-surface);box-shadow:0 3px 12px rgba(49,39,33,.04)}
+  .tab-count{color:var(--color-text-muted);font-size:10px;font-weight:500}
+  .dictionary-panel[hidden]{display:none}
+  .entries-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .dictionary-entry{min-width:0;display:flex;align-items:center;gap:12px;padding:15px 16px;border:1px solid var(--color-border);border-radius:4px;color:var(--color-text);background:var(--color-surface);text-decoration:none;transition:border-color .2s ease,transform .2s ease}
+  .dictionary-entry:hover{transform:translateY(-1px);border-color:#c9a6aa}
+  .entry-main{min-width:0;display:flex;flex-direction:column;gap:4px}
+  .entry-main strong{font-family:var(--font-main);font-size:16px;font-weight:500}
+  .entry-main>span{color:var(--color-text-muted);font-size:11px}
+  .entry-original{margin-left:auto;color:var(--color-text-muted);font-size:14px;text-align:right}
+  .entry-arrow{color:#b4a9a0;font-size:14px}
+  .empty-note{text-align:center;color:var(--color-text-muted);padding:35px 0}
+  @media(max-width:620px){.dictionary-page{padding:34px 14px 70px}.dictionary-heading{margin-bottom:28px}.dictionary-tabs{justify-content:flex-start;gap:5px}.dictionary-tab{padding:10px 11px;font-size:11px}.entries-list{grid-template-columns:1fr}.dictionary-entry{padding:13px 14px}}
+</style>
