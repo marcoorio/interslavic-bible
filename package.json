@@ -10,8 +10,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "predev": "python3 scripts/generate-biblia-tysiaclecia.py",
-    "prebuild": "python3 scripts/generate-biblia-tysiaclecia.py"
+    "predev": "python3 scripts/generate-biblia-tysiaclecia.py && python3 scripts/generate-synodal-gospels.py",
+    "prebuild": "python3 scripts/generate-biblia-tysiaclecia.py && python3 scripts/generate-synodal-gospels.py"
   },
   "dependencies": {
     "astro": "^7.4.14"
