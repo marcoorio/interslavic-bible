@@ -63,7 +63,7 @@ const entriesBySection = Object.fromEntries(
               <a class="dictionary-entry" href={`${base}onomastics/${entry.slug}/`}>
                 <span class="entry-main">
                   <strong>{entry.title}</strong>
-                  <span>{entry.transliteration}</span>
+                  <span data-no-transliterate>{entry.transliteration}</span>
                 </span>
                 <span class="entry-original" dir="auto">{entry.original}</span>
                 <span class="entry-arrow" aria-hidden="true">↗</span>
@@ -105,9 +105,9 @@ const entriesBySection = Object.fromEntries(
   .section-label{display:block;margin-bottom:13px;color:var(--color-primary);font-size:10px;font-weight:700;letter-spacing:.2em}
   .dictionary-heading h1{margin:0 0 13px;font:400 clamp(42px,7vw,64px)/1.05 var(--font-main);letter-spacing:-.05em}
   .dictionary-heading p{max-width:560px;margin:0 auto;color:var(--color-text-muted);font-size:15px;line-height:1.7}
-  .dictionary-tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin:0 auto 28px}
-  .dictionary-tab{display:inline-flex;align-items:center;gap:9px;padding:11px 15px;border:1px solid transparent;border-radius:4px;color:var(--color-text-muted);background:transparent;font-size:12px;font-weight:600;cursor:pointer;transition:.2s ease}
-  .dictionary-tab:hover{color:var(--color-primary)}
+  .dictionary-tabs{display:flex;justify-content:flex-start;flex-wrap:nowrap;gap:7px;margin:0 auto 28px;overflow-x:auto;overflow-y:hidden;padding:0 0 10px;scrollbar-width:thin;scrollbar-color:var(--color-primary-soft) transparent;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .dictionary-tab{display:inline-flex;flex:0 0 auto;white-space:nowrap;align-items:center;gap:9px;padding:11px 15px;border:1px solid transparent;border-radius:4px;color:var(--color-text-muted);background:transparent;font-size:12px;font-weight:600;cursor:pointer;transition:.2s ease}
+  .dictionary-tab:hover{color:var(--color-primary)}\n  .dictionary-tabs::-webkit-scrollbar{height:4px}\n  .dictionary-tabs::-webkit-scrollbar-thumb{border-radius:4px;background:var(--color-primary-soft)}
   .dictionary-tab.active{border-color:var(--color-primary-soft);color:var(--color-primary);background:var(--color-surface);box-shadow:0 3px 12px rgba(49,39,33,.04)}
   .tab-count{color:var(--color-text-muted);font-size:10px;font-weight:500}
   .dictionary-panel[hidden]{display:none}
