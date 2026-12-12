@@ -546,6 +546,7 @@ const verseLookup = {
   .reading-layout.has-comparison .chapter-text p { margin-block:0 !important; text-indent:1.5em !important; }
   .verse { border-radius:3px; }
   :global(.onomastic-link) { color:color-mix(in srgb,var(--color-primary) 68%,var(--color-text)); text-decoration:underline; text-decoration-color:color-mix(in srgb,var(--color-primary) 28%,transparent); text-decoration-thickness:1px; text-underline-offset:3px; border-radius:2px; transition:color .18s ease,text-decoration-color .18s ease,background .18s ease; }
+  :global(html[data-theme="dark"] .onomastic-link) { color:color-mix(in srgb,var(--color-text-muted) 88%,var(--color-text)); text-decoration-color:color-mix(in srgb,var(--color-text-muted) 30%,transparent); }
   :global(.onomastic-link:hover),:global(.onomastic-link:focus-visible) { color:var(--color-primary); background:var(--color-primary-soft); text-decoration-color:var(--color-primary); outline:none; }
   .verse-number { padding:0 3px; color:var(--color-primary); font-family:var(--font-main); font-size:.68em; font-weight:700; vertical-align:super; cursor:pointer; }
   .verse-number:hover,.verse-number:focus-visible { border-radius:3px; background:var(--color-primary-soft); outline:none; }
