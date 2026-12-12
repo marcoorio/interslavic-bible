@@ -1,0 +1,192 @@
+---
+---
+<div class="feedback-widget" data-no-transliterate>
+  <button class="feedback-fab" id="feedback-open" type="button">Сообщить о проблеме</button>
+  <button class="feedback-selection" id="feedback-selection" type="button">Сообщить об ошибке</button>
+
+  <div class="feedback-modal" id="feedback-modal" aria-hidden="true">
+    <div class="feedback-backdrop" id="feedback-backdrop"></div>
+    <section class="feedback-dialog" role="dialog" aria-modal="true" aria-labelledby="feedback-title">
+      <div class="feedback-heading">
+        <div>
+          <span class="feedback-eyebrow">ОБРАТНАЯ СВЯЗЬ</span>
+          <h2 id="feedback-title">Сообщить о проблеме</h2>
+        </div>
+        <button class="feedback-close" id="feedback-close" type="button" aria-label="Закрыть">×</button>
+      </div>
+      <form id="feedback-form">
+        <label class="feedback-field">
+          <span>Тип обращения</span>
+          <select name="fi-select-category" required>
+            <option value="Ошибка в тексте">Ошибка в тексте</option>
+            <option value="Техническая проблема">Техническая проблема</option>
+            <option value="Предложение">Предложение</option>
+          </select>
+        </label>
+        <label class="feedback-field">
+          <span>Описание</span>
+          <textarea name="fi-text-description" rows="5" placeholder="Опишите проблему или предложение…" required></textarea>
+        </label>
+        <label class="feedback-field">
+          <span>Скриншот или файл <small>(необязательно)</small></span>
+          <input type="file" name="fi-file-attachment" accept="image/*,.pdf,.txt" />
+        </label>
+        <input type="hidden" name="fi-text-page" />
+        <input type="hidden" name="fi-text-url" />
+        <input type="hidden" name="fi-text-reference" />
+        <input type="hidden" name="fi-text-translation" />
+        <input type="hidden" name="fi-text-selected-text" />
+        <p class="feedback-context" id="feedback-context">К обращению автоматически приложится адрес страницы.</p>
+        <p class="feedback-status" id="feedback-status" aria-live="polite"></p>
+        <div class="feedback-actions">
+          <button class="feedback-cancel" id="feedback-cancel" type="button">Отмена</button>
+          <button class="feedback-submit" type="submit">Отправить</button>
+        </div>
+      </form>
+      <div class="feedback-success" id="feedback-success" hidden>
+        <h3>Сообщение отправлено</h3>
+        <p>Спасибо. Обращение сохранено, и мы сможем его рассмотреть.</p>
+        <button class="feedback-submit" id="feedback-done" type="button">Закрыть</button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script is:inline src="https://forminit.com/sdk/v1/forminit.js"></script>
+<script is:inline>
+(() => {
+  const FORM_ID = "5128ougf4aa";
+  const modal = document.getElementById("feedback-modal");
+  const form = document.getElementById("feedback-form");
+  const openButton = document.getElementById("feedback-open");
+  const selectionButton = document.getElementById("feedback-selection");
+  const status = document.getElementById("feedback-status");
+  const contextNote = document.getElementById("feedback-context");
+  const success = document.getElementById("feedback-success");
+  let selectedText = "";
+
+  if (!modal || !form) return;
+
+  const field = name => form.querySelector('[name="' + name + '"]');
+
+  function closeModal() {
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("feedback-open");
+  }
+
+  function openModal(text = "") {
+    selectedText = text;
+    const verse = text ? findSelectedVerse() : null;
+    field("fi-text-page").value = document.title;
+    field("fi-text-url").value = window.location.href;
+    field("fi-text-reference").value = verse
+      ? [verse.dataset.book, verse.dataset.chapter, verse.dataset.number].filter(Boolean).join(" ")
+      : "";
+    field("fi-text-translation").value = verse?.dataset.language || "";
+    field("fi-text-selected-text").value = text;
+    contextNote.textContent = verse
+      ? "Страница и библейский стих " + field("fi-text-reference").value + " приложены автоматически."
+      : "Адрес страницы приложен автоматически." + (text ? " Выделенный фрагмент также приложен." : "");
+    form.hidden = false;
+    success.hidden = true;
+    status.textContent = "";
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("feedback-open");
+    selectionButton.classList.remove("is-visible");
+    window.setTimeout(() => field("fi-select-category").focus(), 80);
+  }
+
+  function findSelectedVerse() {
+    const selection = window.getSelection();
+    if (!selection || !selection.rangeCount) return null;
+    let node = selection.getRangeAt(0).commonAncestorContainer;
+    if (node.nodeType === Node.TEXT_NODE) node = node.parentElement;
+    return node instanceof Element ? node.closest(".verse") : null;
+  }
+
+  function updateSelectionButton() {
+    const selection = window.getSelection();
+    const text = selection?.toString().trim() || "";
+    if (text.length < 3 || modal.classList.contains("is-open")) {
+      selectionButton.classList.remove("is-visible");
+      return;
+    }
+    const range = selection.getRangeAt(0);
+    const rect = range.getBoundingClientRect();
+    if (!rect.width && !rect.height) return;
+    selectedText = text;
+    selectionButton.style.left = Math.min(Math.max(12, rect.left + rect.width / 2 - 78), window.innerWidth - 168) + "px";
+    selectionButton.style.top = Math.max(12, rect.top - 46) + "px";
+    selectionButton.classList.add("is-visible");
+  }
+
+  openButton?.addEventListener("click", () => openModal(""));
+  selectionButton?.addEventListener("mousedown", event => event.preventDefault());
+  selectionButton?.addEventListener("click", () => openModal(selectedText));
+  document.addEventListener("mouseup", () => window.setTimeout(updateSelectionButton, 0));
+  document.addEventListener("touchend", () => window.setTimeout(updateSelectionButton, 80));
+  document.getElementById("feedback-close")?.addEventListener("click", closeModal);
+  document.getElementById("feedback-cancel")?.addEventListener("click", closeModal);
+  document.getElementById("feedback-done")?.addEventListener("click", closeModal);
+  document.getElementById("feedback-backdrop")?.addEventListener("click", closeModal);
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && modal.classList.contains("is-open")) closeModal();
+  });
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    const submit = form.querySelector('button[type="submit"]');
+    if (!window.Forminit) {
+      status.textContent = "Не удалось загрузить форму. Проверьте подключение к интернету и попробуйте ещё раз.";
+      return;
+    }
+    submit.disabled = true;
+    status.textContent = "Отправка…";
+    try {
+      const forminit = new window.Forminit();
+      const { error } = await forminit.submit(FORM_ID, new FormData(form));
+      if (error) throw new Error(error.message || "Не удалось отправить сообщение.");
+      form.hidden = true;
+      success.hidden = false;
+    } catch (error) {
+      status.textContent = error instanceof Error ? error.message : "Не удалось отправить сообщение. Попробуйте ещё раз.";
+    } finally {
+      submit.disabled = false;
+    }
+  });
+})();
+</script>
+
+<style is:global>
+.feedback-fab{position:fixed;z-index:1100;right:22px;bottom:22px;padding:12px 17px;border:1px solid var(--color-primary);border-radius:4px;background:var(--color-primary);color:#fff;font:600 13px var(--font-main);box-shadow:0 5px 22px rgba(40,30,30,.18);cursor:pointer;transition:transform .2s,background .2s}
+.feedback-fab:hover,.feedback-submit:hover{background:var(--color-primary-dark);transform:translateY(-1px)}
+.feedback-selection{position:fixed;z-index:2100;display:none;padding:9px 13px;border:0;border-radius:4px;background:var(--color-text);color:var(--color-surface);font:600 12px var(--font-main);box-shadow:0 4px 18px rgba(0,0,0,.2);cursor:pointer}
+.feedback-selection.is-visible{display:block}
+.feedback-modal{position:fixed;z-index:3000;inset:0;display:none;align-items:center;justify-content:center;padding:18px}
+.feedback-modal.is-open{display:flex}
+.feedback-backdrop{position:absolute;inset:0;background:rgba(30,26,27,.48);backdrop-filter:blur(3px)}
+.feedback-dialog{position:relative;z-index:1;width:min(520px,100%);max-height:min(90vh,760px);overflow-y:auto;padding:28px;border:1px solid var(--color-border);border-radius:7px;background:var(--color-surface);color:var(--color-text);box-shadow:0 24px 80px rgba(0,0,0,.24)}
+.feedback-heading{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;margin-bottom:22px}
+.feedback-eyebrow{color:var(--color-primary);font:700 10px var(--font-main);letter-spacing:.15em}
+.feedback-heading h2{margin:8px 0 0;font:500 25px/1.2 var(--font-main)}
+.feedback-close{width:34px;height:34px;border:0;background:transparent;color:var(--color-text-muted);font:28px/1 Arial;cursor:pointer}
+.feedback-field{display:block;margin:0 0 17px}
+.feedback-field>span{display:block;margin-bottom:7px;font:600 13px var(--font-main)}
+.feedback-field small{color:var(--color-text-muted);font-weight:400}
+.feedback-field input,.feedback-field select,.feedback-field textarea{width:100%;padding:11px 12px;border:1px solid var(--color-border);border-radius:4px;background:var(--color-background);color:var(--color-text);font:14px/1.5 var(--font-main)}
+.feedback-field textarea{resize:vertical;min-height:120px}
+.feedback-field input[type=file]{font-size:12px}
+.feedback-context,.feedback-status{margin:0 0 14px;color:var(--color-text-muted);font-size:11px;line-height:1.5}
+.feedback-status{color:var(--color-primary)}
+.feedback-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+.feedback-cancel,.feedback-submit{padding:11px 17px;border:1px solid var(--color-border);border-radius:4px;font:600 13px var(--font-main);cursor:pointer}
+.feedback-cancel{background:transparent;color:var(--color-text)}
+.feedback-submit{border-color:var(--color-primary);background:var(--color-primary);color:#fff}
+.feedback-submit:disabled{opacity:.6;cursor:wait}
+.feedback-success h3{margin:0 0 9px;font:500 21px var(--font-main)}
+.feedback-success p{margin:0 0 20px;color:var(--color-text-muted);font-size:14px}
+body.feedback-open{overflow:hidden}
+@media(max-width:600px){.feedback-fab{right:14px;bottom:14px;padding:11px 13px;font-size:12px}.feedback-dialog{padding:22px 18px}.feedback-heading h2{font-size:22px}}
+</style>
