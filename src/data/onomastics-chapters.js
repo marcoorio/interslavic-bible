@@ -18,6 +18,20 @@ import { onomastics } from "./onomastics.js";
  * }
  */
 export const onomasticsByChapter = {
+  ecclesiastes: {
+    1: { people: ["david"], places: ["jerusalem", "israel"], peoples: [], divine: ["god"] },
+    2: { people: [], places: [], peoples: [], divine: ["god"] },
+    3: { people: [], places: [], peoples: [], divine: ["god"] },
+    4: { people: [], places: [], peoples: [], divine: [] },
+    5: { people: [], places: [], peoples: [], divine: ["god"] },
+    6: { people: [], places: [], peoples: [], divine: ["god"] },
+    7: { people: [], places: [], peoples: [], divine: ["god"] },
+    8: { people: [], places: [], peoples: [], divine: ["god"] },
+    9: { people: [], places: [], peoples: [], divine: ["god"] },
+    10: { people: [], places: [], peoples: [], divine: [] },
+    11: { people: [], places: [], peoples: [], divine: ["god"] },
+    12: { people: [], places: [], peoples: [], divine: ["god"] }
+  },
   ruth: {
     1: {
       people: ["elimelech", "naomi", "mahlon", "chilion", "orpah", "ruth"],
