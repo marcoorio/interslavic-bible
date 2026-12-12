@@ -22,12 +22,27 @@ const referenceBookRoutes = {
   "Екклесиаст": "ecclesiastes",
   "Песнь песней": "song-of-solomon"
 };
-function getReferenceLink(reference) {
-  const match = reference.match(/^(.+?)\s+(\d+)\s*:/);
-  if (!match) return null;
-  const bookSlug = referenceBookRoutes[match[1].trim()];
-  if (!bookSlug) return null;
-  return `${base}/bible/${bookSlug}/${match[2]}/`;
+function getReferenceItems(reference) {
+  let currentBookSlug = null;
+  return reference.split(/;\s*/).map((part) => {
+    const explicitBook = part.match(/^(.+?)\s+(\d+)\s*:/);
+    const chapterOnly = part.match(/^(\d+)\s*:/);
+    let chapter = null;
+
+    if (explicitBook) {
+      currentBookSlug = referenceBookRoutes[explicitBook[1].trim()] ?? null;
+      chapter = explicitBook[2];
+    } else if (chapterOnly) {
+      chapter = chapterOnly[1];
+    }
+
+    return {
+      label: part.trim(),
+      href: currentBookSlug && chapter
+        ? `${base}/bible/${currentBookSlug}/${chapter}/`
+        : null
+    };
+  });
 }
 ---
 <BaseLayout title={`${entry.title} — ономастический справочник`} description={entry.summary}>
@@ -61,14 +76,11 @@ function getReferenceLink(reference) {
         <h2>Упоминания в Библии</h2>
         <ul class="reference-list">
           {entry.references.flatMap((reference) =>
-            reference.split(/;\s*/).map((part) => {
-              const href = getReferenceLink(part);
-              return (
-                <li>
-                  {href ? <a href={href}>{part}</a> : part}
-                </li>
-              );
-            })
+            getReferenceItems(reference).map(({ label, href }) => (
+              <li>
+                {href ? <a href={href}>{label}</a> : label}
+              </li>
+            ))
           )}
         </ul>
       </section>
