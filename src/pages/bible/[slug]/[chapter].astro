@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { onomastics } from "../../../data/onomastics.js";
+import { getOnomasticGroups } from "../../../data/onomastics-chapters.js";
 import { allBooks } from "../../../data/books.js";
 
 import { ruth } from "../../../data/chapters/ruth.js";
@@ -299,14 +300,7 @@ const verseLookup = {
   bibliaTysiąclecia: createVerseLookup(bibliaTysiącleciaParagraphs)
 };
 
-const onomasticGroups = book.slug === "ruth" && Number(chapter) === 1
-  ? [
-      { title: "Люди", entries: ["elimelech", "naomi", "mahlon", "chilion", "orpah", "ruth"] },
-      { title: "Географические названия", entries: ["bethlehem", "judea", "moab"] },
-      { title: "Народы и группы жителей", entries: ["ephrathites", "moabites"] },
-      { title: "Божественные наименования", entries: ["jehovah", "god", "almighty"] }
-    ]
-  : [];
+const onomasticGroups = getOnomasticGroups(book.slug, Number(chapter));
 ---
 
 <BaseLayout
