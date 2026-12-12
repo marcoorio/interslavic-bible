@@ -445,7 +445,10 @@ const verseLookup = {
 </BaseLayout>
 
 <script>
+  import { linkifyOnomasticNames } from "../../../data/onomastics.js";
+
   const verseNumbers = document.querySelectorAll<HTMLElement>(".verse-number");
+  const baseUrl = document.querySelector<HTMLMetaElement>('meta[name="base-url"]')?.content ?? "";
   const lookupElement = document.querySelector<HTMLScriptElement>("#verse-lookup");
   const comparisonReference = document.querySelector<HTMLElement>("#comparison-reference");
   const comparisonResults = document.querySelector<HTMLElement>("#comparison-results");
@@ -496,7 +499,7 @@ const verseLookup = {
 
       const paragraph = document.createElement("p");
       paragraph.setAttribute("data-no-transliterate", "");
-      paragraph.textContent = text;
+      paragraph.innerHTML = linkifyOnomasticNames(text, baseUrl);
 
       article.append(heading, paragraph);
       comparisonResults.append(article);
