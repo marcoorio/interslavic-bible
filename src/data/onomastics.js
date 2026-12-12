@@ -410,11 +410,12 @@ const nameAliases = [
   ["tirzah", ["Tirca","Tircy","Тирца","Тирцы"]],
   ["mahanaim", ["Mahanaim","Mahanaimsky","Маханаим","Маханаимский"]],
   ["heshbon", ["Hešbon","Hešboně","Есевон","Есевоне"]],
-  ["bath-rabbim", ["Bat-Rabbima","Bat-Rabbim","Бат-Раббима","Бат-Раббима"]],
+  ["bath-rabbim", ["Bat-Rabbima","Bat-Rabima","Bat-Rabbim","Бат-Раббима"]],
   ["damascus", ["Damask","Damaska","Damasku","Дамаск","Дамаска","Дамаске"]],
   ["carmel", ["Karmel","Karmela","Karmelu","Кармил","Кармилу"]],
   ["baal-hamon", ["Baal-Hamon","Baal-Hamona","Baal-Hamoně","Баал-Гамон","Баал-Гамона"]],
   ["jah", ["Jah","Ях","Яха"]],
+  ["israelites", ["Israelja","Israeljane","Израильтяне","Израильтян","Израильтянe"]],
   ["jerusalem", ["Jeršalaim","Jeršalaima","Jeršalaimu"]]
 ];
 
