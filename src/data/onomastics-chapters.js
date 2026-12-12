@@ -24,6 +24,24 @@ export const onomasticsByChapter = {
       places: ["bethlehem", "judea", "moab"],
       peoples: ["ephrathites", "moabites"],
       divine: ["jehovah", "god", "almighty"]
+    },
+    2: {
+      people: ["naomi", "ruth", "boaz", "elimelech"],
+      places: ["bethlehem", "moab"],
+      peoples: ["moabites", "israelites"],
+      divine: ["jehovah", "god"]
+    },
+    3: {
+      people: ["naomi", "ruth", "boaz"],
+      places: ["bethlehem"],
+      peoples: [],
+      divine: ["jehovah", "god"]
+    },
+    4: {
+      people: ["boaz", "ruth", "naomi", "elimelech", "mahlon", "chilion", "rachel", "leah", "perez", "tamar", "judah", "obed", "jesse", "david", "hezron", "ram", "amminadab", "nahshon", "salmon"],
+      places: ["bethlehem", "moab", "ephrath"],
+      peoples: ["israelites"],
+      divine: ["jehovah", "god"]
     }
   }
 };
