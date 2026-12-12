@@ -23,6 +23,12 @@ const isHomePage = Astro.url.pathname === "/";
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <meta name="base-url" content={import.meta.env.BASE_URL} />
+    <script is:inline>
+      (() => {
+        const theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
     <title>{title}</title>
   </head>
 
@@ -239,11 +245,11 @@ const isHomePage = Astro.url.pathname === "/";
 
     <script is:inline>
       (() => {
-        const storageKey = "interslavic-theme";
         const root = document.documentElement;
         const button = document.getElementById("theme-toggle");
-        let theme = "light";
-        try { theme = localStorage.getItem(storageKey) || "light"; } catch {}
+        const colorScheme = window.matchMedia("(prefers-color-scheme: dark)");
+        let theme = colorScheme.matches ? "dark" : "light";
+
         function applyTheme(nextTheme) {
           theme = nextTheme;
           root.dataset.theme = theme;
@@ -255,11 +261,13 @@ const isHomePage = Astro.url.pathname === "/";
           button.setAttribute("title", label);
           button.setAttribute("aria-pressed", String(dark));
         }
+
         applyTheme(theme);
+        colorScheme.addEventListener("change", event => {
+          applyTheme(event.matches ? "dark" : "light");
+        });
         button?.addEventListener("click", () => {
-          const nextTheme = theme === "dark" ? "light" : "dark";
-          try { localStorage.setItem(storageKey, nextTheme); } catch {}
-          applyTheme(nextTheme);
+          applyTheme(theme === "dark" ? "light" : "dark");
         });
       })();
     </script>
