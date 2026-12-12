@@ -160,20 +160,20 @@ export const onomastics = {
 };
 
 const nameAliases = [
-  ["elimelech", ["Elimeleh", "Elimeleha", "Elimelehu"]],
-  ["naomi", ["Naomi", "Maroja", "Maroju"]],
-  ["mahlon", ["Mahlon"]],
-  ["chilion", ["Kiljon", "Kiljona"]],
-  ["orpah", ["Orpa"]],
-  ["ruth", ["Rut", "Rutju", "Ruty"]],
-  ["bethlehem", ["Bejt-Lehem", "Bejt-Lehema", "Bejt-Lehemu"]],
-  ["judea", ["Judeja", "Judeji", "Judeje", "Judeju"]],
-  ["moab", ["Moav", "Moava", "Moavu"]],
-  ["ephrathites", ["efrataně"]],
-  ["moabites", ["moavicah", "moavica", "maoviceju"]],
-  ["jehovah", ["Jehova", "Jehovy", "Jehovu", "Jehovoju", "Jehovoj"]],
-  ["god", ["Bog", "Boga", "Bogom"]],
-  ["almighty", ["Vsemoguči"]]
+  ["elimelech", ["Elimeleh", "Elimeleha", "Elimelehu", "Елимелех", "Елимелеха"]],
+  ["naomi", ["Naomi", "Maroja", "Maroju", "Ноеминь", "Ноемини", "Ноеминью", "Мара", "Марою"]],
+  ["mahlon", ["Mahlon", "Махлон", "Махлона", "Махлонову"]],
+  ["chilion", ["Kiljon", "Kiljona", "Хилеон", "Хилеона", "Хилеоново"]],
+  ["orpah", ["Orpa", "Орфа", "Орфы", "Орфе"]],
+  ["ruth", ["Rut", "Rutju", "Ruty", "Руфь", "Руфи", "Руфью"]],
+  ["bethlehem", ["Bejt-Lehem", "Bejt-Lehema", "Bejt-Lehemu", "Вифлеем", "Вифлеема", "Вифлееме"]],
+  ["judea", ["Judeja", "Judeji", "Judeje", "Judeju", "Иудея", "Иудейского", "Иудейскую", "Иудейской", "Иудейскую"]],
+  ["moab", ["Moav", "Moava", "Moavu", "Моав", "Моава", "Моавских", "Моавитских"]],
+  ["ephrathites", ["efrataně", "Ефрафяне"]],
+  ["moabites", ["moavicah", "moavica", "maoviceju", "Моавитянок", "Моавитянка", "Моавитянкой", "Моавитянки", "Моавитянку"]],
+  ["jehovah", ["Jehova", "Jehovy", "Jehovu", "Jehovoju", "Jehovoj", "Господь", "Господа", "Господня", "Господню"]],
+  ["god", ["Bog", "Boga", "Bogom", "Бог", "Бога", "Богом"]],
+  ["almighty", ["Vsemoguči", "Вседержитель"]]
 ];
 
 function escapeRegExp(value) {
