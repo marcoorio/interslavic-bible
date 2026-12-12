@@ -41,7 +41,7 @@ class ChapterParser(HTMLParser):
 
     def handle_data(self, data):
         if self.in_heading:
-            match = re.search(re.escape(self.expected_heading) + r"\\s+(\\d+)", data)
+            match = re.search(re.escape(self.expected_heading) + r"\s+(\d+)", data)
             if match:
                 self.chapter = int(match.group(1))
         elif self.verse is not None:
