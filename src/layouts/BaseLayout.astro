@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import { searchIndex } from "../data/search-index.js";
+import FeedbackWidget from "../components/FeedbackWidget.astro";
 
 interface Props {
   title?: string;
@@ -77,6 +78,8 @@ const isHomePage = Astro.url.pathname === "/";
         <p>Svečeno Pismo · Medžuslovjanska Biblija</p>
       </div>
     </footer>
+
+    <FeedbackWidget />
 
     <script is:inline>
   (() => {
