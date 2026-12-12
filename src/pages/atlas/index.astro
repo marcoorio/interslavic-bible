@@ -50,7 +50,7 @@ import { biblicalPlaces } from "../../data/biblical-places.js";
   const rows = [...document.querySelectorAll(".place-row")];
   const search = document.querySelector("#place-search");
   const status = document.querySelector("#map-status");
-  const bounds = {west: 10, east: 51, south: 11, north: 47};
+  const bounds = {west: 12, east: 52, south: 12, north: 44};
   let projection, markerNodes = new Map(), zoomBehavior, svg, mapLayer, geoData;
 
   function selectPlace(id, pan = false) {
@@ -84,14 +84,15 @@ import { biblicalPlaces } from "../../data/biblical-places.js";
     const lonSpan = (bounds.east-bounds.west)*Math.PI/180;
     const mercatorY = lat => Math.log(Math.tan(Math.PI/4 + lat*Math.PI/360));
     const latSpan = mercatorY(bounds.north)-mercatorY(bounds.south);
-    projection = d3.geoMercator().center([30.5,29]).scale(Math.min((width-36)/lonSpan,(height-36)/latSpan)).translate([width/2,height/2]);
+    projection = d3.geoMercator().center([32,28]).scale(Math.min((width-36)/lonSpan,(height-36)/latSpan)).translate([width/2,height/2]);
     const path = d3.geoPath(projection);
     svg = d3.select(root).append("svg").attr("viewBox",`0 0 ${width} ${height}`).attr("role","img").attr("aria-label","Fizična karta istočnogo Sredozemja i biblijskih zemij");
     svg.append("rect").attr("width",width).attr("height",height).attr("fill","#e5eef0");
     mapLayer = svg.append("g").attr("class","map-layer");
-    mapLayer.append("path").datum(land).attr("class","land-shape").attr("fill","#e8e5d8").attr("stroke","#82928b").attr("stroke-width",1.1).attr("d",path);
-    if (lakes) mapLayer.selectAll(".lake-shape").data(lakes.features).join("path").attr("class","lake-shape").attr("fill","#a8cbd2").attr("stroke","#75a6b3").attr("stroke-width",.8).attr("d",path);
-    if (rivers) mapLayer.selectAll(".river-shape").data(rivers.features).join("path").attr("class","river-shape").attr("fill","none").attr("stroke","#75a6b3").attr("stroke-width",1.05).attr("stroke-linecap","round").attr("stroke-linejoin","round").attr("d",path);
+    const geographyLayer = mapLayer.append("g").attr("class","geography-layer");
+    geographyLayer.append("path").datum(land).attr("class","land-shape").attr("fill","#e8e5d8").attr("stroke","#82928b").attr("stroke-width",1.1).attr("d",path);
+    if (lakes) geographyLayer.selectAll(".lake-shape").data(lakes.features).join("path").attr("class","lake-shape").attr("fill","#a8cbd2").attr("stroke","#75a6b3").attr("stroke-width",.8).attr("d",path);
+    if (rivers) geographyLayer.selectAll(".river-shape").data(rivers.features).join("path").attr("class","river-shape").attr("fill","none").attr("stroke","#75a6b3").attr("stroke-width",1.05).attr("stroke-linecap","round").attr("stroke-linejoin","round").attr("d",path);
     const labels = [
       {name:"SREDOZEMNO MORE",xy:[26,34],kind:"sea"},
       {name:"CRVENO MORE",xy:[37.5,20],kind:"sea"},
@@ -100,15 +101,21 @@ import { biblicalPlaces } from "../../data/biblical-places.js";
       {name:"ARABSKA PUSTYNJA",xy:[39,29],kind:"land"},
       {name:"NIL",xy:[31.2,27],kind:"river"}
     ];
-    mapLayer.selectAll(".geo-label").data(labels).join("text").attr("class",d=>`geo-label ${d.kind}`).attr("x",d=>projection(d.xy)[0]).attr("y",d=>projection(d.xy)[1]).text(d=>d.name);
+    geographyLayer.selectAll(".geo-label").data(labels).join("text").attr("class",d=>`geo-label ${d.kind}`).attr("x",d=>projection(d.xy)[0]).attr("y",d=>projection(d.xy)[1]).text(d=>d.name);
     const graticule = d3.geoGraticule().step([5,5]);
-    mapLayer.append("path").datum(graticule()).attr("class","graticule").attr("d",path);
-    const markers = mapLayer.selectAll(".place-marker").data(data).join("g").attr("class","place-marker").attr("transform",d=>`translate(${projection([d.lon,d.lat])})`).attr("tabindex",0).attr("role","button").attr("aria-label",d=>d.name);
+    geographyLayer.append("path").datum(graticule()).attr("class","graticule").attr("d",path);
+    const markerLayer = mapLayer.append("g").attr("class","marker-layer");
+    const markers = markerLayer.selectAll(".place-marker").data(data).join("g").attr("class","place-marker").attr("transform",d=>`translate(${projection([d.lon,d.lat])})`).attr("tabindex",0).attr("role","button").attr("aria-label",d=>d.name);
     markers.append("circle").attr("r",5);
     markers.append("text").attr("x",8).attr("y",-8).text(d=>d.name);
     markers.on("click",(_,d)=>selectPlace(d.id)).on("keydown",(event,d)=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();selectPlace(d.id);}});
     markers.each(function(d){markerNodes.set(d.id,this);});
-    zoomBehavior = d3.zoom().scaleExtent([1,7]).on("zoom",event=>mapLayer.attr("transform",event.transform));
+    zoomBehavior = d3.zoom().scaleExtent([1,8]).on("zoom",event=>{
+      mapLayer.attr("transform",event.transform);
+      markerLayer.selectAll("circle").attr("r",5/event.transform.k);
+      markerLayer.selectAll("text").attr("font-size",10/event.transform.k).attr("stroke-width",3/event.transform.k);
+      markerLayer.selectAll("circle").attr("stroke-width",1.6/event.transform.k);
+    });
     svg.call(zoomBehavior);
     status.textContent = "Fizična karta · bez državnyh granic";
     selectPlace("jerusalem");
@@ -116,10 +123,12 @@ import { biblicalPlaces } from "../../data/biblical-places.js";
 
   try {
     const base = "https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@ca96624a/geojson/";
+    // 110m data is deliberately used here: the atlas covers a broad historical region,
+    // so a lighter generalized coastline is preferable to downloading detailed global data.
     const [land,rivers,lakes] = await Promise.all([
-      d3.json(base+"ne_50m_land.geojson"),
-      d3.json(base+"ne_50m_rivers_lake_centerlines.geojson"),
-      d3.json(base+"ne_50m_lakes.geojson")
+      d3.json(base+"ne_110m_land.geojson"),
+      d3.json(base+"ne_110m_rivers_lake_centerlines.geojson"),
+      d3.json(base+"ne_110m_lakes.geojson")
     ]);
     geoData = {land,rivers,lakes};
     renderMap(land,rivers,lakes);
