@@ -22,6 +22,7 @@ import {
   jonahSynodal,
   nahumSynodal
 } from "../../../data/chapters/synodal-additional.js";
+import { synodalGospels } from "../../../data/chapters/synodal-gospels.js";
 
 export function getStaticPaths() {
   return allBooks.flatMap((book) =>
@@ -205,7 +206,8 @@ const synodalBookData: Record<string, Record<number, string[]>> = {
   "song-of-solomon": songOfSolomonSynodal,
   obadiah: obadiahSynodal,
   jonah: jonahSynodal,
-  nahum: nahumSynodal
+  nahum: nahumSynodal,
+  ...synodalGospels
 };
 
 const synodalParagraphs = formatParagraphs(
