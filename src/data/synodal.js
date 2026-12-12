@@ -1,9 +1,10 @@
 import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
 import { inflateRawSync } from "node:zlib";
 
-const archivePath = fileURLToPath(
-  new URL("./chapters/russian%20translate.zip", import.meta.url)
+const archivePath = resolve(
+  process.cwd(),
+  "src/data/chapters/russian translate.zip"
 );
 const archive = readFileSync(archivePath);
 
