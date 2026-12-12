@@ -58,7 +58,7 @@ function getReferenceItems(reference) {
       <section>
         <h2>О названии</h2>
         <p>{entry.summary}</p>
-        <p>{entry.context}</p>
+        {entry.context ? <p>{entry.context}</p> : null}
       </section>
       <section>
         <h2>Славянские соответствия</h2>
