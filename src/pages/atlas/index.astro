@@ -81,7 +81,10 @@ import { biblicalPlaces } from "../../data/biblical-places.js";
   function renderMap(land, rivers, lakes) {
     root.replaceChildren();
     const width = root.clientWidth, height = root.clientHeight;
-    const lonSpan = (bounds.east-bounds.west)*Math.PI/180;\n    const mercatorY = lat => Math.log(Math.tan(Math.PI/4 + lat*Math.PI/360));\n    const latSpan = mercatorY(bounds.north)-mercatorY(bounds.south);\n    projection = d3.geoMercator().center([30.5,29]).scale(Math.min((width-36)/lonSpan,(height-36)/latSpan)).translate([width/2,height/2]);
+    const lonSpan = (bounds.east-bounds.west)*Math.PI/180;
+    const mercatorY = lat => Math.log(Math.tan(Math.PI/4 + lat*Math.PI/360));
+    const latSpan = mercatorY(bounds.north)-mercatorY(bounds.south);
+    projection = d3.geoMercator().center([30.5,29]).scale(Math.min((width-36)/lonSpan,(height-36)/latSpan)).translate([width/2,height/2]);
     const path = d3.geoPath(projection);
     svg = d3.select(root).append("svg").attr("viewBox",`0 0 ${width} ${height}`).attr("role","img").attr("aria-label","Fizična karta istočnogo Sredozemja i biblijskih zemij");
     svg.append("rect").attr("width",width).attr("height",height).attr("fill","#e5eef0");
@@ -118,7 +121,8 @@ import { biblicalPlaces } from "../../data/biblical-places.js";
       d3.json(base+"ne_50m_rivers_lake_centerlines.geojson"),
       d3.json(base+"ne_50m_lakes.geojson")
     ]);
-    geoData = {land,rivers,lakes};\n    renderMap(land,rivers,lakes);
+    geoData = {land,rivers,lakes};
+    renderMap(land,rivers,lakes);
   } catch (error) {
     console.error("Atlas geography could not be loaded",error);
     status.textContent = "Ne udalosja učitati geografsku osnovu";
