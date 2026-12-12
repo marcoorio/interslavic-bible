@@ -28,7 +28,7 @@ import { biblicalPlaces } from "../../data/biblical-places.js";
           <text x="575" y="210" class="region-label">SIRIA</text>
           <text x="520" y="405" class="region-label">ARAVIJA</text>
           <g id="map-markers">
-            {biblicalPlaces.map((place) => <button class="map-marker" type="button" data-place={place.id} style={`left:${place.x / 700 * 100}%;top:${place.y / 470 * 100}%`} aria-label={place.name}><span></span></button>)}
+            {biblicalPlaces.map((place) => <g class="map-marker" data-place={place.id} tabindex="0" role="button" aria-label={place.name}><circle cx={place.x} cy={place.y} r="7" /><title>{place.name}</title></g>)}
           </g>
         </svg>
         <div class="map-legend"><span><i class="dot"></i> Grad / mesto</span><span><i class="dot water-dot"></i> Voda</span><span><i class="dot island-dot"></i> Ostrov</span></div>
@@ -54,7 +54,7 @@ import { biblicalPlaces } from "../../data/biblical-places.js";
   const data = JSON.parse(document.querySelector("#atlas-data")?.textContent || "[]");
   const detail = document.querySelector<HTMLElement>("#place-detail");
   const rows = [...document.querySelectorAll<HTMLButtonElement>(".place-row")];
-  const markers = [...document.querySelectorAll<HTMLButtonElement>(".map-marker")];
+  const markers = [...document.querySelectorAll<SVGGElement>(".map-marker")];
   const search = document.querySelector<HTMLInputElement>("#place-search");
   function selectPlace(id: string) {
     const place = data.find((item: any) => item.id === id);
@@ -75,7 +75,7 @@ import { biblicalPlaces } from "../../data/biblical-places.js";
     const label = document.createElement("span"); label.className = "reference-label"; label.textContent = "Povezane glavy";
     detail.append(label, links);
   }
-  [...rows, ...markers].forEach(button => button.addEventListener("click", () => selectPlace(button.dataset.place || "")));
+  [...rows, ...markers].forEach(button => { button.addEventListener("click", () => selectPlace(button.dataset.place || "")); button.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); selectPlace(button.dataset.place || ""); } }); });
   search?.addEventListener("input", () => {
     const query = search.value.trim().toLocaleLowerCase();
     rows.forEach(row => { row.hidden = !row.textContent?.toLocaleLowerCase().includes(query); });
