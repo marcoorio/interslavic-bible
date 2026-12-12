@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { linkifyOnomasticNames } from "../../../data/onomastics.js";
 import { allBooks } from "../../../data/books.js";
 
 import { ruth } from "../../../data/chapters/ruth.js";
@@ -341,7 +342,11 @@ const verseLookup = {
                           {"\u00A0"}
                         </>
                       )}
-                      {text}{" "}
+                      {book.slug === "ruth" && Number(chapter) === 1 ? (
+                        <span set:html={linkifyOnomasticNames(text, import.meta.env.BASE_URL)} />
+                      ) : (
+                        text
+                      )}{" "}
                     </span>
                   );
                 })}
@@ -440,7 +445,10 @@ const verseLookup = {
 </BaseLayout>
 
 <script>
+  import { linkifyOnomasticNames } from "../../../data/onomastics.js";
+
   const verseNumbers = document.querySelectorAll<HTMLElement>(".verse-number");
+  const baseUrl = document.querySelector<HTMLMetaElement>('meta[name="base-url"]')?.content ?? "";
   const lookupElement = document.querySelector<HTMLScriptElement>("#verse-lookup");
   const comparisonReference = document.querySelector<HTMLElement>("#comparison-reference");
   const comparisonResults = document.querySelector<HTMLElement>("#comparison-results");
@@ -491,7 +499,7 @@ const verseLookup = {
 
       const paragraph = document.createElement("p");
       paragraph.setAttribute("data-no-transliterate", "");
-      paragraph.textContent = text;
+      paragraph.innerHTML = linkifyOnomasticNames(text, baseUrl);
 
       article.append(heading, paragraph);
       comparisonResults.append(article);
@@ -537,6 +545,8 @@ const verseLookup = {
   .chapter-text p,
   .reading-layout.has-comparison .chapter-text p { margin-block:0 !important; text-indent:1.5em !important; }
   .verse { border-radius:3px; }
+  .onomastic-link { color:var(--color-primary); text-decoration:underline; text-decoration-color:color-mix(in srgb,var(--color-primary) 38%,transparent); text-underline-offset:3px; border-radius:2px; }
+  .onomastic-link:hover,.onomastic-link:focus-visible { background:var(--color-primary-soft); text-decoration-color:var(--color-primary); outline:none; }
   .verse-number { padding:0 3px; color:var(--color-primary); font-family:var(--font-main); font-size:.68em; font-weight:700; vertical-align:super; cursor:pointer; }
   .verse-number:hover,.verse-number:focus-visible { border-radius:3px; background:var(--color-primary-soft); outline:none; }
   .comparison-panel { position:sticky; top:98px; height:calc(100vh - 118px); height:calc(100dvh - 118px); max-height:none; overflow-y:auto; padding:26px; border:1px solid var(--color-border); border-radius:4px; background:var(--color-surface); box-shadow:var(--shadow-soft); }
