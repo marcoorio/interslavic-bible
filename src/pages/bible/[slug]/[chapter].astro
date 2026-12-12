@@ -281,25 +281,21 @@ const bibliaTysiącleciaParagraphs = formatParagraphs(
 const hasComparison =
   synodalParagraphs.length > 0 || bibliaTysiącleciaParagraphs.length > 0;
 
+function createVerseLookup(sourceParagraphs: string[][]) {
+  const lookup: Record<string, string> = {};
+  for (const item of sourceParagraphs.flat()) {
+    const [rawNumber, ...parts] = item.split("|");
+    const number = rawNumber.replace("~", "");
+    const text = parts.join("|");
+    lookup[number] = lookup[number] ? `${lookup[number]} ${text}` : text;
+  }
+  return lookup;
+}
+
 const verseLookup = {
-  interslavic: Object.fromEntries(
-    displayedParagraphs.flat().map((item) => {
-      const [rawNumber, ...parts] = item.split("|");
-      return [rawNumber.replace("~", ""), parts.join("|")];
-    })
-  ),
-  synodal: Object.fromEntries(
-    synodalParagraphs.flat().map((item) => {
-      const [rawNumber, ...parts] = item.split("|");
-      return [rawNumber.replace("~", ""), parts.join("|")];
-    })
-  ),
-  bibliaTysiąclecia: Object.fromEntries(
-    bibliaTysiącleciaParagraphs.flat().map((item) => {
-      const [rawNumber, ...parts] = item.split("|");
-      return [rawNumber.replace("~", ""), parts.join("|")];
-    })
-  )
+  interslavic: createVerseLookup(displayedParagraphs),
+  synodal: createVerseLookup(synodalParagraphs),
+  bibliaTysiąclecia: createVerseLookup(bibliaTysiącleciaParagraphs)
 };
 ---
 
