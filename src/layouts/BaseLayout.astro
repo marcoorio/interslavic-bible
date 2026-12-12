@@ -339,7 +339,7 @@ const isHomePage = Astro.url.pathname === "/";
           if (index.filter(item => terms.every(term => normalize(item.text).includes(term))).length > 60) {
             const note = document.createElement("p");
             note.className = "search-count";
-            note.textContent = "Показаны первые 60 совпадений.";
+            note.textContent = "Sut pokazane prve 60 shodnostij";
             results.append(note);
           }
         }
