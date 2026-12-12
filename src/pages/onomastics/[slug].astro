@@ -17,6 +17,17 @@ const languages = [
   ["hr", "Хорватский"], ["sl", "Словенский"]
 ];
 const base = import.meta.env.BASE_URL;
+const referenceBookRoutes = {
+  "Руфь": "ruth",
+  "Екклесиаст": "ecclesiastes"
+};
+function getReferenceLink(reference) {
+  const match = reference.match(/^(.+?)\\s+(\\d+)\\s*:/);
+  if (!match) return null;
+  const bookSlug = referenceBookRoutes[match[1].trim()];
+  if (!bookSlug) return null;
+  return `${base}/bible/${bookSlug}/${match[2]}/`;
+}
 ---
 <BaseLayout title={`${entry.title} — ономастический справочник`} description={entry.summary}>
   <main class="onomastic-page" lang="ru" data-no-transliterate>
@@ -48,9 +59,16 @@ const base = import.meta.env.BASE_URL;
       <section>
         <h2>Упоминания в Библии</h2>
         <ul class="reference-list">
-          {entry.references.map((reference) => (
-            <li><a href={`${base}/bible/ruth/${reference.match(/Руфь (\d+)/)?.[1] ?? 1}/`}>{reference}</a></li>
-          ))}
+          {entry.references.flatMap((reference) =>
+            reference.split(/;\\s*/).map((part) => {
+              const href = getReferenceLink(part);
+              return (
+                <li>
+                  {href ? <a href={href}>{part}</a> : part}
+                </li>
+              );
+            })
+          )}
         </ul>
       </section>
       {entry.related?.length ? (
