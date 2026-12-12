@@ -1,0 +1,94 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { onomastics } from "../../data/onomastics.js";
+
+export function getStaticPaths() {
+  return Object.entries(onomastics).map(([slug, entry]) => ({
+    params: { slug },
+    props: { slug, entry }
+  }));
+}
+
+const { slug, entry } = Astro.props;
+const languages = [
+  ["ru", "Русский"], ["be", "Белорусский"], ["uk", "Украинский"],
+  ["pl", "Польский"], ["cs", "Чешский"], ["sk", "Словацкий"],
+  ["bg", "Болгарский"], ["mk", "Македонский"], ["sr", "Сербский"],
+  ["hr", "Хорватский"], ["sl", "Словенский"]
+];
+const base = import.meta.env.BASE_URL;
+---
+<BaseLayout title={`${entry.title} — ономастический справочник`} description={entry.summary}>
+  <main class="onomastic-page" lang="ru" data-no-transliterate>
+    <a class="back-link" href={`${base}/bible/ruth/1/`}>← К первой главе книги Руфь</a>
+    <article class="onomastic-article">
+      <p class="article-kicker">ОНОМАСТИЧЕСКИЙ СПРАВОЧНИК · {entry.category}</p>
+      <h1>{entry.title}</h1>
+      <div class="name-origin">
+        <div><span>Оригинальное написание</span><strong dir="rtl">{entry.original}</strong></div>
+        <div><span>Транслитерация</span><strong>{entry.transliteration}</strong></div>
+      </div>
+      <section>
+        <h2>О названии</h2>
+        <p>{entry.summary}</p>
+        <p>{entry.context}</p>
+      </section>
+      <section>
+        <h2>Славянские соответствия</h2>
+        <p class="table-note">Традиционные формы названия в славянских языках. Написание может различаться в зависимости от перевода и языковой традиции.</p>
+        <div class="forms-grid">
+          {languages.map(([code, language]) => (
+            <div class="form-row">
+              <span class="language-name">{language}</span>
+              <strong>{entry.forms[code]}</strong>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section>
+        <h2>Упоминания в Библии</h2>
+        <ul class="reference-list">
+          {entry.references.map((reference) => (
+            <li><a href={`${base}/bible/ruth/1/`}>{reference}</a></li>
+          ))}
+        </ul>
+      </section>
+      {entry.related?.length ? (
+        <section>
+          <h2>Связанные статьи</h2>
+          <div class="related-links">
+            {entry.related.map((relatedSlug) => (
+              <a href={`${base}/onomastics/${relatedSlug}/`}>{onomastics[relatedSlug].title}</a>
+            ))}
+          </div>
+        </section>
+      ) : null}
+    </article>
+  </main>
+</BaseLayout>
+
+<style>
+  .onomastic-page{width:min(calc(100% - 40px),860px);margin:0 auto;padding:54px 0 100px;color:var(--color-text)}
+  .back-link{display:inline-block;margin-bottom:30px;color:var(--color-primary);text-decoration:none;font-size:14px}
+  .back-link:hover{text-decoration:underline}
+  .onomastic-article{padding:clamp(22px,5vw,48px);border:1px solid var(--color-border);border-radius:6px;background:var(--color-surface);box-shadow:var(--shadow-soft)}
+  .article-kicker{margin:0 0 12px;color:var(--color-primary);font:700 10px var(--font-main);letter-spacing:.13em;text-transform:uppercase}
+  .onomastic-article h1{margin:0 0 26px;font:400 clamp(38px,6vw,56px)/1.1 var(--font-main);letter-spacing:-.04em}
+  .onomastic-article section{margin-top:34px}
+  .onomastic-article h2{margin:0 0 13px;font:400 25px var(--font-main)}
+  .onomastic-article section p{font-size:16px;line-height:1.8}
+  .name-origin{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:18px 0;border-block:1px solid var(--color-border)}
+  .name-origin div{display:flex;flex-direction:column;gap:7px}
+  .name-origin span,.table-note{color:var(--color-text-muted);font-size:13px}
+  .name-origin strong{font-size:20px;font-weight:500}
+  .forms-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;border-top:1px solid var(--color-border)}
+  .form-row{display:flex;justify-content:space-between;gap:12px;padding:11px 2px;border-bottom:1px solid var(--color-border);font-size:14px}
+  .language-name{color:var(--color-text-muted)}
+  .form-row strong{font-weight:600;text-align:right}
+  .reference-list{padding-left:20px;line-height:2}
+  .reference-list a,.related-links a{color:var(--color-primary);text-decoration:none}
+  .reference-list a:hover,.related-links a:hover{text-decoration:underline}
+  .related-links{display:flex;flex-wrap:wrap;gap:9px}
+  .related-links a{padding:7px 11px;border:1px solid var(--color-border);border-radius:3px;font-size:14px}
+  @media(max-width:600px){.onomastic-page{width:min(calc(100% - 28px),860px);padding-top:32px}.onomastic-article{padding:22px 18px}.name-origin,.forms-grid{grid-template-columns:1fr}.form-row{padding:10px 0}}
+</style>
