@@ -2,7 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { biblicalPlaces } from "../../data/biblical-places.js";
 ---
-<BaseLayout title="Biblijsky atlas — Svečeno Pismo" description="Interaktivna karta biblijskih mest i sobytij.">
+<BaseLayout title="Biblijsky atlas — Svečeno Pismo" description="Geografična karta biblijskih mest i sobytij.">
   <main class="atlas-page">
     <div class="atlas-intro">
       <a class="back-link" href={import.meta.env.BASE_URL}>← Na glavnu</a>
@@ -11,27 +11,10 @@ import { biblicalPlaces } from "../../data/biblical-places.js";
       <p>Odkryvajte mesta, v kotoryh razvijali se biblijske sobytija. Izberite oznaku na kartě ili mesto iz spiska, da pročitate kratko opisanje i najdete povezane glavy.</p>
     </div>
     <div class="atlas-layout">
-      <section class="map-panel" aria-label="Shema biblijskih zemij">
-        <div class="map-heading"><span>VOSTOČNO SREDOZEMNO MORE</span><span class="map-note">Orijentaciona shema · ne v měřilu</span></div>
-        <svg class="map" viewBox="0 0 700 470" role="img" aria-label="Shema Sredozemja, Malej Azije i biblijskih zemij">
-          <defs><pattern id="sea" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 12 Q6 8 12 12 T24 12" fill="none" stroke="#9fb9b5" stroke-opacity=".2" stroke-width="1"/></pattern></defs>
-          <rect width="700" height="470" fill="#dce9e5"/><rect width="700" height="470" fill="url(#sea)"/>
-          <path class="land" d="M0 0H700V90L650 92 620 112 590 105 565 126 535 119 515 145 490 140 470 160 450 150 430 166 405 160 385 180 360 176 340 195 315 190 300 210 270 205 250 225 225 218 210 240 190 250 175 270 155 280 130 275 115 250 95 245 85 220 65 205 55 180 30 170 0 180Z"/>
-          <path class="land" d="M0 300L35 285 55 300 75 325 90 350 110 365 120 400 100 430 75 470H0Z"/>
-          <path class="land" d="M145 470L160 420 185 390 210 365 235 350 250 320 270 300 290 275 315 260 335 245 355 225 380 215 400 205 420 195 445 200 460 220 475 245 490 270 505 300 520 330 535 360 550 390 570 420 600 445 620 470Z"/>
-          <path class="land" d="M560 0H700V470H650L630 430 620 390 600 355 585 320 570 290 560 255 550 220 555 190 540 160 550 125Z"/>
-          <path class="island" d="M405 365l34 -7 20 9 -8 13 -32 4 -19 -8z"/>
-          <path class="island" d="M275 300l16 -7 10 8 -8 12 -17 -3z"/>
-          <path class="river" d="M500 150 Q492 185 510 220 Q502 250 505 280 Q510 315 505 350"/>
-          <text x="110" y="145" class="water-label">SREDOZEMNO MORE</text>
-          <text x="340" y="45" class="region-label">MALA AZIJA</text>
-          <text x="575" y="210" class="region-label">SIRIA</text>
-          <text x="520" y="405" class="region-label">ARAVIJA</text>
-          <g id="map-markers">
-            {biblicalPlaces.map((place) => <g class="map-marker" data-place={place.id} tabindex="0" role="button" aria-label={place.name}><circle cx={place.x} cy={place.y} r="7" /><title>{place.name}</title></g>)}
-          </g>
-        </svg>
-        <div class="map-legend"><span><i class="dot"></i> Grad / mesto</span><span><i class="dot water-dot"></i> Voda</span><span><i class="dot island-dot"></i> Ostrov</span></div>
+      <section class="map-panel" aria-label="Geografična karta biblijskih zemij">
+        <div class="map-heading"><span>VOSTOČNO SREDOZEMNO MORE</span><span class="map-note">Realna karta · OpenStreetMap</span></div>
+        <div id="biblical-map" class="map" role="region" aria-label="Interaktivna geografična karta biblijskih mest"></div>
+        <div class="map-legend"><span><i class="dot"></i> Grad / mesto</span><span><i class="dot water-dot"></i> Voda</span><span class="map-hint">Povećajte i poměščajte kartu</span></div>
       </section>
       <aside class="place-panel">
         <div class="place-panel-top"><span class="eyebrow">MESTA NA KARTĚ</span><span class="place-count">{biblicalPlaces.length} objektov</span></div>
@@ -46,71 +29,89 @@ import { biblicalPlaces } from "../../data/biblical-places.js";
         </article>
       </aside>
     </div>
-    <p class="atlas-disclaimer">Karta jest shematska i služi orientaciji. Položenja i opisanija sut približne; atlas bude postepeno dopolnjati se i proverjati.</p>
+    <p class="atlas-disclaimer">Karta prikazuje realne geografske kontury i nazvy iz OpenStreetMap. Oznake biblijskih mest služe orientaciji; nekotorye drevne lokacije sut približne.</p>
   </main>
   <script type="application/json" id="atlas-data" set:html={JSON.stringify(biblicalPlaces)}></script>
 </BaseLayout>
-<script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script is:inline type="module">
+  import L from "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/+esm";
   const data = JSON.parse(document.querySelector("#atlas-data")?.textContent || "[]");
-  const detail = document.querySelector<HTMLElement>("#place-detail");
-  const rows = [...document.querySelectorAll<HTMLButtonElement>(".place-row")];
-  const markers = [...document.querySelectorAll<SVGGElement>(".map-marker")];
-  const search = document.querySelector<HTMLInputElement>("#place-search");
-  function selectPlace(id: string) {
-    const place = data.find((item: any) => item.id === id);
+  const detail = document.querySelector("#place-detail");
+  const rows = [...document.querySelectorAll(".place-row")];
+  const search = document.querySelector("#place-search");
+  const map = L.map("biblical-map", { scrollWheelZoom: false }).setView([35.1, 30.5], 5);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 18,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+  }).addTo(map);
+  const icons = {
+    city: L.divIcon({className:"atlas-pin city-pin", html:"<span></span>", iconSize:[18,18], iconAnchor:[9,9]}),
+    water: L.divIcon({className:"atlas-pin water-pin", html:"<span></span>", iconSize:[18,18], iconAnchor:[9,9]}),
+    island: L.divIcon({className:"atlas-pin island-pin", html:"<span></span>", iconSize:[18,18], iconAnchor:[9,9]})
+  };
+  const markerById = new Map();
+  function selectPlace(id, pan = false) {
+    const place = data.find(item => item.id === id);
     if (!place || !detail) return;
-    [...rows, ...markers].forEach(button => button.classList.toggle("active", button.dataset.place === id));
-    detail.innerHTML = "";
+    rows.forEach(row => row.classList.toggle("active", row.dataset.place === id));
+    markerById.forEach((marker, markerId) => marker.getElement()?.classList.toggle("active", markerId === id));
+    if (pan) map.flyTo([place.lat, place.lon], Math.max(map.getZoom(), 7), {duration:.5});
+    detail.replaceChildren();
     const tag = document.createElement("span"); tag.className = "eyebrow"; tag.textContent = place.region;
     const title = document.createElement("h2"); title.textContent = place.name;
     const description = document.createElement("p"); description.textContent = place.description;
+    const label = document.createElement("span"); label.className = "reference-label"; label.textContent = "Povezane glavy";
     const links = document.createElement("div"); links.className = "reference-links";
-    place.references.forEach((ref: any[]) => {
+    place.references.forEach(ref => {
       const link = document.createElement("a");
       link.href = `${document.querySelector('meta[name="base-url"]')?.getAttribute("content") || "/"}bible/${ref[1]}/${ref[2]}/`;
       link.textContent = `${ref[0]} ${ref[2]}`;
       links.append(link);
     });
-    detail.append(tag, title, description);
-    const label = document.createElement("span"); label.className = "reference-label"; label.textContent = "Povezane glavy";
-    detail.append(label, links);
+    detail.append(tag, title, description, label, links);
   }
-  [...rows, ...markers].forEach(button => { button.addEventListener("click", () => selectPlace(button.dataset.place || "")); button.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); selectPlace(button.dataset.place || ""); } }); });
+  data.forEach(place => {
+    const marker = L.marker([place.lat, place.lon], {icon:icons[place.type] || icons.city, title:place.name}).addTo(map);
+    marker.bindTooltip(place.name, {direction:"top", offset:[0,-8]});
+    marker.on("click", () => selectPlace(place.id));
+    markerById.set(place.id, marker);
+  });
+  rows.forEach(row => row.addEventListener("click", () => {
+    const id = row.dataset.place;
+    selectPlace(id, true);
+  }));
   search?.addEventListener("input", () => {
     const query = search.value.trim().toLocaleLowerCase();
     rows.forEach(row => { row.hidden = !row.textContent?.toLocaleLowerCase().includes(query); });
   });
   selectPlace("jerusalem");
+  setTimeout(() => map.invalidateSize(), 100);
 </script>
 <style>
-.atlas-page{max-width:1240px;margin:0 auto;padding:64px 28px 90px;color:var(--color-text)}
+.atlas-page{max-width:1400px;margin:0 auto;padding:64px 28px 90px;color:var(--color-text)}
 .atlas-intro{max-width:720px;margin:0 auto 42px;text-align:center}
 .back-link{display:inline-block;margin-bottom:34px;color:var(--color-text-muted);font-size:12px}
 .eyebrow{display:block;color:var(--color-primary);font-size:10px;font-weight:700;letter-spacing:.2em}
 .atlas-intro h1{margin:12px 0 16px;font-family:var(--font-main);font-size:clamp(42px,7vw,68px);font-weight:400;letter-spacing:-.055em}
 .atlas-intro p{max-width:650px;margin:0 auto;color:var(--color-text-muted);font-size:14px;line-height:1.8}
-.atlas-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.8fr);gap:18px;align-items:stretch}
+.atlas-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,.8fr);gap:18px;align-items:start}
 .map-panel,.place-panel{border:1px solid var(--color-border);border-radius:5px;background:var(--color-surface);overflow:hidden}
 .map-heading,.place-panel-top{display:flex;justify-content:space-between;gap:12px;padding:17px 20px;border-bottom:1px solid var(--color-border);color:var(--color-primary);font-size:10px;font-weight:700;letter-spacing:.13em}
 .map-note,.place-count{color:var(--color-text-muted);font-weight:400;letter-spacing:0}
-.map{display:block;width:100%;height:auto;min-height:360px}
-.land{fill:#e9e4d8;stroke:#c8c0b1;stroke-width:1.5}
-.island{fill:#e9e4d8;stroke:#c8c0b1;stroke-width:1.2}
-.river{fill:none;stroke:#6b9da3;stroke-width:3;stroke-dasharray:5 4}
-.water-label{fill:#73928e;font-size:15px;letter-spacing:3px;opacity:.8}
-.region-label{fill:#a49a88;font-size:12px;letter-spacing:2px}
-.map-marker{position:absolute;display:grid;place-items:center;width:24px;height:24px;padding:0;border:0;border-radius:50%;background:transparent;transform:translate(-50%,-50%);cursor:pointer}
-.map{position:relative}
-.map-marker span,.dot{display:block;width:10px;height:10px;border:2px solid #fff;border-radius:50%;background:#9b4653;box-shadow:0 1px 5px #35423b55}
-.map-marker[data-place="galilee"] span,.map-marker[data-place="jordan"] span,.map-marker[data-place="dead-sea"] span{background:#528b96}
-.map-marker[data-place="cyprus"] span{background:#a98b56}
-.map-marker:hover span,.map-marker.active span{width:16px;height:16px;outline:3px solid #9b465344}
-.map-legend{display:flex;gap:20px;padding:14px 20px;border-top:1px solid var(--color-border);color:var(--color-text-muted);font-size:11px}
-.map-legend span{display:flex;align-items:center;gap:7px}.water-dot{background:#528b96}.island-dot{background:#a98b56}
+.map{width:100%;height:620px;background:#e8edf0}
+:global(.leaflet-container){font-family:inherit;z-index:0}
+:global(.atlas-pin){background:transparent;border:0}
+:global(.atlas-pin span){display:block;width:13px;height:13px;border:2px solid white;border-radius:50%;background:#9b4653;box-shadow:0 1px 5px #26323880}
+:global(.atlas-pin.water-pin span){background:#438da2}
+:global(.atlas-pin.island-pin span){background:#b18b4b}
+:global(.atlas-pin.active span){width:17px;height:17px;margin:-2px;outline:3px solid #9b465355}
+.map-legend{display:flex;align-items:center;gap:20px;padding:14px 20px;border-top:1px solid var(--color-border);color:var(--color-text-muted);font-size:11px}
+.map-legend span{display:flex;align-items:center;gap:7px}.dot{display:block;width:10px;height:10px;border-radius:50%;background:#9b4653}.water-dot{background:#438da2}.map-hint{margin-left:auto}
 .place-panel{display:flex;flex-direction:column}
 .place-search{display:grid;gap:7px;padding:15px 18px;color:var(--color-text-muted);font-size:11px}
 .place-search input{width:100%;padding:11px 12px;border:1px solid var(--color-border);border-radius:4px;background:var(--color-background);color:var(--color-text);font:inherit;font-size:13px}
-.place-list{max-height:280px;overflow:auto;border-bottom:1px solid var(--color-border)}
+.place-list{max-height:330px;overflow:auto;border-bottom:1px solid var(--color-border)}
 .place-row{display:flex;width:100%;justify-content:space-between;align-items:center;padding:11px 18px;border:0;border-bottom:1px solid var(--color-border);background:transparent;color:var(--color-text);text-align:left;cursor:pointer}
 .place-row:hover,.place-row.active{background:var(--tile-tint-2)}
 .place-row[hidden]{display:none}.place-row strong,.place-row small{display:block}.place-row strong{font-family:var(--font-main);font-size:15px;font-weight:400}.place-row small{margin-top:3px;color:var(--color-text-muted);font-size:10px}
@@ -119,6 +120,6 @@ import { biblicalPlaces } from "../../data/biblical-places.js";
 .reference-label{display:block;margin:20px 0 9px;color:var(--color-text-muted);font-size:10px;font-weight:700;letter-spacing:.12em}
 .reference-links{display:flex;flex-wrap:wrap;gap:7px}.reference-links a{padding:7px 10px;border:1px solid var(--color-border);border-radius:4px;color:var(--color-primary);font-size:11px}
 .atlas-disclaimer{margin:18px 0 0;color:var(--color-text-muted);font-size:10px;line-height:1.6;text-align:center}
-@media(max-width:800px){.atlas-layout{grid-template-columns:1fr}.map{min-height:0}.place-list{max-height:220px}}
-@media(max-width:520px){.atlas-page{padding:40px 14px 65px}.atlas-intro{margin-bottom:28px}.map-heading{font-size:9px;padding:14px}.map-note{font-size:8px}.map-legend{gap:12px;font-size:10px}.place-detail{padding:18px}}
+@media(max-width:900px){.atlas-layout{grid-template-columns:1fr}.map{height:520px}.place-list{max-height:250px}}
+@media(max-width:520px){.atlas-page{padding:40px 14px 65px}.atlas-intro{margin-bottom:28px}.map-heading{font-size:9px;padding:14px}.map-note{font-size:8px}.map{height:440px}.map-legend{gap:12px;font-size:10px;flex-wrap:wrap}.map-hint{margin-left:0}.place-detail{padding:18px}}
 </style>
