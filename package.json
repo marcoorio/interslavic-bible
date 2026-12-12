@@ -9,7 +9,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "predev": "python3 scripts/generate-biblia-tysiaclecia.py",
+    "prebuild": "python3 scripts/generate-biblia-tysiaclecia.py"
   },
   "dependencies": {
     "astro": "^7.4.14"
