@@ -29,7 +29,7 @@ BOOK_FILES = {
 
 def clean_text(value: str) -> str:
     value = re.sub(r"<[^>]+>", "", value)
-    return re.sub(r"\\s+", " ", html.unescape(value)).strip()
+    return re.sub(r"\s+", " ", html.unescape(value)).strip()
 
 
 def main() -> None:
@@ -46,7 +46,7 @@ def main() -> None:
         for filename, slug in BOOK_FILES.items():
             source = archive.read(filename).decode("cp1250")
             chapters: dict[str, list[str]] = {}
-            sections = re.split(r"(?i)<HR\\s*/?>", source)
+            sections = re.split(r"(?i)<HR\s*/?>", source)
 
             for section in sections:
                 lines = [line.strip() for line in section.splitlines() if line.strip()]
@@ -54,21 +54,21 @@ def main() -> None:
                     continue
 
                 heading = clean_text(lines[0])
-                chapter_match = re.search(r"(\\d+)\\s*$", heading)
+                chapter_match = re.search(r"(\d+)\s*$", heading)
                 if not chapter_match:
                     continue
                 chapter = chapter_match.group(1)
 
                 verses: list[tuple[int, str]] = []
-                blocks = re.findall(r"(?is)<P>\\s*(.*?)(?=<P>|$)", section)
+                blocks = re.findall(r"(?is)<P>\s*(.*?)(?=<P>|$)", section)
                 for block in blocks:
                     paragraph = clean_text(block)
-                    verse_match = re.match(r"(\\d{1,3})\\s+(.+)", paragraph, re.S)
+                    verse_match = re.match(r"(\d{1,3})\s+(.+)", paragraph, re.S)
                     if not verse_match:
                         continue
 
                     number = int(verse_match.group(1))
-                    text = re.sub(r"\\s+", " ", verse_match.group(2)).strip()
+                    text = re.sub(r"\s+", " ", verse_match.group(2)).strip()
                     if verses and verses[-1][0] == number:
                         verses[-1] = (number, verses[-1][1] + " " + text)
                     else:
@@ -83,10 +83,10 @@ def main() -> None:
 
     serialized = json.dumps(books, ensure_ascii=False, indent=2)
     OUTPUT.write_text(
-        "// Biblia Tysiąclecia — Polish parallel translation. Generated from the source archive.\\n"
+        "// Biblia Tysiąclecia — Polish parallel translation. Generated from the source archive.\n"
         + "export const bibliaTysiąclecia = "
         + serialized
-        + ";\\n",
+        + ";\n",
         encoding="utf-8",
     )
     total_chapters = sum(len(chapters) for chapters in books.values())
