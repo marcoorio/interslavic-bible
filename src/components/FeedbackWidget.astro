@@ -1,7 +1,7 @@
 ---
 ---
-<div class="feedback-widget" data-no-transliterate>
-  <button class="feedback-fab" id="feedback-open" type="button" aria-label="Обратная связь" title="Обратная связь">
+<div class="feedback-widget">
+  <button class="feedback-fab" id="feedback-open" type="button" aria-label="Forma obratnoj svezi" title="Forma obratnoj svezi">
     <svg class="feedback-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
       <path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l-1.5 2v-5.2A7.5 7.5 0 1 1 20 11.5Z" />
       <circle cx="8.5" cy="11.5" r=".8" />
@@ -9,33 +9,33 @@
       <circle cx="16.5" cy="11.5" r=".8" />
     </svg>
   </button>
-  <button class="feedback-selection" id="feedback-selection" type="button">Сообщить об ошибке</button>
+  <button class="feedback-selection" id="feedback-selection" type="button">Donesti o grěšci</button>
 
   <div class="feedback-modal" id="feedback-modal" aria-hidden="true">
     <div class="feedback-backdrop" id="feedback-backdrop"></div>
     <section class="feedback-dialog" role="dialog" aria-modal="true" aria-labelledby="feedback-title">
       <div class="feedback-heading">
         <div>
-          <span class="feedback-eyebrow">ОБРАТНАЯ СВЯЗЬ</span>
-          <h2 id="feedback-title">Сообщить о проблеме</h2>
+          <span class="feedback-eyebrow">FORMA OBRATNOJ SVEZI</span>
+          <h2 id="feedback-title">Donesti o problemu</h2>
         </div>
-        <button class="feedback-close" id="feedback-close" type="button" aria-label="Закрыть">×</button>
+        <button class="feedback-close" id="feedback-close" type="button" aria-label="Zatvoriti">×</button>
       </div>
       <form id="feedback-form">
         <label class="feedback-field">
-          <span>Тип обращения</span>
+          <span>Tip obraćenja</span>
           <select name="fi-select-category" required>
-            <option value="Ошибка в тексте">Ошибка в тексте</option>
-            <option value="Техническая проблема">Техническая проблема</option>
-            <option value="Предложение">Предложение</option>
+            <option value="Grěška v tekstu">Grěška v tekstu</option>
+            <option value="Tehničny problem">Tehničny problem</option>
+            <option value="Propozicija">Propozicija</option>
           </select>
         </label>
         <label class="feedback-field">
-          <span>Описание</span>
-          <textarea name="fi-text-description" rows="5" placeholder="Опишите проблему или предложение…" required></textarea>
+          <span>Opis</span>
+          <textarea name="fi-text-description" rows="5" placeholder="Opišite problem abo propoziciju…" required></textarea>
         </label>
         <label class="feedback-field">
-          <span>Скриншот или файл <small>(необязательно)</small></span>
+          <span>Snimok ekrana abo fajl <small>(neobvezno)</small></span>
           <input type="file" name="fi-file-attachment" accept="image/*,.pdf,.txt" />
         </label>
         <input type="hidden" name="fi-text-page" />
@@ -43,17 +43,17 @@
         <input type="hidden" name="fi-text-reference" />
         <input type="hidden" name="fi-text-translation" />
         <input type="hidden" name="fi-text-selected-text" />
-        <p class="feedback-context" id="feedback-context">К обращению автоматически приложится адрес страницы.</p>
+        <p class="feedback-context" id="feedback-context">Adres stranici jest priloženy automatično.</p>
         <p class="feedback-status" id="feedback-status" aria-live="polite"></p>
         <div class="feedback-actions">
-          <button class="feedback-cancel" id="feedback-cancel" type="button">Отмена</button>
-          <button class="feedback-submit" type="submit">Отправить</button>
+          <button class="feedback-cancel" id="feedback-cancel" type="button">Anulovati</button>
+          <button class="feedback-submit" type="submit">Odpraviti</button>
         </div>
       </form>
       <div class="feedback-success" id="feedback-success" hidden>
-        <h3>Сообщение отправлено</h3>
-        <p>Спасибо. Обращение сохранено, и мы сможем его рассмотреть.</p>
-        <button class="feedback-submit" id="feedback-done" type="button">Закрыть</button>
+        <h3>Soobčenje je odpravjeno</h3>
+        <p>Hvala. Obraćenje jest sohraněno i my možem jego razgleděti.</p>
+        <button class="feedback-submit" id="feedback-done" type="button">Zatvoriti</button>
       </div>
     </section>
   </div>
@@ -93,8 +93,8 @@
     field("fi-text-translation").value = verse?.dataset.language || "";
     field("fi-text-selected-text").value = text;
     contextNote.textContent = verse
-      ? "Страница и библейский стих " + field("fi-text-reference").value + " приложены автоматически."
-      : "Адрес страницы приложен автоматически." + (text ? " Выделенный фрагмент также приложен." : "");
+      ? "Stranica i biblijski stih " + field("fi-text-reference").value + " priloženy automatično."
+      : "Adres stranici jest priloženy automatično." + (text ? " Vybrany fragment takože jest priloženy." : "");
     form.hidden = false;
     success.hidden = true;
     status.textContent = "";
@@ -146,19 +146,19 @@
     event.preventDefault();
     const submit = form.querySelector('button[type="submit"]');
     if (!window.Forminit) {
-      status.textContent = "Не удалось загрузить форму. Проверьте подключение к интернету и попробуйте ещё раз.";
+      status.textContent = "Ne udalo se zagruziti formu. Prověrite internetno povezanje i poskušajte iznova.";
       return;
     }
     submit.disabled = true;
-    status.textContent = "Отправка…";
+    status.textContent = "Odpravjanje…";
     try {
       const forminit = new window.Forminit();
       const { error } = await forminit.submit(FORM_ID, new FormData(form));
-      if (error) throw new Error(error.message || "Не удалось отправить сообщение.");
+      if (error) throw new Error(error.message || "Ne udalo se odpraviti soobčenje.");
       form.hidden = true;
       success.hidden = false;
     } catch (error) {
-      status.textContent = error instanceof Error ? error.message : "Не удалось отправить сообщение. Попробуйте ещё раз.";
+      status.textContent = error instanceof Error ? error.message : "Ne udalo se odpraviti soobčenje. Poskušajte iznova.";
     } finally {
       submit.disabled = false;
     }
