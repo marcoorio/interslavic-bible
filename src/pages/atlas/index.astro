@@ -89,9 +89,9 @@ import { biblicalPlaces } from "../../data/biblical-places.js";
     svg = d3.select(root).append("svg").attr("viewBox",`0 0 ${width} ${height}`).attr("role","img").attr("aria-label","Fizična karta istočnogo Sredozemja i biblijskih zemij");
     svg.append("rect").attr("width",width).attr("height",height).attr("fill","#e5eef0");
     mapLayer = svg.append("g").attr("class","map-layer");
-    mapLayer.append("path").datum(land).attr("class","land-shape").attr("d",path);
-    if (lakes) mapLayer.selectAll(".lake-shape").data(lakes.features).join("path").attr("class","lake-shape").attr("d",path);
-    if (rivers) mapLayer.selectAll(".river-shape").data(rivers.features).join("path").attr("class","river-shape").attr("d",path);
+    mapLayer.append("path").datum(land).attr("class","land-shape").attr("fill","#e8e5d8").attr("stroke","#82928b").attr("stroke-width",1.1).attr("d",path);
+    if (lakes) mapLayer.selectAll(".lake-shape").data(lakes.features).join("path").attr("class","lake-shape").attr("fill","#a8cbd2").attr("stroke","#75a6b3").attr("stroke-width",.8).attr("d",path);
+    if (rivers) mapLayer.selectAll(".river-shape").data(rivers.features).join("path").attr("class","river-shape").attr("fill","none").attr("stroke","#75a6b3").attr("stroke-width",1.05).attr("stroke-linecap","round").attr("stroke-linejoin","round").attr("d",path);
     const labels = [
       {name:"SREDOZEMNO MORE",xy:[26,34],kind:"sea"},
       {name:"CRVENO MORE",xy:[37.5,20],kind:"sea"},
