@@ -2,19 +2,26 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { biblicalPlaces } from "../../data/biblical-places.js";
 ---
-<BaseLayout title="Biblijsky atlas — Svečeno Pismo" description="Istoričny atlas biblijskih zemij i mest.">
+<BaseLayout title="Biblijsky atlas — Svečeno Pismo" description="Fizična geografija biblijskih zemij: pobrěžja, rěky, jezera i gorstva.">
   <main class="atlas-page">
     <div class="atlas-intro">
       <a class="back-link" href={import.meta.env.BASE_URL}>← Na glavnu</a>
-      <span class="eyebrow">ISTORIČNA GEOGRAFIJA SVEČENEGO PISMA</span>
+      <span class="eyebrow">FIZIČNA GEOGRAFIJA SVEČENEGO PISMA</span>
       <h1>Biblijsky atlas</h1>
-      <p>Odkryvajte mesta, v kotoryh razvijali se biblijske sobytija. Izberite oznaku na kartě ili mesto iz spiska, da pročitate kratko opisanje i najdete povezane glavy.</p>
+      <p>Karta prikazuje prirodnu geografiju biblijskih zemij: pobrěžja, rěky, jezera i sušu. Izberite mesto na kartě ili iz spiska, da pročitate opisanje i najdete povezane glavy.</p>
     </div>
     <div class="atlas-layout">
-      <section class="map-panel" aria-label="Geografična karta biblijskih zemij">
-        <div class="map-heading"><span>VOSTOČNO SREDOZEMNO MORE</span><span class="map-note">Istorična karta · istočno Sredozemje</span></div>
-        <div id="biblical-map" class="map" role="region" aria-label="Interaktivna geografična karta biblijskih mest"></div>
-        <div class="map-legend"><span><i class="dot"></i> Grad / mesto</span><span><i class="dot water-dot"></i> Voda</span><span class="map-hint">Povećajte i poměščajte kartu</span></div>
+      <section class="map-panel" aria-label="Fizična karta biblijskih zemij">
+        <div class="map-heading"><span>VOSTOČNO SREDOZEMNO MORE</span><span id="map-status">Učitavanje geografskoj karty…</span></div>
+        <div id="biblical-map" class="map" role="region" aria-label="Interaktivna fizična karta biblijskih zemij">
+          <div class="map-loading">Učitavanje geografskih podatkov…</div>
+        </div>
+        <div class="map-legend">
+          <span><i class="legend-dot"></i> Naselje</span>
+          <span><i class="legend-line"></i> Rěka</span>
+          <span><i class="legend-lake"></i> Jezero</span>
+          <span class="map-hint">Povećajte i poměščajte kartu</span>
+        </div>
       </section>
       <aside class="place-panel">
         <div class="place-panel-top"><span class="eyebrow">MESTA NA KARTĚ</span><span class="place-count">{biblicalPlaces.length} objektov</span></div>
@@ -29,36 +36,33 @@ import { biblicalPlaces } from "../../data/biblical-places.js";
         </article>
       </aside>
     </div>
-    <p class="atlas-disclaimer">Geografična osnova prikazuje realne kontury pobrěžij i suši. Nazvy oblastij odražajut biblijsku i antičnu geografiju, no ne predstavljajut točne politične granice od ednoj konkretnoj epohi. Položenja nekotoryh drevnyh mest sut približne.</p>
+    <p class="atlas-disclaimer">Geografska osnova je osnovana na javno dostupnyh fizičnyh vektorskih podatkah Natural Earth. Karta ne prikazuje državne ili administrativne granice. Položenja nekotoryh drevnyh mest sut približne.</p>
+    <p class="data-credit">Geografski podatki: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">Natural Earth</a> (public domain).</p>
   </main>
   <script type="application/json" id="atlas-data" set:html={JSON.stringify(biblicalPlaces)}></script>
 </BaseLayout>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <script is:inline type="module">
-  import L from "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/+esm";
+  import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm";
+
   const data = JSON.parse(document.querySelector("#atlas-data")?.textContent || "[]");
+  const root = document.querySelector("#biblical-map");
   const detail = document.querySelector("#place-detail");
   const rows = [...document.querySelectorAll(".place-row")];
   const search = document.querySelector("#place-search");
-  const map = L.map("biblical-map", { scrollWheelZoom: false }).setView([34.2, 29.5], 4.7);
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    maxZoom: 13,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-  }).addTo(map);
-  const icons = {
-    city: L.divIcon({className:"atlas-pin city-pin", html:"<span></span>", iconSize:[18,18], iconAnchor:[9,9]}),
-    water: L.divIcon({className:"atlas-pin water-pin", html:"<span></span>", iconSize:[18,18], iconAnchor:[9,9]}),
-    island: L.divIcon({className:"atlas-pin island-pin", html:"<span></span>", iconSize:[18,18], iconAnchor:[9,9]})
-  };
-  const markerById = new Map();
-  const ancientRegions = [["MALA AZIJA",38.7,30.0],["SIRIA",35.5,38.0],["FENIKIJA",33.9,35.3],["GALILEJA",32.9,35.4],["SAMARIJA",32.2,35.2],["JUDEJA",31.5,35.1],["EGIPET",29.5,30.5],["ARAVIJA",28.7,37.0],["KRETA",35.1,24.8],["GRČIJA",38.1,22.5]];
-  ancientRegions.forEach(([name,lat,lon]) => L.marker([lat,lon],{interactive:false,icon:L.divIcon({className:"ancient-region-label",html:name,iconSize:null})}).addTo(map));
+  const status = document.querySelector("#map-status");
+  const bounds = {west: 10, east: 51, south: 11, north: 47};
+  let projection, markerNodes = new Map(), zoomBehavior, svg, mapLayer;
+
   function selectPlace(id, pan = false) {
     const place = data.find(item => item.id === id);
     if (!place || !detail) return;
     rows.forEach(row => row.classList.toggle("active", row.dataset.place === id));
-    markerById.forEach((marker, markerId) => marker.getElement()?.classList.toggle("active", markerId === id));
-    if (pan) map.flyTo([place.lat, place.lon], Math.max(map.getZoom(), 7), {duration:.5});
+    markerNodes.forEach((node, markerId) => node.classList.toggle("active", markerId === id));
+    if (pan && svg && zoomBehavior) {
+      const [x,y] = projection([place.lon,place.lat]);
+      const scale = Math.max(1.5, d3.zoomTransform(svg.node()).k);
+      svg.transition().duration(450).call(zoomBehavior.transform, d3.zoomIdentity.translate(root.clientWidth/2-x*scale, root.clientHeight/2-y*scale).scale(scale));
+    }
     detail.replaceChildren();
     const tag = document.createElement("span"); tag.className = "eyebrow"; tag.textContent = place.region;
     const title = document.createElement("h2"); title.textContent = place.name;
@@ -71,24 +75,62 @@ import { biblicalPlaces } from "../../data/biblical-places.js";
       link.textContent = `${ref[0]} ${ref[2]}`;
       links.append(link);
     });
-    detail.append(tag, title, description, label, links);
+    detail.append(tag,title,description,label,links);
   }
-  data.forEach(place => {
-    const marker = L.marker([place.lat, place.lon], {icon:icons[place.type] || icons.city, title:place.name}).addTo(map);
-    marker.bindTooltip(place.name, {direction:"top", offset:[0,-8]});
-    marker.on("click", () => selectPlace(place.id));
-    markerById.set(place.id, marker);
+
+  function renderMap(land, rivers, lakes) {
+    root.replaceChildren();
+    const width = root.clientWidth, height = root.clientHeight;
+    projection = d3.geoMercator().center([30.5,29]).scale(width*1.55).translate([width/2,height/2]);
+    const path = d3.geoPath(projection);
+    svg = d3.select(root).append("svg").attr("viewBox",`0 0 ${width} ${height}`).attr("role","img").attr("aria-label","Fizična karta istočnogo Sredozemja i biblijskih zemij");
+    svg.append("rect").attr("width",width).attr("height",height).attr("fill","#e5eef0");
+    mapLayer = svg.append("g").attr("class","map-layer");
+    mapLayer.append("path").datum(land).attr("class","land-shape").attr("d",path);
+    if (lakes) mapLayer.selectAll(".lake-shape").data(lakes.features).join("path").attr("class","lake-shape").attr("d",path);
+    if (rivers) mapLayer.selectAll(".river-shape").data(rivers.features).join("path").attr("class","river-shape").attr("d",path);
+    const labels = [
+      {name:"SREDOZEMNO MORE",xy:[26,34],kind:"sea"},
+      {name:"CRVENO MORE",xy:[37.5,20],kind:"sea"},
+      {name:"MALA AZIJA",xy:[34.5,39],kind:"land"},
+      {name:"SINAJSKI POLUOSTROV",xy:[33.8,28],kind:"land"},
+      {name:"ARABSKA PUSTYNJA",xy:[39,29],kind:"land"},
+      {name:"NIL",xy:[31.2,27],kind:"river"}
+    ];
+    mapLayer.selectAll(".geo-label").data(labels).join("text").attr("class",d=>`geo-label ${d.kind}`).attr("x",d=>projection(d.xy)[0]).attr("y",d=>projection(d.xy)[1]).text(d=>d.name);
+    const graticule = d3.geoGraticule().step([5,5]);
+    mapLayer.append("path").datum(graticule()).attr("class","graticule").attr("d",path);
+    const markers = mapLayer.selectAll(".place-marker").data(data).join("g").attr("class","place-marker").attr("transform",d=>`translate(${projection([d.lon,d.lat])})`).attr("tabindex",0).attr("role","button").attr("aria-label",d=>d.name);
+    markers.append("circle").attr("r",5);
+    markers.append("text").attr("x",8).attr("y",-8).text(d=>d.name);
+    markers.on("click",(_,d)=>selectPlace(d.id)).on("keydown",(event,d)=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();selectPlace(d.id);}});
+    markers.each(function(d){markerNodes.set(d.id,this);});
+    zoomBehavior = d3.zoom().scaleExtent([1,7]).on("zoom",event=>mapLayer.attr("transform",event.transform));
+    svg.call(zoomBehavior);
+    status.textContent = "Fizična karta · bez državnyh granic";
+    selectPlace("jerusalem");
+  }
+
+  try {
+    const base = "https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@ca96624a/geojson/";
+    const [land,rivers,lakes] = await Promise.all([
+      d3.json(base+"ne_50m_land.geojson"),
+      d3.json(base+"ne_50m_rivers_lake_centerlines.geojson"),
+      d3.json(base+"ne_50m_lakes.geojson")
+    ]);
+    renderMap(land,rivers,lakes);
+  } catch (error) {
+    console.error("Atlas geography could not be loaded",error);
+    status.textContent = "Ne udalosja učitati geografsku osnovu";
+    root.innerHTML = '<p class="map-error">Geografski podatki ne dostupni. Prověrite internetnu povezku i obnovite stranicu.</p>';
+  }
+
+  rows.forEach(row=>row.addEventListener("click",()=>selectPlace(row.dataset.place,true)));
+  search?.addEventListener("input",()=>{
+    const query=search.value.trim().toLocaleLowerCase();
+    rows.forEach(row=>{row.hidden=!row.textContent?.toLocaleLowerCase().includes(query);});
   });
-  rows.forEach(row => row.addEventListener("click", () => {
-    const id = row.dataset.place;
-    selectPlace(id, true);
-  }));
-  search?.addEventListener("input", () => {
-    const query = search.value.trim().toLocaleLowerCase();
-    rows.forEach(row => { row.hidden = !row.textContent?.toLocaleLowerCase().includes(query); });
-  });
-  selectPlace("jerusalem");
-  setTimeout(() => map.invalidateSize(), 100);
+  window.addEventListener("resize",()=>{ if(root.querySelector("svg")) { const selected=rows.find(r=>r.classList.contains("active"))?.dataset.place; renderMap(window.__atlasLand,window.__atlasRivers,window.__atlasLakes); if(selected) selectPlace(selected); } });
 </script>
 <style>
 .atlas-page{max-width:1400px;margin:0 auto;padding:64px 28px 90px;color:var(--color-text)}
@@ -98,30 +140,26 @@ import { biblicalPlaces } from "../../data/biblical-places.js";
 .atlas-intro h1{margin:12px 0 16px;font-family:var(--font-main);font-size:clamp(42px,7vw,68px);font-weight:400;letter-spacing:-.055em}
 .atlas-intro p{max-width:650px;margin:0 auto;color:var(--color-text-muted);font-size:14px;line-height:1.8}
 .atlas-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,.8fr);gap:18px;align-items:start}
-.map-panel,.place-panel{border:1px solid #c8b995;border-radius:2px;background:#f2e8d2;overflow:hidden;box-shadow:inset 0 0 0 4px #e7dcc0,inset 0 0 0 5px #c8b995}
-.map-heading,.place-panel-top{display:flex;justify-content:space-between;gap:12px;padding:17px 20px;border-bottom:1px solid var(--color-border);color:var(--color-primary);font-size:10px;font-weight:700;letter-spacing:.13em}
-.map-note,.place-count{color:var(--color-text-muted);font-weight:400;letter-spacing:0}
-.map{width:100%;height:620px;background:#e7dcc0}
-:global(.leaflet-container){font-family:inherit;z-index:0;background:#e7dcc0}\n:global(.leaflet-tile){filter:sepia(.78) saturate(.58) contrast(.91) brightness(1.04)}\n:global(.leaflet-control-zoom a){color:#66553d!important;background:#f1e6cc!important;border-color:#b8a681!important}\n:global(.leaflet-control-attribution){background:#eee2c8cc!important;color:#76664c!important}
-:global(.atlas-pin){background:transparent;border:0}
-:global(.atlas-pin span){display:block;width:12px;height:12px;border:2px solid #f3e6c9;border-radius:50%;background:#8b3f35;box-shadow:0 1px 3px #44351f99}
-:global(.atlas-pin.water-pin span){background:#557d82}
-:global(.atlas-pin.island-pin span){background:#9a7742}
-:global(.atlas-pin.active span){width:17px;height:17px;margin:-2px;outline:3px solid #8b3f3544}\n:global(.ancient-region-label){background:transparent;border:0;color:#76664b;font-family:Georgia,serif;font-size:11px;font-style:italic;font-weight:700;letter-spacing:.17em;text-shadow:0 1px 0 #f5ebd5,1px 0 #f5ebd5,-1px 0 #f5ebd5,0 -1px #f5ebd5;white-space:nowrap;text-align:center}
-.map-legend{display:flex;align-items:center;gap:20px;padding:14px 20px;border-top:1px solid var(--color-border);color:var(--color-text-muted);font-size:11px}
-.map-legend span{display:flex;align-items:center;gap:7px}.dot{display:block;width:10px;height:10px;border-radius:50%;background:#9b4653}.water-dot{background:#438da2}.map-hint{margin-left:auto}
-.place-panel{display:flex;flex-direction:column}
-.place-search{display:grid;gap:7px;padding:15px 18px;color:var(--color-text-muted);font-size:11px}
-.place-search input{width:100%;padding:11px 12px;border:1px solid var(--color-border);border-radius:4px;background:var(--color-background);color:var(--color-text);font:inherit;font-size:13px}
-.place-list{max-height:330px;overflow:auto;border-bottom:1px solid var(--color-border)}
-.place-row{display:flex;width:100%;justify-content:space-between;align-items:center;padding:11px 18px;border:0;border-bottom:1px solid var(--color-border);background:transparent;color:var(--color-text);text-align:left;cursor:pointer}
-.place-row:hover,.place-row.active{background:#e8dcc2}
-.place-row[hidden]{display:none}.place-row strong,.place-row small{display:block}.place-row strong{font-family:var(--font-main);font-size:15px;font-weight:400}.place-row small{margin-top:3px;color:var(--color-text-muted);font-size:10px}
-.place-row>span:last-child{color:var(--color-primary)}
-.place-detail{padding:22px 20px 24px}.place-detail h2{margin:9px 0 10px;font-family:Georgia,serif;font-size:27px;font-weight:400;color:#493f30}.place-detail p{color:var(--color-text-muted);font-size:12px;line-height:1.75}
-.reference-label{display:block;margin:20px 0 9px;color:var(--color-text-muted);font-size:10px;font-weight:700;letter-spacing:.12em}
-.reference-links{display:flex;flex-wrap:wrap;gap:7px}.reference-links a{padding:7px 10px;border:1px solid var(--color-border);border-radius:4px;color:var(--color-primary);font-size:11px}
-.atlas-disclaimer{margin:18px 0 0;color:var(--color-text-muted);font-size:10px;line-height:1.6;text-align:center}
+.map-panel,.place-panel{border:1px solid var(--color-border);border-radius:5px;background:var(--color-background);overflow:hidden}
+.map-heading,.place-panel-top{display:flex;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--color-border);color:var(--color-primary);font-size:10px;font-weight:700;letter-spacing:.13em}
+#map-status,.place-count{color:var(--color-text-muted);font-weight:400;letter-spacing:0}
+.map{position:relative;width:100%;height:620px;background:#e5eef0;overflow:hidden}
+.map-loading,.map-error{display:grid;place-items:center;height:100%;padding:24px;color:#50666b;text-align:center;font-size:13px}
+.map svg{display:block;width:100%;height:100%;cursor:grab}.map svg:active{cursor:grabbing}
+.land-shape{fill:#e8e5d8;stroke:#82928b;stroke-width:1.1}
+.river-shape{fill:none;stroke:#75a6b3;stroke-width:1.05;stroke-linecap:round;stroke-linejoin:round}
+.lake-shape{fill:#a8cbd2;stroke:#75a6b3;stroke-width:.8}
+.graticule{fill:none;stroke:#c5d3d2;stroke-width:.55;stroke-dasharray:2 4}
+.geo-label{font-family:Georgia,serif;font-size:10px;letter-spacing:2px;text-anchor:middle;pointer-events:none;fill:#73817a}
+.geo-label.sea{font-style:italic;letter-spacing:3px;fill:#6d9aa5;font-size:12px}
+.geo-label.river{font-style:italic;fill:#54899a}
+.place-marker{cursor:pointer;outline:none}.place-marker circle{fill:#a64e48;stroke:#fff;stroke-width:1.6}.place-marker text{font-family:Georgia,serif;font-size:10px;fill:#344b4c;paint-order:stroke;stroke:#f7f8f3;stroke-width:3px;stroke-linejoin:round}.place-marker.active circle{fill:#263f50;stroke:#fff;stroke-width:2.4;r:7}.place-marker:focus circle{stroke:#182e3a;stroke-width:3}
+.map-legend{display:flex;align-items:center;gap:18px;padding:14px 20px;border-top:1px solid var(--color-border);color:var(--color-text-muted);font-size:11px;flex-wrap:wrap}
+.map-legend span{display:flex;align-items:center;gap:7px}.legend-dot{width:9px;height:9px;border-radius:50%;background:#a64e48}.legend-line{width:17px;height:2px;background:#75a6b3}.legend-lake{width:12px;height:8px;background:#a8cbd2;border-radius:50%}.map-hint{margin-left:auto}
+.place-panel{display:flex;flex-direction:column}.place-search{display:grid;gap:7px;padding:15px 18px;color:var(--color-text-muted);font-size:11px}.place-search input{width:100%;padding:11px 12px;border:1px solid var(--color-border);border-radius:4px;background:var(--color-background);color:var(--color-text);font:inherit;font-size:13px}
+.place-list{max-height:330px;overflow:auto;border-bottom:1px solid var(--color-border)}.place-row{display:flex;width:100%;justify-content:space-between;align-items:center;padding:11px 18px;border:0;border-bottom:1px solid var(--color-border);background:transparent;color:var(--color-text);text-align:left;cursor:pointer}.place-row:hover,.place-row.active{background:var(--color-background-secondary)}.place-row[hidden]{display:none}.place-row strong,.place-row small{display:block}.place-row strong{font-family:var(--font-main);font-size:15px;font-weight:400}.place-row small{margin-top:3px;color:var(--color-text-muted);font-size:10px}.place-row>span:last-child{color:var(--color-primary)}
+.place-detail{padding:22px 20px 24px}.place-detail h2{margin:9px 0 10px;font-family:var(--font-main);font-size:27px;font-weight:400}.place-detail p{color:var(--color-text-muted);font-size:12px;line-height:1.75}.reference-label{display:block;margin:20px 0 9px;color:var(--color-text-muted);font-size:10px;font-weight:700;letter-spacing:.12em}.reference-links{display:flex;flex-wrap:wrap;gap:7px}.reference-links a{padding:7px 10px;border:1px solid var(--color-border);border-radius:4px;color:var(--color-primary);font-size:11px}
+.atlas-disclaimer,.data-credit{margin:18px 0 0;color:var(--color-text-muted);font-size:10px;line-height:1.6;text-align:center}.data-credit a{color:var(--color-primary)}
 @media(max-width:900px){.atlas-layout{grid-template-columns:1fr}.map{height:520px}.place-list{max-height:250px}}
-@media(max-width:520px){.atlas-page{padding:40px 14px 65px}.atlas-intro{margin-bottom:28px}.map-heading{font-size:9px;padding:14px}.map-note{font-size:8px}.map{height:440px}.map-legend{gap:12px;font-size:10px;flex-wrap:wrap}.map-hint{margin-left:0}.place-detail{padding:18px}}
+@media(max-width:520px){.atlas-page{padding:40px 14px 65px}.atlas-intro{margin-bottom:28px}.map-heading{font-size:9px;padding:14px}.map{height:440px}.map-legend{gap:12px;font-size:10px}.map-hint{margin-left:0}.place-detail{padding:18px}}
 </style>
