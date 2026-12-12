@@ -429,16 +429,11 @@ const verseLookup = {
       heading.setAttribute("data-no-transliterate", "");
       heading.textContent = translation.title;
 
-      const reference = document.createElement("strong");
-      reference.className = "comparison-verse-reference";
-      reference.setAttribute("data-no-transliterate", "");
-      reference.textContent = comparisonReference.textContent ?? "";
-
       const paragraph = document.createElement("p");
       paragraph.setAttribute("data-no-transliterate", "");
       paragraph.textContent = text;
 
-      article.append(heading, reference, paragraph);
+      article.append(heading, paragraph);
       comparisonResults.append(article);
     });
 
@@ -493,7 +488,6 @@ const verseLookup = {
   .comparison-panel-heading p,.comparison-empty { margin:0; color:var(--color-text-muted); font-size:12px; line-height:1.7; }
   .comparison-translation { padding:16px 0; border-bottom:1px solid var(--color-border); }
   .comparison-translation h3 { margin:0 0 5px; color:var(--color-primary); font:700 10px var(--font-main); letter-spacing:.14em; text-transform:uppercase; }
-  .comparison-verse-reference { display:block; margin-bottom:6px; color:var(--color-primary); font:600 14px var(--font-reading); }
   :global(.comparison-translation p) { margin:0; color:var(--color-text); font:14px/1.65 var(--font-main); }
   .comparison-empty { padding:24px 0; }
   .chapter-navigation { display:flex; justify-content:space-between; align-items:center; margin-top:60px; padding-top:26px; border-top:1px solid var(--color-border); }
