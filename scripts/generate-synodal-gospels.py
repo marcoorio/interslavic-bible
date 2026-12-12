@@ -94,7 +94,7 @@ def main():
         json.dumps(result, ensure_ascii=False, indent=2) + ";",
         "",
     ]
-    OUTPUT.write_text("\\n".join(lines), encoding="utf-8")
+    OUTPUT.write_text("\n".join(lines), encoding="utf-8")
     print(f"Generated Synodal comparison data: {sum(len(v) for b in result.values() for v in b.values())} verses")
 
 
