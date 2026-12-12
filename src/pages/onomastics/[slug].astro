@@ -22,7 +22,7 @@ const referenceBookRoutes = {
   "Екклесиаст": "ecclesiastes"
 };
 function getReferenceLink(reference) {
-  const match = reference.match(/^(.+?)\\s+(\\d+)\\s*:/);
+  const match = reference.match(/^(.+?)\s+(\d+)\s*:/);
   if (!match) return null;
   const bookSlug = referenceBookRoutes[match[1].trim()];
   if (!bookSlug) return null;
@@ -60,7 +60,7 @@ function getReferenceLink(reference) {
         <h2>Упоминания в Библии</h2>
         <ul class="reference-list">
           {entry.references.flatMap((reference) =>
-            reference.split(/;\\s*/).map((part) => {
+            reference.split(/;\s*/).map((part) => {
               const href = getReferenceLink(part);
               return (
                 <li>
@@ -84,6 +84,16 @@ function getReferenceLink(reference) {
     </article>
   </main>
 </BaseLayout>
+
+<script>
+  const backLink = document.getElementById("onomastics-back-link");
+  backLink?.addEventListener("click", (event) => {
+    if (window.history.length > 1) {
+      event.preventDefault();
+      window.history.back();
+    }
+  });
+</script>
 
 <style>
   .onomastic-page{width:min(calc(100% - 40px),860px);margin:0 auto;padding:54px 0 100px;color:var(--color-text)}
