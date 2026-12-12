@@ -267,6 +267,10 @@ const verseLookup = {
       </section>
 
       {book.slug === "ruth" ? (
+        <div class="comparison-backdrop" id="comparison-backdrop"></div>
+      ) : null}
+
+      {book.slug === "ruth" ? (
         <aside
           class="comparison-panel"
           id="comparison-panel"
@@ -354,6 +358,7 @@ const verseLookup = {
   const comparisonReference = document.querySelector<HTMLElement>("#comparison-reference");
   const comparisonResults = document.querySelector<HTMLElement>("#comparison-results");
   const comparisonPanel = document.querySelector<HTMLElement>("#comparison-panel");
+  const comparisonBackdrop = document.querySelector<HTMLElement>("#comparison-backdrop");
   const closeComparison = document.querySelector<HTMLButtonElement>("#comparison-close");
 
   const verseLookup = lookupElement
@@ -396,11 +401,16 @@ const verseLookup = {
       heading.setAttribute("data-no-transliterate", "");
       heading.textContent = translation.title;
 
+      const reference = document.createElement("strong");
+      reference.className = "comparison-verse-reference";
+      reference.setAttribute("data-no-transliterate", "");
+      reference.textContent = comparisonReference.textContent ?? "";
+
       const paragraph = document.createElement("p");
       paragraph.setAttribute("data-no-transliterate", "");
       paragraph.textContent = text;
 
-      article.append(heading, paragraph);
+      article.append(heading, reference, paragraph);
       comparisonResults.append(article);
     });
 
@@ -408,26 +418,19 @@ const verseLookup = {
 
     if (window.matchMedia("(max-width: 800px)").matches) {
       comparisonPanel.classList.add("is-mobile-open");
-
-      const verseRect = numberElement.getBoundingClientRect();
-      const panelHeight = Math.min(
-        comparisonPanel.scrollHeight,
-        window.innerHeight * 0.62
-      );
-
-      const preferredTop = verseRect.bottom + 8;
-      const maxTop = window.innerHeight - panelHeight - 12;
-      const top = Math.max(12, Math.min(preferredTop, maxTop));
-
-      comparisonPanel.style.top = `${top}px`;
-      comparisonPanel.style.maxHeight =
-        `min(62vh, ${window.innerHeight - top - 12}px)`;
+      comparisonBackdrop?.classList.add("is-mobile-open");
+      document.body.classList.add("comparison-open");
     }
   }
 
-  closeComparison?.addEventListener("click", () => {
+  function hideComparison() {
     comparisonPanel?.classList.remove("is-mobile-open");
-  });
+    comparisonBackdrop?.classList.remove("is-mobile-open");
+    document.body.classList.remove("comparison-open");
+  }
+
+  closeComparison?.addEventListener("click", hideComparison);
+  comparisonBackdrop?.addEventListener("click", hideComparison);
 
   verseNumbers.forEach((numberElement) => {
     numberElement.addEventListener("click", (event) => {
@@ -454,14 +457,16 @@ const verseLookup = {
   .verse-number { padding:0 3px; color:var(--color-primary); font-family:var(--font-main); font-size:.68em; font-weight:700; vertical-align:super; cursor:pointer; }
   .verse-number:hover,.verse-number:focus-visible { border-radius:3px; background:var(--color-primary-soft); outline:none; }
   .comparison-panel { position:sticky; top:98px; height:calc(100vh - 118px); height:calc(100dvh - 118px); max-height:none; overflow-y:auto; padding:26px; border:1px solid var(--color-border); border-radius:4px; background:var(--color-surface); box-shadow:var(--shadow-soft); }
+  .comparison-backdrop { display:none; }
   .comparison-close { display:none; border:0; background:transparent; color:var(--color-text-muted); font:28px/1 Arial,sans-serif; cursor:pointer; }
   .comparison-panel-heading { padding-bottom:18px; border-bottom:1px solid var(--color-border); }
   .comparison-kicker { color:var(--color-primary); font:700 10px var(--font-main); letter-spacing:.16em; }
   .comparison-panel-heading h2 { margin:10px 0 6px; color:var(--color-text); font-family:var(--font-main); font-size:25px; font-weight:400; }
   .comparison-panel-heading p,.comparison-empty { margin:0; color:var(--color-text-muted); font-size:12px; line-height:1.7; }
-  .comparison-translation { padding:22px 0; }
-  .comparison-translation h3 { margin:0 0 12px; color:var(--color-primary); font-size:12px; font-weight:700; }
-  :global(.comparison-translation p) { margin:0; color:var(--color-text); font-family:var(--font-reading); font-size:15px; line-height:1.9; }
+  .comparison-translation { padding:16px 0; border-bottom:1px solid var(--color-border); }
+  .comparison-translation h3 { margin:0 0 5px; color:var(--color-primary); font:700 10px var(--font-main); letter-spacing:.14em; text-transform:uppercase; }
+  .comparison-verse-reference { display:block; margin-bottom:6px; color:var(--color-primary); font:600 14px var(--font-reading); }
+  :global(.comparison-translation p) { margin:0; color:var(--color-text); font:14px/1.65 var(--font-main); }
   .comparison-empty { padding:24px 0; }
   .chapter-navigation { display:flex; justify-content:space-between; align-items:center; margin-top:60px; padding-top:26px; border-top:1px solid var(--color-border); }
   .chapter-arrow { width:42px; height:42px; display:grid; place-items:center; border:1px solid var(--color-border); border-radius:4px; color:var(--color-primary); background:var(--color-surface); transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease; }
@@ -470,6 +475,6 @@ const verseLookup = {
   .chapter-arrow:first-child:hover svg { transform:translateX(-2px); }
   .chapter-arrow:last-child:hover svg { transform:translateX(2px); }
   .chapter-arrow:active { transform:translateY(0); }
-  @media(max-width:850px) { .reading-layout.has-comparison { grid-template-columns:1fr; gap:30px; } .comparison-panel { position:fixed; z-index:1200; display:none; height:auto; left:14px; right:14px; top:14px; max-height:62vh; min-height:0; padding:22px; background:var(--color-surface); box-shadow:0 18px 60px rgba(32,25,22,.22); } .comparison-panel.is-mobile-open { display:block; } .comparison-close { position:absolute; top:10px; right:12px; display:block; width:36px; height:36px; } .comparison-panel-heading { padding-right:34px; } }
+  @media(max-width:850px) { .reading-layout.has-comparison { grid-template-columns:1fr; gap:30px; } .comparison-backdrop.is-mobile-open { position:fixed; z-index:1199; inset:0; display:block; background:rgba(34,31,29,.22); backdrop-filter:blur(9px); -webkit-backdrop-filter:blur(9px); } .comparison-panel { position:fixed; z-index:1200; display:none; width:calc(100% - 36px); height:auto; left:50%; right:auto; top:50%; max-height:78vh; max-height:78dvh; min-height:0; padding:22px; border-radius:7px; transform:translate(-50%,-50%); background:var(--color-surface); box-shadow:0 22px 70px rgba(35,28,24,.22); } .comparison-panel.is-mobile-open { display:block; } .comparison-close { position:absolute; top:10px; right:12px; display:block; width:36px; height:36px; } .comparison-panel-heading { padding-right:34px; } body.comparison-open { overflow:hidden; } }
   @media(max-width:600px) { .chapter-page { width:calc(100% - 36px); padding:46px 0 72px; } .chapter-page > h1 { margin-bottom:28px; } .chapter-text { font-size:17px; line-height:1.95; } }
 </style>
