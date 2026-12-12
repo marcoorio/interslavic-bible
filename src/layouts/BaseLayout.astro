@@ -394,7 +394,7 @@ const isHomePage = Astro.url.pathname === "/";
   .search-toggle svg,.search-input-wrap svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
   .bible-search { position:fixed; inset:0; z-index:2000; display:none; align-items:flex-start; justify-content:center; padding:18vh 18px 24px; }
   .bible-search.is-open { display:flex; }
-  .search-backdrop { position:absolute; inset:0; background:rgba(34,31,29,.22); backdrop-filter:blur(9px); -webkit-backdrop-filter:blur(9px); }
+  .search-backdrop { position:absolute; z-index:0; inset:0; background:rgba(34,31,29,.34); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); transform:translateZ(0); }
   .search-dialog { position:relative; z-index:1; width:min(620px,100%); max-height:76vh; display:flex; flex-direction:column; overflow:hidden; border:1px solid var(--color-border); border-radius:7px; background:var(--color-surface); box-shadow:0 22px 70px rgba(35,28,24,.22); }
   .search-topline { display:flex; align-items:center; justify-content:space-between; padding:17px 22px 10px; }
   .search-topline h2 { margin:0; color:var(--color-text); font:500 17px var(--font-main); }
