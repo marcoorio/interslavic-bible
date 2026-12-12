@@ -14,6 +14,13 @@ import { acts } from "../../../data/chapters/acts.js";
 import { songOfSolomon } from "../../../data/chapters/song-of-solomon.js";
 import { obadiah } from "../../../data/chapters/obadiah.js";
 import { nahum } from "../../../data/chapters/nahum.js";
+import {
+  ecclesiastesSynodal,
+  songOfSolomonSynodal,
+  obadiahSynodal,
+  jonahSynodal,
+  nahumSynodal
+} from "../../../data/chapters/synodal-additional.js";
 
 export function getStaticPaths() {
   return allBooks.flatMap((book) =>
@@ -191,10 +198,19 @@ const displayedParagraphs =
         : [];
 
 
-const synodalParagraphs: string[][] =
-  book.slug === "ruth"
-    ? formatParagraphs(ruthSynodal[Number(chapter) as keyof typeof ruthSynodal] ?? null)
-    : [];
+const synodalBookData: Record<string, Record<number, string[]>> = {
+  ruth: ruthSynodal,
+  ecclesiastes: ecclesiastesSynodal,
+  "song-of-solomon": songOfSolomonSynodal,
+  obadiah: obadiahSynodal,
+  jonah: jonahSynodal,
+  nahum: nahumSynodal
+};
+
+const synodalParagraphs = formatParagraphs(
+  synodalBookData[book.slug]?.[Number(chapter)] ?? null
+);
+const hasComparison = synodalParagraphs.length > 0;
 
 const verseLookup = {
   interslavic: Object.fromEntries(
@@ -226,7 +242,7 @@ const verseLookup = {
     </h1>
 
     <div
-      class={`reading-layout ${book.slug === "ruth" ? "has-comparison" : ""}`}
+      class={`reading-layout ${hasComparison ? "has-comparison" : ""}`}
       id="reading-layout"
     >
       <section class="main-reading-panel">
@@ -266,11 +282,11 @@ const verseLookup = {
         </div>
       </section>
 
-      {book.slug === "ruth" ? (
+      {hasComparison ? (
         <div class="comparison-backdrop" id="comparison-backdrop"></div>
       ) : null}
 
-      {book.slug === "ruth" ? (
+      {hasComparison ? (
         <aside
           class="comparison-panel"
           id="comparison-panel"
@@ -300,7 +316,7 @@ const verseLookup = {
       ) : null}
     </div>
 
-    {book.slug === "ruth" ? (
+    {hasComparison ? (
       <script
         type="application/json"
         id="verse-lookup"
