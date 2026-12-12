@@ -195,7 +195,10 @@ const nameAliases = [
   ["moabites", ["moavicah", "moavica", "maoviceju", "Моавитянок", "Моавитянка", "Моавитянкой", "Моавитянки", "Моавитянку"]],
   ["jehovah", ["Jehova", "Jehovy", "Jehovu", "Jehovoju", "Jehovoj", "Господь", "Господа", "Господня", "Господню"]],
   ["god", ["Bog", "Boga", "Bogom", "Бог", "Бога", "Богом"]],
-  ["almighty", ["Vsemoguči", "Вседержитель"]]
+  ["almighty", ["Vsemoguči", "Вседержитель"]],
+  ["david", ["David", "Davida", "Davida", "Давид", "Давида", "Давиду"]],
+  ["jerusalem", ["Jerušalaim", "Jerušalaimu", "Jerušalaima", "Иерусалим", "Иерусалиме", "Иерусалима"]],
+  ["israel", ["Israel", "Israelja", "Израиль", "Израиля", "Израиле"]]
 ];
 
 function escapeRegExp(value) {
