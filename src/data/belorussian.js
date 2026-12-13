@@ -65,7 +65,7 @@ function getZipEntries() {
     const localOffset = archive.readUInt32LE(cursor + 42);
     const name = archive
       .toString("utf8", cursor + 46, cursor + 46 + nameLength)
-      .replace(/\\/g, "/")
+      .replace(/\/g, "/")
       .toLowerCase();
 
     zipEntries.set(name, { method, compressedSize, localOffset });
@@ -103,8 +103,8 @@ function readChapter(folder, chapter) {
 
 function decodeHtml(value) {
   return value
-    .replace(/<script[\\s\\S]*?<\\/script>/gi, " ")
-    .replace(/<style[\\s\\S]*?<\\/style>/gi, " ")
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
     .replace(/<[^>]*>/g, " ")
     .replace(/&nbsp;|&#160;/gi, " ")
     .replace(/&quot;/gi, '"')
@@ -112,16 +112,16 @@ function decodeHtml(value) {
     .replace(/&amp;/gi, "&")
     .replace(/&lt;/gi, "<")
     .replace(/&gt;/gi, ">")
-    .replace(/&#(\\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
-    .replace(/&#x([\\da-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
-    .replace(/\\s+/g, " ")
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&#x([\da-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/\s+/g, " ")
     .trim();
 }
 
 function parseChapter(html) {
   const verses = {};
   const versePattern =
-    /<DT\\b[^>]*>\\s*<A\\b[^>]*name\\s*=\\s*["'](\\d+)["'][^>]*>\\s*\\1\\s*<\\/A>\\s*<\\/DT>\\s*<DD\\b[^>]*>([\\s\\S]*?)<\\/DD>/gi;
+    /<DT\b[^>]*>\s*<A\b[^>]*name\s*=\s*["'](\d+)["'][^>]*>\s*\1\s*<\/A>\s*<\/DT>\s*<DD\b[^>]*>([\s\S]*?)<\/DD>/gi;
 
   for (const match of html.matchAll(versePattern)) {
     const number = Number(match[1]);
