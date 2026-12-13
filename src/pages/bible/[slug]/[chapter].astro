@@ -370,6 +370,27 @@ const onomasticGroups = getOnomasticGroups(book.slug, Number(chapter));
       ) : null}
     </div>
 
+
+    {hasBelorussian ? (
+      <dialog class="belorussian-license" id="belorussian-license">
+        <div class="belorussian-license-heading">
+          <h2>Умовы карыстаньня тэкстамі</h2>
+          <button class="belorussian-license-close" type="button" aria-label="Зачыніць" id="belorussian-license-close">×</button>
+        </div>
+        <div class="belorussian-license-content">
+          <p><strong>Тэкст Бібліі (Стары Запавет і Новы Запавет):</strong></p>
+          <p>Ня можа быць зьменены або мадыфікаваны ані ў якай форме ці фармаце.</p>
+          <p>Ня можа быць прададзены ці прапанаваны да продажу ані ў якай форме.</p>
+          <p>Ня можа быць выкарыстаны ў камэрцыйных мэтах (уключна але не абмежавана выкарыстаньнем у рэкляме і Internet-рэкляме).</p>
+          <p>Можа быць перадрукаваны ў нязьмененым выглядзе без папярэдняга дазволу для некамэрцыйнага ўжытку.</p>
+          <p>Можа быць распаўсюджаны ў нязьмененым выглядзе без папярэдняга дазволу ў электроннай форме для некамэрцыйнага ўжытку (дакладная копія гэтай ліцэнзіі таксама мусіць быць зьмешчаная з тэкстам).</p>
+          <p>Не зьяўляецца грамадзкай уласнасьцю. Усе правы належаць Алесі Сёмусе.</p>
+          <p>Любое выкарыстаньне тэксту Бібліі, апроч пералічанага вышэй, забароненае. Па інфармацыю пра дадатковыя правы і дазвол на выкарыстаньне зьвяртайцеся да Алесі Сёмухі (e-mail: asemukha@yahoo.com).</p>
+          <p>© 2000, 2001 Алеся Сёмуха. Усе правы ахоўваюцца.</p>
+        </div>
+      </dialog>
+    ) : null}
+
     {hasComparison ? (
       <script
         type="application/json"
@@ -477,9 +498,9 @@ const onomasticGroups = getOnomasticGroups(book.slug, Number(chapter));
 
     comparisonResults.replaceChildren();
 
-    const translations: { key: string; title: string }[] = [
-      { key: "synodal", title: "Синодальный перевод" },
-      { key: "belorussian", title: "Беларускі пераклад" }
+    const translations: { key: string; title: string; language: string }[] = [
+      { key: "synodal", title: "Синодальный перевод", language: "Русский" },
+      { key: "belorussian", title: "Пераклад Алеся Сёмухі", language: "Беларуская" }
     ];
 
     translations.forEach((translation) => {
@@ -492,13 +513,27 @@ const onomasticGroups = getOnomasticGroups(book.slug, Number(chapter));
 
       const heading = document.createElement("h3");
       heading.setAttribute("data-no-transliterate", "");
-      heading.textContent = translation.title;
+      heading.textContent = `${translation.title} • ${translation.language}`;
 
       const paragraph = document.createElement("p");
       paragraph.setAttribute("data-no-transliterate", "");
       paragraph.textContent = text;
 
-      article.append(heading, paragraph);
+      article.append(heading);
+
+      if (translation.key === "belorussian") {
+        const licenseLink = document.createElement("button");
+        licenseLink.type = "button";
+        licenseLink.className = "belorussian-license-link";
+        licenseLink.textContent = "Умовы карыстаньня";
+        licenseLink.setAttribute("data-no-transliterate", "");
+        licenseLink.addEventListener("click", () => {
+          document.querySelector<HTMLDialogElement>("#belorussian-license")?.showModal();
+        });
+        article.append(licenseLink);
+      }
+
+      article.append(paragraph);
       comparisonResults.append(article);
     });
 
@@ -516,6 +551,13 @@ const onomasticGroups = getOnomasticGroups(book.slug, Number(chapter));
     comparisonBackdrop?.classList.remove("is-mobile-open");
     document.body.classList.remove("comparison-open");
   }
+
+  const belorussianLicense = document.querySelector<HTMLDialogElement>("#belorussian-license");
+  const closeBelorussianLicense = document.querySelector<HTMLButtonElement>("#belorussian-license-close");
+  closeBelorussianLicense?.addEventListener("click", () => belorussianLicense?.close());
+  belorussianLicense?.addEventListener("click", (event) => {
+    if (event.target === belorussianLicense) belorussianLicense.close();
+  });
 
   closeComparison?.addEventListener("click", hideComparison);
   comparisonBackdrop?.addEventListener("click", hideComparison);
@@ -566,6 +608,16 @@ const onomasticGroups = getOnomasticGroups(book.slug, Number(chapter));
   :global(.comparison-translation h3) { margin:0 0 12px; color:var(--color-primary); font:600 17px/1.4 var(--font-main); letter-spacing:0; text-transform:none; }
   :global(.comparison-translation p) { margin:0; color:var(--color-text); font:14px/1.65 var(--font-main); }
   .comparison-empty { padding:24px 0; }
+  :global(.belorussian-license-link) { display:block; margin:-5px 0 12px; padding:0; border:0; background:none; color:var(--color-text-muted); font:12px/1.5 var(--font-main); text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+  :global(.belorussian-license-link:hover) { color:var(--color-primary); }
+  .belorussian-license { width:min(620px,calc(100% - 32px)); max-height:80vh; max-height:80dvh; padding:0; border:1px solid var(--color-border); border-radius:6px; color:var(--color-text); background:var(--color-surface); box-shadow:0 24px 80px rgba(35,28,24,.25); }
+  .belorussian-license::backdrop { background:rgba(34,31,29,.48); }
+  .belorussian-license-heading { position:sticky; top:0; display:flex; justify-content:space-between; align-items:center; gap:20px; padding:20px 24px; border-bottom:1px solid var(--color-border); background:var(--color-surface); }
+  .belorussian-license-heading h2 { margin:0; color:var(--color-text); font:500 21px/1.35 var(--font-main); }
+  .belorussian-license-close { flex:0 0 auto; width:32px; height:32px; border:0; background:transparent; color:var(--color-text-muted); font:28px/1 Arial,sans-serif; cursor:pointer; }
+  .belorussian-license-content { padding:18px 24px 24px; font:14px/1.7 var(--font-main); }
+  .belorussian-license-content p { margin:0 0 12px; }
+  .belorussian-license-content p:last-child { margin-bottom:0; }
   .chapter-navigation { display:flex; justify-content:space-between; align-items:center; margin-top:60px; padding-top:26px; border-top:1px solid var(--color-border); }
   .chapter-arrow { width:42px; height:42px; display:grid; place-items:center; border:1px solid var(--color-border); border-radius:4px; color:var(--color-primary); background:var(--color-surface); transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease; }
   .chapter-arrow svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; transition:transform .2s ease; }
