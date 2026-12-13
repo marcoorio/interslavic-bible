@@ -2,7 +2,9 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { inflateRawSync } from "node:zlib";
 
-const archive = readFileSync(resolve(process.cwd(), "src/data/chapters/belorussian translate.zip"));
+const archive = readFileSync(
+  resolve(process.cwd(), "src/data/chapters/belorussian translate.zip")
+);
 
 const bookFolders = {
   ruth: "RU",
@@ -18,47 +20,91 @@ const bookFolders = {
   acts: "AC"
 };
 
-function readChapter(folder, chapter) {
+const chapterCounts = {
+  ruth: 4,
+  ecclesiastes: 12,
+  "song-of-solomon": 8,
+  obadiah: 1,
+  jonah: 4,
+  nahum: 3,
+  matthew: 28,
+  mark: 16,
+  luke: 24,
+  john: 21,
+  acts: 28
+};
+
+let zipEntries;
+
+function getZipEntries() {
+  if (zipEntries) return zipEntries;
+
   let end = -1;
   for (let i = archive.length - 22; i >= Math.max(0, archive.length - 65558); i--) {
-    if (archive.readUInt32LE(i) === 0x06054b50) { end = i; break; }
+    if (archive.readUInt32LE(i) === 0x06054b50) {
+      end = i;
+      break;
+    }
   }
   if (end < 0) throw new Error("Belarusian archive: ZIP directory not found");
 
-  const entries = archive.readUInt16LE(end + 10);
+  const count = archive.readUInt16LE(end + 10);
   let cursor = archive.readUInt32LE(end + 16);
-  const target = `${folder}/${folder.toLowerCase()}${chapter}.htm`.toLowerCase();
+  zipEntries = new Map();
 
-  for (let i = 0; i < entries; i++) {
+  for (let i = 0; i < count; i++) {
     if (archive.readUInt32LE(cursor) !== 0x02014b50) {
       throw new Error("Belarusian archive: invalid ZIP directory entry");
     }
+
     const method = archive.readUInt16LE(cursor + 10);
     const compressedSize = archive.readUInt32LE(cursor + 20);
     const nameLength = archive.readUInt16LE(cursor + 28);
     const extraLength = archive.readUInt16LE(cursor + 30);
     const commentLength = archive.readUInt16LE(cursor + 32);
     const localOffset = archive.readUInt32LE(cursor + 42);
-    const name = archive.toString("utf8", cursor + 46, cursor + 46 + nameLength).toLowerCase();
+    const name = archive
+      .toString("utf8", cursor + 46, cursor + 46 + nameLength)
+      .replace(/\\/g, "/")
+      .toLowerCase();
 
-    if (name === target) {
-      const localNameLength = archive.readUInt16LE(localOffset + 26);
-      const localExtraLength = archive.readUInt16LE(localOffset + 28);
-      const dataOffset = localOffset + 30 + localNameLength + localExtraLength;
-      const compressed = archive.subarray(dataOffset, dataOffset + compressedSize);
-      const bytes = method === 0 ? compressed : method === 8 ? inflateRawSync(compressed) : null;
-      if (!bytes) throw new Error(`Belarusian archive: unsupported ZIP method ${method}`);
-      return new TextDecoder("windows-1251").decode(bytes);
-    }
+    zipEntries.set(name, { method, compressedSize, localOffset });
     cursor += 46 + nameLength + extraLength + commentLength;
   }
-  return null;
+
+  return zipEntries;
+}
+
+function readChapter(folder, chapter) {
+  const name = `${folder}/${folder.toLowerCase()}${chapter}.htm`.toLowerCase();
+  const entry = getZipEntries().get(name);
+  if (!entry) return null;
+
+  const { method, compressedSize, localOffset } = entry;
+  const localNameLength = archive.readUInt16LE(localOffset + 26);
+  const localExtraLength = archive.readUInt16LE(localOffset + 28);
+  const dataOffset = localOffset + 30 + localNameLength + localExtraLength;
+  const compressed = archive.subarray(dataOffset, dataOffset + compressedSize);
+
+  const bytes =
+    method === 0
+      ? compressed
+      : method === 8
+        ? inflateRawSync(compressed)
+        : null;
+
+  if (!bytes) {
+    throw new Error(`Belarusian archive: unsupported ZIP method ${method}`);
+  }
+
+  // The archive declares UTF-8 in its HTML metadata.
+  return new TextDecoder("utf-8").decode(bytes);
 }
 
 function decodeHtml(value) {
   return value
-    .replace(/<script[\s\S]*?<\/script>/gi, " ")
-    .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<script[\\s\\S]*?<\\/script>/gi, " ")
+    .replace(/<style[\\s\\S]*?<\\/style>/gi, " ")
     .replace(/<[^>]*>/g, " ")
     .replace(/&nbsp;|&#160;/gi, " ")
     .replace(/&quot;/gi, '"')
@@ -66,43 +112,35 @@ function decodeHtml(value) {
     .replace(/&amp;/gi, "&")
     .replace(/&lt;/gi, "<")
     .replace(/&gt;/gi, ">")
-    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
-    .replace(/&#x([\da-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
-    .replace(/\s+/g, " ")
+    .replace(/&#(\\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&#x([\\da-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/\\s+/g, " ")
     .trim();
 }
 
 function parseChapter(html) {
   const verses = {};
-  const superscriptPattern = /<(?:sup|span)\b[^>]*>\s*(\d{1,3})\s*<\/(?:sup|span)>([\s\S]*?)(?=<(?:sup|span)\b[^>]*>\s*\d{1,3}\s*<\/(?:sup|span)>|$)/gi;
-  for (const match of html.matchAll(superscriptPattern)) {
-    const text = decodeHtml(match[2]);
-    if (text) verses[Number(match[1])] = text;
-  }
-  if (Object.keys(verses).length) return verses;
+  const versePattern =
+    /<DT\\b[^>]*>\\s*<A\\b[^>]*name\\s*=\\s*["'](\\d+)["'][^>]*>\\s*\\1\\s*<\\/A>\\s*<\\/DT>\\s*<DD\\b[^>]*>([\\s\\S]*?)<\\/DD>/gi;
 
-  const normalized = html
-    .replace(/<\/p\s*>/gi, "<br>")
-    .replace(/<\/div\s*>/gi, "<br>")
-    .replace(/<br\s*\/?\s*>/gi, "<br>");
-  const linePattern = /(?:^|<br>)\s*(\d{1,3})[.)]?\s+([\s\S]*?)(?=<br>\s*\d{1,3}[.)]?\s+|$)/gi;
-  for (const match of normalized.matchAll(linePattern)) {
+  for (const match of html.matchAll(versePattern)) {
+    const number = Number(match[1]);
     const text = decodeHtml(match[2]);
-    if (text) verses[Number(match[1])] = text;
+    if (text) verses[number] = text;
   }
+
   return verses;
 }
 
 export const belorussian = Object.fromEntries(
   Object.entries(bookFolders).map(([slug, folder]) => {
-    const chapterCount = {
-      ruth: 4, ecclesiastes: 12, "song-of-solomon": 8, obadiah: 1,
-      jonah: 4, nahum: 3, matthew: 28, mark: 16, luke: 24, john: 21, acts: 28
-    }[slug];
     const chapters = {};
-    for (let chapter = 1; chapter <= chapterCount; chapter++) {
+    for (let chapter = 1; chapter <= chapterCounts[slug]; chapter++) {
       const html = readChapter(folder, chapter);
-      if (html) chapters[chapter] = parseChapter(html);
+      if (html) {
+        const verses = parseChapter(html);
+        if (Object.keys(verses).length) chapters[chapter] = verses;
+      }
     }
     return [slug, chapters];
   })
