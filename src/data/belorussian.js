@@ -74,7 +74,7 @@ function decodeHtml(value) {
 
 function parseChapter(html) {
   const verses = {};
-  const superscriptPattern = /<sup\b[^>]*>(\d{1,3})<\/sup>([\s\S]*?)(?=<sup\b|$)/gi;
+  const superscriptPattern = /<(?:sup|span)\b[^>]*>\s*(\d{1,3})\s*<\/(?:sup|span)>([\s\S]*?)(?=<(?:sup|span)\b[^>]*>\s*\d{1,3}\s*<\/(?:sup|span)>|$)/gi;
   for (const match of html.matchAll(superscriptPattern)) {
     const text = decodeHtml(match[2]);
     if (text) verses[Number(match[1])] = text;
