@@ -16,6 +16,7 @@ import { songOfSolomon } from "../../../data/chapters/song-of-solomon.js";
 import { obadiah } from "../../../data/chapters/obadiah.js";
 import { nahum } from "../../../data/chapters/nahum.js";
 import { synodal } from "../../../data/synodal.js";
+import { belorussian } from "../../../data/belorussian.js";
 
 export function getStaticPaths() {
   return allBooks.flatMap((book) =>
@@ -256,7 +257,10 @@ const displayedParagraphs =
 
 
 const synodalChapter = synodal[book.slug]?.[Number(chapter)] ?? null;
-const hasComparison = Boolean(synodalChapter && Object.keys(synodalChapter).length);
+const belorussianChapter = belorussian[book.slug]?.[Number(chapter)] ?? null;
+const hasSynodal = Boolean(synodalChapter && Object.keys(synodalChapter).length);
+const hasBelorussian = Boolean(belorussianChapter && Object.keys(belorussianChapter).length);
+const hasComparison = hasSynodal || hasBelorussian;
 
 function createVerseLookup(sourceParagraphs: string[][]) {
   const lookup: Record<string, string> = {};
@@ -271,7 +275,8 @@ function createVerseLookup(sourceParagraphs: string[][]) {
 
 const verseLookup = {
   interslavic: createVerseLookup(displayedParagraphs),
-  synodal: synodalChapter ?? {}
+  synodal: synodalChapter ?? {},
+  belorussian: belorussianChapter ?? {}
 };
 
 const onomasticGroups = getOnomasticGroups(book.slug, Number(chapter));
@@ -473,7 +478,8 @@ const onomasticGroups = getOnomasticGroups(book.slug, Number(chapter));
     comparisonResults.replaceChildren();
 
     const translations: { key: string; title: string }[] = [
-      { key: "synodal", title: "Синодальный перевод" }
+      { key: "synodal", title: "Синодальный перевод" },
+      { key: "belorussian", title: "Беларускі пераклад" }
     ];
 
     translations.forEach((translation) => {
