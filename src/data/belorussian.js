@@ -57,8 +57,8 @@ function readChapter(folder, chapter) {
 
 function decodeHtml(value) {
   return value
-    .replace(/<script[\\s\\S]*?<\\/script>/gi, " ")
-    .replace(/<style[\\s\\S]*?<\\/style>/gi, " ")
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
     .replace(/<[^>]*>/g, " ")
     .replace(/&nbsp;|&#160;/gi, " ")
     .replace(/&quot;/gi, '"')
@@ -66,15 +66,15 @@ function decodeHtml(value) {
     .replace(/&amp;/gi, "&")
     .replace(/&lt;/gi, "<")
     .replace(/&gt;/gi, ">")
-    .replace(/&#(\\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
-    .replace(/&#x([\\da-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
-    .replace(/\\s+/g, " ")
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&#x([\da-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/\s+/g, " ")
     .trim();
 }
 
 function parseChapter(html) {
   const verses = {};
-  const superscriptPattern = /<sup\\b[^>]*>(\\d{1,3})<\\/sup>([\\s\\S]*?)(?=<sup\\b|$)/gi;
+  const superscriptPattern = /<sup\b[^>]*>(\d{1,3})<\/sup>([\s\S]*?)(?=<sup\b|$)/gi;
   for (const match of html.matchAll(superscriptPattern)) {
     const text = decodeHtml(match[2]);
     if (text) verses[Number(match[1])] = text;
@@ -82,10 +82,10 @@ function parseChapter(html) {
   if (Object.keys(verses).length) return verses;
 
   const normalized = html
-    .replace(/<\\/p\\s*>/gi, "<br>")
-    .replace(/<\\/div\\s*>/gi, "<br>")
-    .replace(/<br\\s*\\/?\\s*>/gi, "<br>");
-  const linePattern = /(?:^|<br>)\\s*(\\d{1,3})[.)]?\\s+([\\s\\S]*?)(?=<br>\\s*\\d{1,3}[.)]?\\s+|$)/gi;
+    .replace(/<\/p\s*>/gi, "<br>")
+    .replace(/<\/div\s*>/gi, "<br>")
+    .replace(/<br\s*\/?\s*>/gi, "<br>");
+  const linePattern = /(?:^|<br>)\s*(\d{1,3})[.)]?\s+([\s\S]*?)(?=<br>\s*\d{1,3}[.)]?\s+|$)/gi;
   for (const match of normalized.matchAll(linePattern)) {
     const text = decodeHtml(match[2]);
     if (text) verses[Number(match[1])] = text;
