@@ -372,7 +372,7 @@ const onomasticGroups = getOnomasticGroups(book.slug, Number(chapter));
 
 
     {hasBelorussian ? (
-      <dialog class="belorussian-license" id="belorussian-license">
+      <dialog class="belorussian-license" id="belorussian-license" data-no-transliterate>
         <div class="belorussian-license-heading">
           <h2>Умовы карыстаньня тэкстамі</h2>
           <button class="belorussian-license-close" type="button" aria-label="Зачыніць" id="belorussian-license-close">×</button>
@@ -513,7 +513,11 @@ const onomasticGroups = getOnomasticGroups(book.slug, Number(chapter));
 
       const heading = document.createElement("h3");
       heading.setAttribute("data-no-transliterate", "");
-      heading.textContent = `${translation.title} • ${translation.language}`;
+      heading.append(document.createTextNode(translation.title + " "));
+      const separator = document.createElement("span");
+      separator.className = "comparison-heading-separator";
+      separator.textContent = "•";
+      heading.append(separator, document.createTextNode(" " + translation.language));
 
       const paragraph = document.createElement("p");
       paragraph.setAttribute("data-no-transliterate", "");
@@ -606,6 +610,7 @@ const onomasticGroups = getOnomasticGroups(book.slug, Number(chapter));
   :global(.comparison-translation) { padding:16px 0; }
   :global(.comparison-translation + .comparison-translation) { margin-top:16px; padding-top:20px; border-top:1px solid var(--color-border); }
   :global(.comparison-translation h3) { margin:0 0 12px; color:var(--color-primary); font:600 17px/1.4 var(--font-main); letter-spacing:0; text-transform:none; }
+  :global(.comparison-heading-separator) { font-weight:300; opacity:.55; }
   :global(.comparison-translation p) { margin:0; color:var(--color-text); font:14px/1.65 var(--font-main); }
   .comparison-empty { padding:24px 0; }
   :global(.belorussian-license-link) { display:block; margin:-5px 0 12px; padding:0; border:0; background:none; color:var(--color-text-muted); font:12px/1.5 var(--font-main); text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
