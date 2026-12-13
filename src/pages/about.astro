@@ -1,0 +1,199 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="О переводе — Svečeno Pismo"
+  description="О принципах и особенностях межславянского перевода Библии."
+>
+  <article class="about-page">
+    <div class="about-container">
+      <a class="home-link" href={import.meta.env.BASE_URL}>На главную</a>
+
+      <header class="page-heading">
+        <span class="eyebrow">ПРОЕКТ</span>
+        <h1>О переводе</h1>
+        <p class="lead">
+          Здесь рассказывается о работе над межславянским переводом Библии,
+          его особенностях и принципах, которыми мы руководствуемся.
+        </p>
+      </header>
+
+      <section class="article-section" aria-labelledby="names-heading">
+        <h2 id="names-heading">Библейские имена и названия</h2>
+
+        <p>
+          Библейские имена звучат в славянских языках по-разному: Иаков, Jakub,
+          Jakov; Иерусалим, Jeruzalem, Jerozolima. Православные переводы
+          унаследовали греческие формы через церковнославянский, католические
+          пошли за латинской Вульгатой, а новые переводы часто возвращаются
+          к ивриту. Для межславянского нужна одна форма, понятная читателю
+          из любой славянской страны. Поэтому при выборе мы учитываем формы,
+          уже существующие в славянских языках, и их распространённость.
+        </p>
+
+        <h3>Как выбирается форма</h3>
+        <ol class="rules-list">
+          <li>
+            <strong>Собираем формы.</strong> Берём имя так, как оно записано
+            в основных переводах Библии — православных, католических и
+            протестантских — на 13 славянских языках с государственным
+            статусом: русском, белорусском, украинском, польском, чешском,
+            словацком, словенском, хорватском, сербском, боснийском,
+            черногорском, македонском и болгарском.
+          </li>
+          <li>
+            <strong>Считаем баллы.</strong> Голос русского и польского языков
+            стоит 1 балл, голос каждого из остальных одиннадцати языков —
+            0,5 балла. Всего можно набрать 7,5 балла. Русский и польский —
+            самые многочисленные славянские языки; они также представляют
+            две главные церковные традиции. Формы объединяются по звучанию,
+            а не по написанию: например, Исаия и Isaija считаются одним
+            вариантом.
+          </li>
+          <li>
+            <strong>Учитываем большинство.</strong> Если одна форма опережает
+            ближайшего соперника не менее чем на 1 балл, выбираем её, даже
+            если оригинал звучит иначе.
+          </li>
+          <li>
+            <strong>При близком счёте обращаемся к оригиналу.</strong> Если
+            отрыв меньше 1 балла, среди форм, отстающих от лидера не более
+            чем на 1 балл, выбираем ту, которая ближе к оригиналу:
+            к ивриту в Ветхом Завете и к греческому в Новом. Если оригинал
+            не позволяет различить варианты или счёт равный, выбираем форму
+            с большим количеством баллов.
+          </li>
+          <li>
+            <strong>Не придумываем новые формы.</strong> Выбранный вариант
+            должен уже существовать хотя бы в одном славянском языке.
+          </li>
+          <li>
+            <strong>Приводим запись к межславянской орфографии.</strong>
+            Форма записывается по правилам межславянской орфографии
+            кириллицей и латиницей; двойные согласные не пишутся.
+          </li>
+        </ol>
+
+        <h3>Примеры</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Случай</th>
+                <th>Пример</th>
+                <th>Как решилось</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Единодушие</td>
+                <td><strong>Edom, Amos</strong></td>
+                <td>7,5 : 0 — выбирать нечего.</td>
+              </tr>
+              <tr>
+                <td>Большинство важнее оригинала</td>
+                <td><strong>Jerusalim</strong></td>
+                <td>4,0 против 2,5 (Jeruzalem). Иврит ближе к Jerušalim, но отрыв больше балла.</td>
+              </tr>
+              <tr>
+                <td>Большинство важнее оригинала</td>
+                <td><strong>Isav</strong></td>
+                <td>4,0 против 2,0 (Ezav). Иврит читается Esav.</td>
+              </tr>
+              <tr>
+                <td>Оригинал совпал с большинством</td>
+                <td><strong>Jov</strong></td>
+                <td>4,0 против 2,5 (Job). Иврит — Iyov.</td>
+              </tr>
+              <tr>
+                <td>Близкий счёт, решил иврит</td>
+                <td><strong>Moav</strong></td>
+                <td>Moab — 4,0, Moav — 3,5. Иврит — Mo'av.</td>
+              </tr>
+              <tr>
+                <td>Близкий счёт, решил иврит</td>
+                <td><strong>Habakuk</strong></td>
+                <td>Avakum — 3,5, Habakuk — 3,0. В иврите — Chavakuk, с начальным h.</td>
+              </tr>
+              <tr>
+                <td>Близкий счёт, решил греческий</td>
+                <td><strong>Marko</strong></td>
+                <td>Mark — 3,5, Marko — 3,0. Греческое Markos ближе к Marko.</td>
+              </tr>
+              <tr>
+                <td>Ничья, решил оригинал</td>
+                <td><strong>Taršiš</strong></td>
+                <td>Tarsis — 3,0, Taršiš — 3,0. Иврит — Tarshish.</td>
+              </tr>
+              <tr>
+                <td>Оригинал не помог</td>
+                <td><strong>Salomon</strong></td>
+                <td>Salomon — 3,5, Solomon — 3,0. Иврит Šlomo не различает варианты.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Что получается в итоге</h3>
+        <p>
+          Результат не является ни исключительно православным, ни исключительно
+          католическим. Рядом оказываются формы, распространённые в
+          церковнославянской традиции, например Jerusalim, Sion и Jakov,
+          и варианты, выбранные благодаря близости к оригиналу при небольшом
+          разрыве в баллах, например Moav и Habakuk. Так задумано: ни одна
+          традиция не получает преимущества заранее.
+        </p>
+
+        <h3>Ограничения</h3>
+        <ul class="limitations-list">
+          <li>
+            Баллы приблизительны: они основаны на формах из основных переводов,
+            а в боснийском и черногорском языках нет единой общепринятой Библии.
+          </li>
+          <li>
+            Решения с отрывом в 0,5 балла могут измениться, если уточнится
+            форма хотя бы в одном языке.
+          </li>
+          <li>
+            Предложить другую форму можно через кнопку «Донести о проблеме»,
+            выбрав тип «Предложение».
+          </li>
+        </ul>
+      </section>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .about-page { min-height:70vh; padding:64px 0 100px; background:var(--color-background); }
+  .about-container { width:min(calc(100% - 56px), 860px); margin:0 auto; }
+  .page-heading { padding:20px 0 44px; border-bottom:1px solid var(--color-border); }
+  .eyebrow { display:block; margin-bottom:15px; color:var(--color-primary); font-size:10px; font-weight:700; letter-spacing:.2em; }
+  .page-heading h1 { margin:0 0 18px; font:400 clamp(40px,6vw,60px)/1.08 var(--font-main); letter-spacing:-.055em; }
+  .lead { max-width:650px; margin:0; color:var(--color-text-muted); font-size:17px; line-height:1.8; }
+  .article-section { padding-top:48px; }
+  .article-section h2 { margin:0 0 22px; font:400 clamp(28px,4vw,38px)/1.2 var(--font-main); letter-spacing:-.035em; }
+  .article-section h3 { margin:38px 0 15px; font:500 21px/1.3 var(--font-main); }
+  .article-section p { margin:0 0 20px; color:var(--color-text); font-size:15px; line-height:1.9; }
+  .rules-list,.limitations-list { padding-left:24px; margin:0; }
+  .rules-list li,.limitations-list li { padding-left:7px; margin:0 0 15px; color:var(--color-text); font-size:15px; line-height:1.85; }
+  .rules-list li::marker,.limitations-list li::marker { color:var(--color-primary); font-weight:700; }
+  .table-wrap { width:100%; overflow-x:auto; border:1px solid var(--color-border); border-radius:5px; background:var(--color-surface); }
+  table { width:100%; min-width:660px; border-collapse:collapse; text-align:left; font-size:13px; line-height:1.65; }
+  th,td { padding:13px 15px; border-bottom:1px solid var(--color-border); vertical-align:top; }
+  th { color:var(--color-text-muted); background:var(--color-surface-muted); font-size:11px; font-weight:700; letter-spacing:.04em; }
+  td:first-child { width:25%; color:var(--color-text-muted); }
+  td:nth-child(2) { width:19%; white-space:nowrap; }
+  tbody tr:last-child td { border-bottom:0; }
+  @media(max-width:600px) {
+    .about-page { padding:36px 0 70px; }
+    .about-container { width:calc(100% - 36px); }
+    .page-heading { padding:12px 0 34px; }
+    .lead { font-size:15px; }
+    .article-section { padding-top:34px; }
+    .article-section h3 { margin-top:31px; font-size:19px; }
+    .rules-list li,.limitations-list li { font-size:14px; }
+    th,td { padding:11px 12px; }
+  }
+</style>
