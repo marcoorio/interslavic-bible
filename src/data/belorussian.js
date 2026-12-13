@@ -65,7 +65,7 @@ function getZipEntries() {
     const localOffset = archive.readUInt32LE(cursor + 42);
     const name = archive
       .toString("utf8", cursor + 46, cursor + 46 + nameLength)
-      .replace(/\/g, "/")
+      .replaceAll(String.fromCharCode(92), "/")
       .toLowerCase();
 
     zipEntries.set(name, { method, compressedSize, localOffset });
