@@ -43,20 +43,20 @@ const progressPercent = translationProgress.percentage.toLocaleString("ru-RU", {
     <div class="container progress-preview-inner">
       <div class="progress-preview-heading">
         <div>
-          <span class="section-label">ХОД РАБОТЫ</span>
-          <h2 id="progress-preview-title">Прогресс перевода</h2>
+          <span class="section-label">Hod raboty</span>
+          <h2 id="progress-preview-title">Progres prěkladanja</h2>
         </div>
-        <a href={`${import.meta.env.BASE_URL}progress/`} class="progress-more">Подробная статистика <span aria-hidden="true">→</span></a>
+        <a href={`${import.meta.env.BASE_URL}progress/`} class="progress-more">Podrobna statistika <span aria-hidden="true">→</span></a>
       </div>
       <div class="preview-overall">
-        <div class="preview-overall-label"><strong>{progressPercent}%</strong><span>Библия в целом</span></div>
+        <div class="preview-overall-label"><strong>{progressPercent}%</strong><span>Biblija cělkom</span></div>
         <div class="preview-track" role="progressbar" aria-label="Общий прогресс перевода" aria-valuemin="0" aria-valuemax="100" aria-valuenow={translationProgress.percentage}>
           <span style={`width: ${translationProgress.percentage}%`}></span>
         </div>
       </div>
       <div class="preview-testaments">
-        <div><span>Ветхий Завет</span><strong>{translationProgress.old.percentage.toLocaleString("ru-RU", { maximumFractionDigits: 1 })}%</strong></div>
-        <div><span>Новый Завет</span><strong>{translationProgress.new.percentage.toLocaleString("ru-RU", { maximumFractionDigits: 1 })}%</strong></div>
+        <div><span>Stary Zakon</span><strong>{translationProgress.old.percentage.toLocaleString("ru-RU", { maximumFractionDigits: 1 })}%</strong></div>
+        <div><span>Novy Zakon</span><strong>{translationProgress.new.percentage.toLocaleString("ru-RU", { maximumFractionDigits: 1 })}%</strong></div>
       </div>
     </div>
   </section>
