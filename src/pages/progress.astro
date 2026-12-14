@@ -14,7 +14,7 @@ const formatPercent = (value) => value.toLocaleString("ru-RU", {
 function statusLabel(book) {
   if (book.isComplete) return "Prěklad jest opublikovany";
   if (book.translatedVerses > 0) return "Opublikovana čest teksta";
-  return "Tekstvješče ne jest opublikovany";
+  return "Tekst ješče ne jest opublikovany";
 }
 ---
 
@@ -85,7 +85,7 @@ function statusLabel(book) {
             </div>
             <div class="book-progress-meta">
               <span>{formatNumber(book.translatedVerses)} / {formatNumber(book.totalVerses)} stihov</span>
-              <span>{book.chaptersWithText} / {book.totalChapters} glav s tekstov</span>
+              <span>{book.chaptersWithText} / {book.totalChapters} glav s tekstom</span>
             </div>
             <span class="book-status">{statusLabel(book)}</span>
           </article>
@@ -113,7 +113,7 @@ function statusLabel(book) {
             </div>
             <div class="book-progress-meta">
               <span>{formatNumber(book.translatedVerses)} / {formatNumber(book.totalVerses)} stihov</span>
-              <span>{book.chaptersWithText} / {book.totalChapters} glav s tekstov</span>
+              <span>{book.chaptersWithText} / {book.totalChapters} glav s tekstom</span>
             </div>
             <span class="book-status">{statusLabel(book)}</span>
           </article>
