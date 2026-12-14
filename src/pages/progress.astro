@@ -13,20 +13,20 @@ const formatPercent = (value) => value.toLocaleString("ru-RU", {
 
 function statusLabel(book) {
   if (book.isComplete) return "Prěklad jest opublikovany";
-  if (book.translatedVerses > 0) return "Опубликована часть текста";
+  if (book.translatedVerses > 0) return "Opublikovana čest teksta";
   return "Tekstvješče ne jest opublikovany";
 }
 ---
 
 <BaseLayout
-  title="Прогресс перевода — Svečeno Pismo"
+  title="Progres prěkladanja Biblije — Svečeno Pismo"
   description="Статистика опубликованного межславянского перевода Библии."
 >
   <main class="progress-page">
     <header class="page-heading">
       <a class="home-link" href={import.meta.env.BASE_URL}>Na glavnu</a>
       <span class="eyebrow">Statistika projekta</span>
-      <h1>Прогресс перевода Библии</h1>
+      <h1>Progres prěkladanja Biblije</h1>
       <p>Tu jest vidny objem medžuslovjanskogo biblijskogo teksta, opublikovanogo na sajtu.</p>
     </header>
 
