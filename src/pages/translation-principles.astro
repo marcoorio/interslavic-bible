@@ -13,6 +13,15 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         <h1>Принципы перевода</h1>
         <p class="lead">Задача перевода — передать содержание библейского текста на понятном межславянском языке, сохраняя связь с источником и не отдавая предпочтения одной современной славянской традиции.</p>
       </header>
+      <aside class="page-summary" aria-label="Краткое содержание">
+        <h2>Краткое содержание</h2>
+        <ul>
+          <li>Ветхий Завет рассматривается прежде всего через еврейский и арамейский оригиналы, Новый Завет — через греческий.</li>
+          <li>Септуагинта и существующие славянские переводы служат дополнительными свидетелями и материалом для сопоставления.</li>
+          <li>Основные ориентиры — точность смысла, ясность, последовательность терминологии и уважение к жанру текста.</li>
+        </ul>
+      </aside>
+
 
       <section class="article-section">
         <h2>Текстовая основа</h2>
@@ -73,6 +82,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   .note { padding: 16px 18px; border-left: 3px solid var(--color-primary); background: var(--color-surface); color: var(--color-text-muted) !important; font-size: 13px !important; }
   .related-links { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--color-border); }
   .related-links a { color: var(--color-primary); font-size: 13px; }
+  
+  .page-summary { margin:28px 0 8px; padding:20px 24px; border:1px solid var(--color-border); background:var(--color-surface); }
+  .page-summary h2 { margin:0 0 12px; color:var(--color-text); font:500 16px/1.4 var(--font-main); }
+  .page-summary ul { margin:0; padding-left:20px; }
+  .page-summary li { margin:7px 0; color:var(--color-text-muted); font-size:13px; line-height:1.7; }
+  .page-summary li::marker { color:var(--color-primary); }
   @media (max-width: 600px) {
     .info-page { padding: 36px 0 70px; }
     .info-container { width: calc(100% - 36px); }
