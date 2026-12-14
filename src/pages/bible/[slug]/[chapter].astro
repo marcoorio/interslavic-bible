@@ -415,8 +415,11 @@ const textualNotes: Record<string, Record<number, string>> = {
   }
 };
 const chapterTextualNotes = Object.entries(textualNotes[book.slug] ?? {})
-  .filter(([reference]) => Math.floor(Number(reference) / 1000) === Number(chapter))
-  .map(([reference, text]) => ({ target: Number(reference) % 1000, text }));
+  .map(([reference, text]) => {
+    const [noteChapter, target] = reference.split("_").map(Number);
+    return { noteChapter, target, text };
+  })
+  .filter((note) => note.noteChapter === Number(chapter));
 const presentVerseNumbers = new Set(
   displayedParagraphs.flat().map((verse) => Number(verse.split("|")[0].replace("~", "")))
 );
@@ -471,7 +474,6 @@ const textualNoteAnchors = chapterTextualNotes.map(({ target, text }) => ({
                           {"\u00A0"}
                         </>
                       )}
-                      {text}{" "}
                       {textualNoteAnchors
                         .filter((note) => note.anchor === Number(number) && !isContinuation)
                         .map((note) => (
@@ -481,8 +483,9 @@ const textualNoteAnchors = chapterTextualNotes.map(({ target, text }) => ({
                             aria-label={`Tekstualna bilješka za stih ${chapter}:${note.target}`}
                             data-note-reference={`${chapter}:${note.target}`}
                             data-note-text={note.text}
-                          >✳</button>
+                          >{note.target === Number(number) ? "⁎" : "⁎"}</button>
                         ))}
+                      {text}
                     </span>
                   );
                 })}
