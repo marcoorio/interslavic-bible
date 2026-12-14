@@ -13,6 +13,15 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         <h1>Источники и права</h1>
         <p class="lead">Здесь собраны материалы, которые помогают проверять исторические сведения и ориентироваться в библейских переводах. Список будет пополняться по мере развития проекта.</p>
       </header>
+      <aside class="page-summary" aria-label="Краткое содержание">
+        <h2>Краткое содержание</h2>
+        <ul>
+          <li>Здесь собраны научные и справочные материалы, используемые для проверки исторических и языковых сведений проекта.</li>
+          <li>Отдельно рассматриваются авторские права: доступность перевода в интернете сама по себе не означает разрешения на его публикацию.</li>
+          <li>Сведения об источниках и разрешениях уточняются по мере расширения параллельного чтения.</li>
+        </ul>
+      </aside>
+
 
       <section class="article-section">
         <h2>Исторические и научные материалы</h2>
@@ -68,6 +77,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   .source-list a { color: var(--color-primary); text-decoration: underline; text-underline-offset: 3px; }
   .related-links { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--color-border); }
   .related-links a { color: var(--color-primary); font-size: 13px; }
+  
+  .page-summary { margin:28px 0 8px; padding:20px 24px; border:1px solid var(--color-border); background:var(--color-surface); }
+  .page-summary h2 { margin:0 0 12px; color:var(--color-text); font:500 16px/1.4 var(--font-main); }
+  .page-summary ul { margin:0; padding-left:20px; }
+  .page-summary li { margin:7px 0; color:var(--color-text-muted); font-size:13px; line-height:1.7; }
+  .page-summary li::marker { color:var(--color-primary); }
   @media (max-width: 600px) {
     .info-page { padding: 36px 0 70px; }
     .info-container { width: calc(100% - 36px); }
