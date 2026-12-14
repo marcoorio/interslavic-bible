@@ -3,21 +3,52 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
 <BaseLayout
-  title="О переводе — Svečeno Pismo"
-  description="О принципах и особенностях межславянского перевода Библии."
+  title="О проекте — Svečeno Pismo"
+  description="Цели, устройство и принципы проекта межславянской Библии."
 >
-  <article class="about-page">
+  <article class="about-page" data-no-transliterate>
     <div class="about-container">
       <a class="home-link" href={import.meta.env.BASE_URL}>На главную</a>
 
       <header class="page-heading">
         <span class="eyebrow">ПРОЕКТ</span>
-        <h1>О переводе</h1>
+        <h1>О проекте</h1>
         <p class="lead">
-          Здесь рассказывается о работе над межславянским переводом Библии,
-          его особенностях и принципах, которыми мы руководствуемся.
+          Svečeno Pismo — независимый проект, посвящённый межславянскому переводу Библии
+          и знакомству с библейским наследием славянских народов.
         </p>
       </header>
+
+      <section class="article-section" aria-labelledby="project-heading">
+        <h2 id="project-heading">Задача проекта</h2>
+        <p>
+          Цель проекта — сделать библейский текст доступным на межславянском языке,
+          который может служить мостом между носителями разных славянских языков.
+          Межславянский не заменяет национальные языки и их библейские традиции:
+          он предлагает общее пространство для чтения и сопоставления.
+        </p>
+        <p>
+          Сайт развивается как электронная библиотека и справочный портал. Здесь
+          публикуются подготовленные межславянские книги, доступны параллельные
+          переводы там, где их размещение разрешено, а также материалы о переводе,
+          славянской библейской истории и именах.
+        </p>
+        <h3>Состояние перевода</h3>
+        <p>
+          Работа ведётся постепенно, книга за книгой. На сайте представлены только
+          те межславянские тексты, которые уже подготовлены и опубликованы; отсутствие
+          книги в читательском разделе не означает, что её нет в библейском каноне.
+          Актуальное состояние корпуса можно посмотреть на странице
+          <a href={`${import.meta.env.BASE_URL}progress/`}>прогресса перевода</a>.
+        </p>
+        <h3>Разделы сайта</h3>
+        <div class="info-links">
+          <a href={`${import.meta.env.BASE_URL}translation-principles/`}><strong>Принципы перевода</strong><span>Текстовая основа, подход к переводу и выбор имён.</span></a>
+          <a href={`${import.meta.env.BASE_URL}slavic-bible-history/`}><strong>Славянские переводы Библии</strong><span>Краткий обзор истории библейских текстов на славянских языках.</span></a>
+          <a href={`${import.meta.env.BASE_URL}sources/`}><strong>Источники и права</strong><span>Литература, справочные материалы и сведения об использовании переводов.</span></a>
+          <a href={`${import.meta.env.BASE_URL}progress/`}><strong>Прогресс перевода</strong><span>Опубликованные книги, главы и стихи.</span></a>
+        </div>
+      </section>
 
       <section class="article-section" aria-labelledby="names-heading">
         <h2 id="names-heading">Библейские имена и названия</h2>
@@ -173,6 +204,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   .page-heading h1 { margin:0 0 18px; font:400 clamp(40px,6vw,60px)/1.08 var(--font-main); letter-spacing:-.055em; }
   .lead { max-width:650px; margin:0; color:var(--color-text-muted); font-size:17px; line-height:1.8; }
   .article-section { padding-top:48px; }
+  .info-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:22px 0 8px; }
+  .info-links a { display:flex; flex-direction:column; gap:7px; padding:17px 18px; border:1px solid var(--color-border); border-radius:5px; background:var(--color-surface); transition:border-color .2s ease,transform .2s ease; }
+  .info-links a:hover { border-color:var(--color-primary); transform:translateY(-2px); }
+  .info-links strong { color:var(--color-text); font:500 17px/1.35 var(--font-main); }
+  .info-links span { color:var(--color-text-muted); font-size:12px; line-height:1.65; }
+  .article-section a:not(.info-links a) { color:var(--color-primary); text-decoration:underline; text-underline-offset:3px; }
   .article-section h2 { margin:0 0 22px; font:400 clamp(28px,4vw,38px)/1.2 var(--font-main); letter-spacing:-.035em; }
   .article-section h3 { margin:38px 0 15px; font:500 21px/1.3 var(--font-main); }
   .article-section p { margin:0 0 20px; color:var(--color-text); font-size:15px; line-height:1.9; }
@@ -192,6 +229,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     .page-heading { padding:12px 0 34px; }
     .lead { font-size:15px; }
     .article-section { padding-top:34px; }
+    .info-links { grid-template-columns:1fr; }
     .article-section h3 { margin-top:31px; font-size:19px; }
     .rules-list li,.limitations-list li { font-size:14px; }
     th,td { padding:11px 12px; }
