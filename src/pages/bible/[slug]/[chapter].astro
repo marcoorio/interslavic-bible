@@ -761,13 +761,12 @@ const textualNoteAnchors = chapterTextualNotes.map(({ target, text }) => ({
       if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) hideTextualNoteSoon();
     });
     trigger.addEventListener("click", (event) => {
-      if (window.matchMedia("(hover: none), (pointer: coarse)").matches) {
-        event.stopPropagation();
-        if (textualNotePopover?.hidden || textualNoteReference?.textContent !== trigger.dataset.noteReference) {
-          showTextualNote(trigger);
-        } else if (textualNotePopover) {
-          textualNotePopover.hidden = true;
-        }
+      event.preventDefault();
+      event.stopPropagation();
+      if (textualNotePopover?.hidden || textualNoteReference?.textContent !== trigger.dataset.noteReference) {
+        showTextualNote(trigger);
+      } else if (textualNotePopover) {
+        textualNotePopover.hidden = true;
       }
     });
   });
