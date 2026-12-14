@@ -25,7 +25,7 @@ const publishedBookSlugs = new Set([
 const chapterModules = import.meta.glob("./chapters/*.js", { eager: true });
 const chapterData = Object.fromEntries(
   Object.entries(chapterModules)
-    .filter(([path]) => publishedBookSlugs.has(path.split("/").pop().replace(/\\.js$/, "")))
+    .filter(([path]) => publishedBookSlugs.has(path.split("/").pop().replace(".js", "")))
     .map(([path, module]) => {
     const slug = path.split("/").pop().replace(/\.js$/, "");
     const data = Object.values(module).find(
