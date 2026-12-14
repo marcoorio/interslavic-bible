@@ -437,7 +437,7 @@ const textualNoteAnchors = chapterTextualNotes.map(({ target, text }) => ({
   description={`${book.name ?? `Kniga ${book.name}`}, glava ${chapter}`}
 >
   <main class="chapter-page">
-    <a class="home-link" href={import.meta.env.BASE_URL}>Na glavnu</a>
+    <a class="home-link" href={`${import.meta.env.BASE_URL}/bible/${book.slug}/`}>Nazadno</a>
 
     <h1>
       {book.name
