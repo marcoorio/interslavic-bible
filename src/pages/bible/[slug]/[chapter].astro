@@ -474,18 +474,28 @@ const textualNoteAnchors = chapterTextualNotes.map(({ target, text }) => ({
                           {"\u00A0"}
                         </>
                       )}
-                      {textualNoteAnchors
-                        .filter((note) => note.anchor === Number(number) && !isContinuation)
-                        .map((note) => (
+                      {(() => {
+                        const notes = textualNoteAnchors.filter(
+                          (note) => note.anchor === Number(number) && !isContinuation
+                        );
+                        const marker = (note: (typeof notes)[number]) => (
                           <button
                             type="button"
                             class="textual-note-trigger"
-                            aria-label={`Tekstualna bilješka za stih ${chapter}:${note.target}`}
+                            aria-label={`Tekstualna bilježка за стих ${chapter}:${note.target}`}
                             data-note-reference={`${chapter}:${note.target}`}
                             data-note-text={note.text}
-                          >{note.target === Number(number) ? "⁎" : "⁎"}</button>
-                        ))}
-                      {text}
+                          >⁎</button>
+                        );
+                        if (notes.length && /[.!?…]$/.test(text)) {
+                          return <>
+                            {text.slice(0, -1)}
+                            {notes.map(marker)}
+                            {text.slice(-1)}
+                          </>;
+                        }
+                        return <>{text}{notes.map(marker)}</>;
+                      })()}
                     </span>
                   );
                 })}
