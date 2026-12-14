@@ -630,10 +630,10 @@ const textualNoteAnchors = chapterTextualNotes.map(({ target, text }) => ({
       ) : null}
     </div>
 
-    <div class="textual-note-popover" id="textual-note-popover" role="note" aria-live="polite" hidden>
-      <div class="textual-note-reference" id="textual-note-reference"></div>
-      <p id="textual-note-content"></p>
-    </div>
+    <span class="textual-note-popover" id="textual-note-popover" role="note" aria-live="polite" hidden>
+      <span class="textual-note-reference" id="textual-note-reference"></span>
+      <span class="textual-note-content" id="textual-note-content"></span>
+    </span>
 
     {hasBelorussian ? (
       <dialog class="belorussian-license" id="belorussian-license" data-no-transliterate>
@@ -723,7 +723,7 @@ const textualNoteAnchors = chapterTextualNotes.map(({ target, text }) => ({
 
     const isMobile = window.matchMedia("(max-width: 600px)").matches;
     if (isMobile) {
-      trigger.closest("p")?.after(textualNotePopover);
+      trigger.parentElement?.insertBefore(textualNotePopover, trigger);
       textualNotePopover.style.left = "";
       textualNotePopover.style.top = "";
       textualNotePopover.style.bottom = "";
@@ -902,10 +902,10 @@ const textualNoteAnchors = chapterTextualNotes.map(({ target, text }) => ({
   .textual-note-popover { position:fixed; z-index:1300; left:12px; top:8px; bottom:auto; width:min(420px,calc(100vw - 24px)); padding:20px 24px; transform:none; border:1px solid var(--color-border); border-radius:4px; background:var(--color-surface); color:var(--color-text); box-shadow:0 12px 38px rgba(35,28,24,.18); font-family:var(--font-main); }
   .textual-note-popover[hidden] { display:none; }
   .textual-note-reference { margin-bottom:8px; color:var(--color-text-muted); font-size:13px; }
-  .textual-note-popover p { margin:0; font-size:15.5px; line-height:1.55; text-indent:0; }
+  .textual-note-content { display:block; margin:0; font-size:15.5px; line-height:1.55; text-indent:0; }
   @media(max-width:600px) {
     .textual-note-popover { position:static; width:auto; margin:12px 0 16px; padding:13px 16px; transform:none; border-radius:4px; box-shadow:none; }
-    .textual-note-popover p { font-size:15px; }
+    .textual-note-content { font-size:15px; }
   }
   .verse-number { padding:0 3px; color:var(--color-primary); font-family:var(--font-main); font-size:.68em; font-weight:700; vertical-align:super; cursor:pointer; }
   .verse-number:hover,.verse-number:focus-visible { border-radius:3px; background:var(--color-primary-soft); outline:none; }
