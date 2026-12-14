@@ -83,7 +83,7 @@ function decodeHtml(value) {
 
 function parseBook(html) {
   const chapters = {};
-  const headingPattern = /<h4[^>]*>([\s\S]*?)<\/h4>/gi;
+  const headingPattern = /<h[1-6][^>]*>([\s\S]*?)<\/h[1-6]>/gi;
   const headings = [...html.matchAll(headingPattern)];
 
   for (let i = 0; i < headings.length; i++) {
@@ -98,7 +98,7 @@ function parseBook(html) {
     const chapterHtml = html.slice(start, end);
     const verses = {};
 
-    const versePattern = /<sup[^>]*>\s*(\d+)\s*<\/sup>\s*([\s\S]*?)(?=<br\s*\/?>|$)/gi;
+    const versePattern = /<sup[^>]*>\s*(\d+)\s*<\/sup>\s*([\s\S]*?)(?=<sup[^>]*>\s*\d+\s*<\/sup>|<br\s*\/?>|$)/gi;
     for (const match of chapterHtml.matchAll(versePattern)) {
       const verseNumber = Number(match[1]);
       const verseText = decodeHtml(match[2]);
