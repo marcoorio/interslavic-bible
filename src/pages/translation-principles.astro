@@ -1,0 +1,58 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout
+  title="Принципы перевода — Svečeno Pismo"
+  description="Текстовая основа и основные подходы межславянского перевода Библии."
+>
+  <article class="info-page" data-no-transliterate>
+    <div class="info-container">
+      <a class="home-link" href={`${import.meta.env.BASE_URL}about/`}>← О проекте</a>
+      <header class="page-heading">
+        <span class="eyebrow">ПЕРЕВОД</span>
+        <h1>Принципы перевода</h1>
+        <p class="lead">Задача перевода — передать содержание библейского текста на понятном межславянском языке, сохраняя связь с источником и не отдавая предпочтения одной современной славянской традиции.</p>
+      </header>
+
+      <section class="article-section">
+        <h2>Текстовая основа</h2>
+        <p>Ветхий Завет первоначально был написан преимущественно на древнееврейском языке; отдельные части — на арамейском. Новый Завет написан на древнегреческом языке. Поэтому при работе над переводом основное внимание уделяется языкам библейского оригинала.</p>
+        <p>При рассмотрении ветхозаветных мест может учитываться и Септуагинта — древний греческий перевод еврейских Писаний. Она важна для истории библейского текста и помогает сопоставлять варианты, но её свидетельство не следует автоматически отождествлять с еврейским оригиналом.</p>
+        <p>Существующие славянские переводы используются для сравнения формулировок и терминологии. Они помогают увидеть историю передачи текста и найти естественные для славянского читателя решения, но не заменяют обращения к древним языкам.</p>
+        <p class="note">На сайте пока не заявлено одно конкретное критическое издание, которое служило бы единственной основой для всех книг. Поэтому мы не приписываем переводу неуказанную редакцию оригинала; сведения о конкретных изданиях следует приводить отдельно по мере документирования работы над каждой книгой.</p>
+      </section>
+
+      <section class="article-section">
+        <h2>Основные ориентиры</h2>
+        <ol>
+          <li><strong>Точность содержания.</strong> В первую очередь важно передать смысл оригинала, а не механически воспроизвести порядок слов или грамматическую конструкцию другого языка.</li>
+          <li><strong>Понятность.</strong> Формулировка должна быть доступна читателю, знакомому с одним из славянских языков, и при этом оставаться естественной для межславянского.</li>
+          <li><strong>Последовательность.</strong> Повторяющиеся понятия, имена и выражения по возможности передаются единообразно. Если контекст требует другого решения, оно должно быть осмысленным, а не случайным.</li>
+          <li><strong>Сопоставление традиций.</strong> Славянские переводы рассматриваются как важный материал для сравнения. Ни один национальный перевод не принимается за универсальный образец.</li>
+          <li><strong>Осторожность в спорных местах.</strong> Если оригинал допускает несколько прочтений или рукописная традиция предлагает варианты, решение не должно скрывать сам факт неоднозначности.</li>
+          <li><strong>Уважение к жанру.</strong> Поэтические, повествовательные, пророческие и другие тексты требуют разного ритма и стиля, но ясность и верность содержанию остаются общими требованиями.</li>
+        </ol>
+      </section>
+
+      <section class="article-section">
+        <h2>Межславянский язык</h2>
+        <p>Межславянский язык создаёт общее языковое пространство для носителей разных славянских языков. При выборе слов и форм учитываются их распространённость, узнаваемость и соответствие межславянской грамматике и орфографии.</p>
+        <p>Цель — не смешивать языки произвольно и не копировать один из них, а использовать общеславянские элементы так, чтобы текст оставался последовательным и понятным. Для удобства чтения сайт поддерживает кириллическую и латинскую письменность.</p>
+      </section>
+
+      <section class="article-section">
+        <h2>Имена и географические названия</h2>
+        <p>Библейские имена в славянских языках часто имеют разные формы. Для межславянского текста важно выбрать вариант, который будет узнаваем для максимально широкого круга читателей.</p>
+        <p>В проекте для этого сопоставляются формы из основных библейских переводов на 13 славянских языках. При выборе учитываются распространённость формы, её звучание в оригинале и возможность привести её к межславянской орфографии.</p>
+        <p>Подробное описание процедуры, примеры и ограничения приведены в разделе <a href={`${import.meta.env.BASE_URL}about/#names-heading`}>«Библейские имена и названия»</a>.</p>
+      </section>
+
+      <nav class="related-links" aria-label="Другие информационные разделы">
+        <a href={`${import.meta.env.BASE_URL}slavic-bible-history/`}>История славянских переводов →</a>
+        <a href={`${import.meta.env.BASE_URL}sources/`}>Источники и права →</a>
+      </nav>
+    </div>
+  </article>
+</BaseLayout>
+<style>
+.info-page{min-height:70vh;padding:64px 0 100px;background:var(--color-background)}.info-container{width:min(calc(100% - 56px),860px);margin:0 auto}.home-link{display:inline-block;margin-bottom:30px;color:var(--color-primary);font-size:13px}.page-heading{padding:12px 0 42px;border-bottom:1px solid var(--color-border)}.eyebrow{display:block;margin-bottom:15px;color:var(--color-primary);font-size:10px;font-weight:700;letter-spacing:.2em}.page-heading h1{margin:0 0 18px;font:400 clamp(40px,6vw,60px)/1.08 var(--font-main);letter-spacing:-.055em}.lead{max-width:690px;margin:0;color:var(--color-text-muted);font-size:17px;line-height:1.8}.article-section{padding-top:42px}.article-section h2{margin:0 0 18px;font:400 clamp(27px,4vw,35px)/1.2 var(--font-main);letter-spacing:-.035em}.article-section p,.article-section li{color:var(--color-text);font-size:15px;line-height:1.9}.article-section p{margin:0 0 17px}.article-section ol{padding-left:24px;margin:0}.article-section li{padding-left:7px;margin:0 0 13px}.article-section li::marker{color:var(--color-primary);font-weight:700}.article-section a{color:var(--color-primary);text-decoration:underline;text-underline-offset:3px}.note{padding:16px 18px;border-left:3px solid var(--color-primary);background:var(--color-surface);color:var(--color-text-muted)!important;font-size:13px!important}.related-links{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:48px;padding-top:24px;border-top:1px solid var(--color-border)}.related-links a{color:var(--color-primary);font-size:13px}@media(max-width:600px){.info-page{padding:36px 0 70px}.info-container{width:calc(100% - 36px)}.page-heading{padding-bottom:32px}.lead{font-size:15px}.article-section{padding-top:32px}.article-section p,.article-section li{font-size:14px}}
