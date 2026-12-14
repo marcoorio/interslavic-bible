@@ -721,16 +721,6 @@ const textualNoteAnchors = chapterTextualNotes.map(({ target, text }) => ({
     textualNoteContent.textContent = trigger.dataset.noteText ?? "";
     textualNotePopover.hidden = false;
 
-    const isMobile = window.matchMedia("(max-width: 600px)").matches;
-    if (isMobile) {
-      trigger.parentElement?.insertBefore(textualNotePopover, trigger);
-      textualNotePopover.style.left = "";
-      textualNotePopover.style.top = "";
-      textualNotePopover.style.bottom = "";
-      textualNotePopover.style.transform = "";
-      return;
-    }
-
     const triggerRect = trigger.getBoundingClientRect();
     const popoverRect = textualNotePopover.getBoundingClientRect();
     const gap = 10;
@@ -738,10 +728,14 @@ const textualNoteAnchors = chapterTextualNotes.map(({ target, text }) => ({
       Math.max(12, triggerRect.left + triggerRect.width / 2 - popoverRect.width / 2),
       window.innerWidth - popoverRect.width - 12
     );
-    const top = Math.max(8, triggerRect.top - popoverRect.height - gap);
+    const above = triggerRect.top - popoverRect.height - gap;
+    const below = triggerRect.bottom + gap;
+    const top = above >= 8
+      ? above
+      : Math.min(below, window.innerHeight - popoverRect.height - 8);
 
     textualNotePopover.style.left = `${left}px`;
-    textualNotePopover.style.top = `${top}px`;
+    textualNotePopover.style.top = `${Math.max(8, top)}px`;
     textualNotePopover.style.bottom = "auto";
     textualNotePopover.style.transform = "none";
   }
@@ -904,7 +898,7 @@ const textualNoteAnchors = chapterTextualNotes.map(({ target, text }) => ({
   .textual-note-reference { margin-bottom:8px; color:var(--color-text-muted); font-size:13px; }
   .textual-note-content { display:block; margin:0; font-size:15.5px; line-height:1.55; text-indent:0; }
   @media(max-width:600px) {
-    .textual-note-popover { display:block; position:static; width:auto; margin:12px 0 16px; padding:13px 16px; transform:none; border-radius:4px; box-shadow:none; }
+    .textual-note-popover { width:min(420px,calc(100vw - 24px)); padding:13px 16px; }
     .textual-note-content { font-size:15px; }
   }
   .verse-number { padding:0 3px; color:var(--color-primary); font-family:var(--font-main); font-size:.68em; font-weight:700; vertical-align:super; cursor:pointer; }
