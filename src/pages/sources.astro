@@ -1,0 +1,54 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout
+  title="Источники и права — Svečeno Pismo"
+  description="Библиографические источники, справочные материалы и сведения об использовании библейских переводов."
+>
+  <article class="info-page" data-no-transliterate>
+    <div class="info-container">
+      <a class="home-link" href={`${import.meta.env.BASE_URL}about/`}>← О проекте</a>
+      <header class="page-heading">
+        <span class="eyebrow">СПРАВОЧНЫЙ РАЗДЕЛ</span>
+        <h1>Источники и права</h1>
+        <p class="lead">Здесь собраны материалы, которые помогают проверять исторические сведения и ориентироваться в библейских переводах. Список будет пополняться по мере развития проекта.</p>
+      </header>
+
+      <section class="article-section">
+        <h2>Исторические и научные материалы</h2>
+        <ul class="source-list">
+          <li><strong>Library of Congress.</strong> <a href="https://guides.loc.gov/old-church-slavonic-and-church-slavonic" target="_blank" rel="noopener noreferrer">Old Church Slavic and Church Slavic: Primary and Secondary Resources</a>. Вводный обзор старославянского и церковнославянского письменного наследия и библиографический путеводитель.</li>
+          <li><strong>Henry R. Cooper Jr.</strong> <a href="https://www.cambridge.org/core/books/new-cambridge-history-of-the-bible/bible-in-slavonic/654225C6710AF4BEF6DA11748167600C" target="_blank" rel="noopener noreferrer">The Bible in Slavonic</a>, в издании <em>The New Cambridge History of the Bible</em>. Научный обзор ранней славянской библейской традиции.</li>
+          <li><strong>Henry R. Cooper Jr.</strong> <a href="https://www.openstarts.units.it/bitstream/10077/2255/1/06.pdf" target="_blank" rel="noopener noreferrer">The Translation of the Bible into the Slavic Languages</a>. Исследование ранних славянских переводов и источников по истории Кирилла и Мефодия.</li>
+          <li><strong>Bohdan Hrobon.</strong> <a href="https://wordandworld.luthersem.edu/wp-content/uploads/pdfs/31-3_Bible_Translation/The%20Kralice%20Bible%3B%20Czech-mate%20to%20the%20KJV.pdf" target="_blank" rel="noopener noreferrer">The Kralice Bible: Czech-mate to the KJV</a>, <em>Word &amp; World</em>, 2011. Обзор истории и значения Библии Кралицкой.</li>
+          <li><strong>Taras Barščeveski.</strong> <a href="https://hrcak.srce.hr/file/265409" target="_blank" rel="noopener noreferrer">Saints Cyril and Methodius and the Translation of the Holy Scripture into Old Church Slavonic</a>, <em>Obnovljeni život</em>, 2017. Исследование кирилло-мефодиевской переводческой деятельности.</li>
+        </ul>
+      </section>
+
+      <section class="article-section">
+        <h2>Текстологические и языковые источники</h2>
+        <p>При переводе и проверке отдельных мест важны издания библейских текстов на древнееврейском, арамейском и древнегреческом языках, а также словари, грамматики и научные комментарии. Септуагинта и существующие славянские переводы могут использоваться для сопоставления вариантов и истории передачи текста.</p>
+        <p>Конкретные издания и справочники должны указываться применительно к тем книгам и решениям, для которых они действительно использовались. Список не должен создавать впечатление, будто каждый перечисленный ресурс был одинаково задействован при переводе всего корпуса.</p>
+      </section>
+
+      <section class="article-section">
+        <h2>Авторские права на переводы</h2>
+        <p>Наличие текста в интернете само по себе не означает, что его можно свободно копировать и публиковать. Современные переводы, редакции и электронные наборы могут охраняться авторским правом, даже если древний оригинал или историческое издание находится в общественном достоянии.</p>
+        <p>Перед размещением стороннего перевода необходимо проверить правовой статус именно используемой редакции и электронного текста. Если требуется разрешение правообладателя, публикация возможна только в пределах полученной лицензии или согласия. Условия использования и источник каждого стороннего текста должны быть указаны отдельно.</p>
+        <p>Материалы, созданные для межславянского проекта, и тексты сторонних переводчиков — разные объекты. Размещение одного текста не означает, что разрешение распространяется на другие переводы или их редакции.</p>
+      </section>
+
+      <section class="article-section">
+        <h2>Принцип библиографической прозрачности</h2>
+        <p>Мы стремимся указывать, откуда взяты текст, сведения или переводческое решение. Если происхождение электронного текста, редакция или условия использования ещё не установлены, это не следует скрывать или заменять предположением.</p>
+      </section>
+
+      <nav class="related-links" aria-label="Другие информационные разделы">
+        <a href={`${import.meta.env.BASE_URL}about/`}>О проекте →</a>
+        <a href={`${import.meta.env.BASE_URL}slavic-bible-history/`}>История славянских переводов →</a>
+      </nav>
+    </div>
+  </article>
+</BaseLayout>
+<style>
+.info-page{min-height:70vh;padding:64px 0 100px;background:var(--color-background)}.info-container{width:min(calc(100% - 56px),860px);margin:0 auto}.home-link{display:inline-block;margin-bottom:30px;color:var(--color-primary);font-size:13px}.page-heading{padding:12px 0 42px;border-bottom:1px solid var(--color-border)}.eyebrow{display:block;margin-bottom:15px;color:var(--color-primary);font-size:10px;font-weight:700;letter-spacing:.2em}.page-heading h1{margin:0 0 18px;font:400 clamp(40px,6vw,60px)/1.08 var(--font-main);letter-spacing:-.055em}.lead{max-width:690px;margin:0;color:var(--color-text-muted);font-size:17px;line-height:1.8}.article-section{padding-top:40px}.article-section h2{margin:0 0 16px;font:400 clamp(26px,4vw,34px)/1.2 var(--font-main)}.article-section p,.source-list li{color:var(--color-text);font-size:15px;line-height:1.9}.article-section p{margin:0 0 16px}.source-list{padding-left:22px;margin:0}.source-list li{padding-left:6px;margin:0 0 17px}.source-list li::marker{color:var(--color-primary)}.source-list a{color:var(--color-primary);text-decoration:underline;text-underline-offset:3px}.related-links{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:48px;padding-top:24px;border-top:1px solid var(--color-border)}.related-links a{color:var(--color-primary);font-size:13px}@media(max-width:600px){.info-page{padding:36px 0 70px}.info-container{width:calc(100% - 36px)}.page-heading{padding-bottom:32px}.lead{font-size:15px}.article-section{padding-top:32px}.article-section p,.source-list li{font-size:14px}}
