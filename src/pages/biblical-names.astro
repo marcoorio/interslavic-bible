@@ -20,8 +20,23 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       <nav class="page-summary" aria-label="Содержание статьи">
         <h2>Содержание</h2>
         <ul>
-          <li><a href="#names-heading">Библейские имена и названия</a></li>
-          <li><a href="#divine-name-heading">Личное имя Бога: Jehova</a></li>
+          <li>
+            <a href="#names-heading">Библейские имена и названия</a>
+            <ul class="summary-sublist">
+              <li><a href="#how-forms-are-chosen">Как выбирается форма</a></li>
+              <li><a href="#examples">Примеры</a></li>
+              <li><a href="#results">Что получается в итоге</a></li>
+              <li><a href="#limitations">Ограничения</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="#divine-name-heading">Личное имя Бога: Jehova</a>
+            <ul class="summary-sublist">
+              <li><a href="#why-preserve-name">Почему сохраняется личное имя</a></li>
+              <li><a href="#why-jehova">Почему именно Jehova</a></li>
+              <li><a href="#slavic-tradition">Славянская переводческая традиция</a></li>
+            </ul>
+          </li>
         </ul>
       </nav>
 
@@ -220,6 +235,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   .page-summary li::marker { color:var(--color-primary); }
   .page-summary a { color:var(--color-text-muted); text-decoration:none; transition:color .2s ease; }
   .page-summary a:hover { color:var(--color-primary); text-decoration:underline; text-underline-offset:3px; }
+  .page-summary .summary-sublist { margin:5px 0 8px; padding-left:18px; }
+  .page-summary .summary-sublist li { margin:4px 0; font-size:12px; }
   @media(max-width:600px) {
     .names-page { padding:36px 0 70px; }
     .names-container { width:calc(100% - 36px); }
