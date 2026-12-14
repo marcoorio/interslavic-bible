@@ -209,15 +209,15 @@ function buildLukeParagraphs(chapterNumber: number): string[][] {
 
       if (chapterNumber === 3 && number >= 23 && number <= 38) {
         const pieces = text.split(/(?=synom Jozefa,|[Ss]yna )/g);
+        let firstPiece = true;
         for (const piece of pieces) {
           const trimmed = piece.trim();
           if (!trimmed) continue;
           if (trimmed.startsWith("synom Jozefa,") || /^[Ss]yna /.test(trimmed)) {
             finishParagraph();
-            current.push(`~${number}|${trimmed}`);
-          } else {
-            current.push(`${number}|${trimmed}`);
           }
+          current.push(`${firstPiece ? "" : "~"}${number}|${trimmed}`);
+          firstPiece = false;
         }
         continue;
       }
