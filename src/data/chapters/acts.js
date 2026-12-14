@@ -778,7 +778,8 @@ export const acts = {
         "37|Ibo jeste privedli tyh mužev, ktori ne sut ni světokradcami, ni bogohulnikami vašej bogynji.",
         "38|A jestli Demetrijus i ti, ktori s njim sut remeslnikami, imajut něčto protiv komu, byvajut prava. Sut teže načelniki grada, nehaj jedni drugyh obvinet.",
         "39|Jestli se tož o čem inom pytajete, to se može v zakonoměrnom sobranju odpraviti.",
-        "40|Ibo trěba se bojati, da byhmo obvinjeni ne byli za narušenje prav, ibo ne jest ni jednoj pričiny, za ktoru byhmo mogli dati odgovor, da jesmo se tu sobrali. A to rěkši, razpustil to sobranje."
+        "40|Ibo trěba se bojati, da byhmo obvinjeni ne byli za narušenje prav, ibo ne jest ni jednoj pričiny, za ktoru byhmo mogli dati odgovor, da jesmo se tu sobrali.",
+        "41|A to rěkši, razpustil to sobranje."
       ]
     ],
   20:     [
