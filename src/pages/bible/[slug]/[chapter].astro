@@ -159,7 +159,7 @@ const lukeSpecialStarts: Record<number, Record<number, string[]>> = {
     25: ["Běda vam, ktori tutčas smějete se! ibo smutiti sebi plakati budete."]
   },
   7: {
-    40: ["Simone! imam tobě něčto pověděti,", "a on rěkl: Povědi, učitelju!"],
+    40: ["Simone! imam tobě něčto pověděti,", "a on rěkl: Pověd, Učitelju!"],
     44: ["A on jemu rěkl: Dobro jesi razsudil."]
   },
   8: {
@@ -207,12 +207,12 @@ function buildLukeParagraphs(chapterNumber: number): string[][] {
         finishParagraph();
       }
 
-      if (chapterNumber === 3 && number === 23) {
-        const pieces = text.split(/(?=synom Jozefa,|syna )/g);
+      if (chapterNumber === 3 && number >= 23 && number <= 38) {
+        const pieces = text.split(/(?=synom Jozefa,|[Ss]yna )/g);
         for (const piece of pieces) {
           const trimmed = piece.trim();
           if (!trimmed) continue;
-          if (trimmed.startsWith("synom Jozefa,") || trimmed.startsWith("syna ")) {
+          if (trimmed.startsWith("synom Jozefa,") || /^[Ss]yna /.test(trimmed)) {
             finishParagraph();
             current.push(`~${number}|${trimmed}`);
           } else {
