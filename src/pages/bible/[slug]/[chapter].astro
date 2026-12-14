@@ -125,6 +125,87 @@ function buildMarkParagraphs(chapterNumber: number): string[][] {
 }
 
 
+const actsParagraphStarts: Record<number, number[]> = {
+  1: [1, 6, 12, 15, 23],
+  2: [1, 5, 14, 22, 29, 37, 43],
+  3: [1, 11, 19],
+  4: [1, 5, 13, 18, 23, 31, 32],
+  5: [1, 7, 12, 17, 21, 27, 33, 41],
+  6: [1, 7, 8, 15],
+  7: [1, 8, 17, 23, 30, 37, 44, 51, 54],
+  8: [1, 4, 9, 14, 18, 25, 26, 34],
+  9: [1, 3, 10, 17, 19, 23, 26, 31, 32, 36],
+  10: [1, 9, 17, 23, 30, 34, 44],
+  11: [1, 4, 13, 18, 19, 22, 27],
+  12: [1, 6, 12, 18, 20, 24, 25],
+  13: [1, 4, 6, 13, 21, 26, 32, 38, 42, 44, 48],
+  14: [1, 8, 14, 19, 24, 27],
+  15: [1, 3, 6, 12, 22, 30, 36],
+  16: [1, 6, 11, 16, 19, 25, 35],
+  17: [1, 5, 10, 16, 29, 32],
+  18: [1, 5, 12, 18, 23, 24],
+  19: [1, 8, 11, 21, 23, 29, 35],
+  20: [1, 7, 13, 17, 25, 31, 36],
+  21: [1, 7, 15, 20, 26, 27, 33, 37],
+  22: [1, 6, 12, 17, 22, 29, 30],
+  23: [1, 6, 11, 12, 16, 23, 25, 31],
+  24: [1, 2, 9, 10, 22, 24],
+  25: [1, 6, 8, 13, 14, 22],
+  26: [1, 4, 8, 12, 19, 24, 30],
+  27: [1, 4, 9, 13, 20, 27, 33, 39],
+  28: [1, 7, 11, 17, 23, 25, 30]
+};
+
+const actsSpecialStarts: Record<number, Record<number, string>> = {
+  5: { 21: "A priševši najvysši svečennik i ti, ktori s njim byli, sozval sovět i vsih starějših synov Izraelskyh, i poslal do vezenja, aby Apostoli byli izsmějani." },
+  8: { 1: "I vozneslo se ovogo dnja veliko gonjenje v svetilišču" },
+  9: { 19: "I byl Saul s učenikami" },
+  10: { 23: "A drugogo dnja Petr šel s nimi i něktori iz bratov iz Joppy šli s njimi." },
+  26: { 1: "Togda Pavel, izstegnul ruku, taku obranu podal:" }
+};
+
+function buildActsParagraphs(chapterNumber: number): string[][] {
+  const source = acts[chapterNumber] ?? [];
+  const starts = new Set(actsParagraphStarts[chapterNumber] ?? []);
+  const specialStart = actsSpecialStarts[chapterNumber] ?? {};
+  const result: string[][] = [];
+  let current: string[] = [];
+
+  const finishParagraph = () => {
+    if (current.length) result.push(current);
+    current = [];
+  };
+
+  for (const sourceParagraph of source) {
+    for (const verse of sourceParagraph) {
+      const separator = verse.indexOf("|");
+      if (separator < 0) continue;
+      const number = Number(verse.slice(0, separator).replace("~", ""));
+      let text = verse.slice(separator + 1);
+
+      if (starts.has(number) && current.length) finishParagraph();
+
+      const fragment = specialStart[number];
+      if (fragment) {
+        const splitAt = text.indexOf(fragment);
+        if (splitAt >= 0) {
+          const before = text.slice(0, splitAt).trim();
+          const fromStart = text.slice(splitAt).trim();
+          if (before) current.push(`${number}|${before}`);
+          finishParagraph();
+          current.push(`~${number}|${fromStart}`);
+          continue;
+        }
+      }
+
+      current.push(verse);
+    }
+  }
+
+  finishParagraph();
+  return result;
+}
+
 const lukeParagraphStarts: Record<number, number[]> = {
   1: [1, 5, 8, 18, 24, 26, 34, 39, 46, 57, 67, 80],
   2: [1, 8, 15, 21, 22, 25, 36, 39, 41, 51],
@@ -362,6 +443,7 @@ const displayedParagraphs =
         : book.slug === "matthew" ? matthew[Number(chapter)] ?? []
         : book.slug === "mark" ? buildMarkParagraphs(Number(chapter))
         : book.slug === "luke" ? buildLukeParagraphs(Number(chapter))
+        : book.slug === "acts" ? buildActsParagraphs(Number(chapter))
         : book.slug === "john" ? john[Number(chapter)] ?? []
         : book.slug === "acts" ? acts[Number(chapter)] ?? []
         : book.slug === "song-of-solomon" ? songOfSolomonFormattedParagraphs
@@ -412,6 +494,11 @@ const textualNotes: Record<string, Record<string, string>> = {
   },
   john: {
     "5_4": "В некоторых рукописях добавлено объяснение, что ангел время от времени возмущал воду в купальне и первый вошедший исцелялся. Этого рассказа нет в самых ранних авторитетных рукописях; он, по-видимому, передаёт распространённое объяснение того, почему больные ждали движения воды."
+  },
+  acts: {
+    "8_37": "В некоторых рукописях здесь добавлено исповедание веры евнуха перед крещением. Этого стиха нет в древнейших рукописях.",
+    "24_7": "В некоторых рукописях здесь добавлено продолжение речи обвинителей Павла. Этого стиха нет в древнейших рукописях.",
+    "28_29": "В некоторых рукописях здесь добавлено сообщение о том, что после этих слов иудеи ушли, продолжая спорить между собой. Этого стиха нет в древнейших рукописях."
   }
 };
 const chapterTextualNotes = Object.entries(textualNotes[book.slug] ?? {})
