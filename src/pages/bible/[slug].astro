@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { allBooks } from "../../data/books.js";
+import { getBookProgressBySlug } from "../../data/progress.js";
 
 export function getStaticPaths() {
   return allBooks.map((book, index) => ({
@@ -14,6 +15,9 @@ export function getStaticPaths() {
 }
 
 const { book, previousBook, nextBook } = Astro.props;
+const progress = getBookProgressBySlug(book.slug);
+const progressPercent = progress?.percentage ?? 0;
+const formatNumber = (value) => new Intl.NumberFormat("ru-RU").format(value);
 
 const chapters = Array.from(
   { length: book.chapters },
@@ -30,6 +34,13 @@ const chapters = Array.from(
     <header class="book-heading">
       <a class="home-link" href={import.meta.env.BASE_URL}>Na glavnu</a>
       <h1>{book.pageTitle ?? `Книга ${book.name}`}</h1>
+      {progress ? (
+        <div class="book-translation-progress">
+          <div class="book-progress-label"><span>Прогресс опубликованного перевода</span><strong>{progressPercent.toLocaleString("ru-RU", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%</strong></div>
+          <div class="book-progress-track" role="progressbar" aria-label={`Прогресс перевода книги ${book.name}`} aria-valuemin="0" aria-valuemax="100" aria-valuenow={progressPercent}><span style={`width: ${progressPercent}%`}></span></div>
+          <p>{formatNumber(progress.translatedVerses)} из {formatNumber(progress.totalVerses)} стихов · {progress.chaptersWithText} из {progress.totalChapters} глав с текстом</p>
+        </div>
+      ) : null}
     </header>
 
     <nav class="chapter-grid" aria-label={`Главы книги ${book.name}`}>
@@ -74,6 +85,13 @@ const chapters = Array.from(
 <style>
   .book-page { width:min(100% - 56px,1040px); min-height:calc(100vh - 150px); margin:0 auto; padding:76px 0 100px; }
   .book-heading { margin-bottom:42px; }
+  .book-translation-progress { max-width:540px; margin-top:22px; }
+  .book-progress-label { display:flex; justify-content:space-between; align-items:baseline; gap:14px; margin-bottom:9px; }
+  .book-progress-label span { color:var(--color-text-muted); font-size:11px; }
+  .book-progress-label strong { color:var(--color-primary); font:400 17px/1 var(--font-main); }
+  .book-progress-track { height:6px; overflow:hidden; border-radius:20px; background:var(--color-primary-soft); }
+  .book-progress-track span { display:block; height:100%; border-radius:inherit; background:var(--color-primary); }
+  .book-translation-progress p { margin:8px 0 0; color:var(--color-text-muted); font-size:11px; }
   .book-heading h1 { margin:0; color:var(--color-text); font-family:var(--font-main); font-size:clamp(38px,5vw,58px); font-weight:400; letter-spacing:-.05em; }
   .chapter-grid { display:grid; grid-template-columns:repeat(8,54px); gap:8px; justify-content:start; }
   .chapter-tile {
