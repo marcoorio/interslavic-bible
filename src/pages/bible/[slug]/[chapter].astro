@@ -393,6 +393,26 @@ const verseLookup = {
   belorussian: belorussianChapter ?? {}
 };
 
+const textualNoteTargets: Record<string, number[]> = {
+  matthew: [17 * 1000 + 21, 18 * 1000 + 11, 23 * 1000 + 14],
+  mark: [7 * 1000 + 16, 9 * 1000 + 44, 9 * 1000 + 46, 11 * 1000 + 26, 15 * 1000 + 28],
+  luke: [17 * 1000 + 36, 23 * 1000 + 17],
+  john: [5 * 1000 + 4]
+};
+const chapterNoteTargets = (textualNoteTargets[book.slug] ?? [])
+  .filter((reference) => Math.floor(reference / 1000) === Number(chapter))
+  .map((reference) => reference % 1000);
+const presentVerseNumbers = new Set(
+  displayedParagraphs.flat().map((verse) => Number(verse.split("|")[0].replace("~", "")))
+);
+const textualNoteAnchors = chapterNoteTargets.map((target) => ({
+  target,
+  anchor: presentVerseNumbers.has(target) ? target : target - 1
+}));
+const textualNoteText =
+  "Этого стиха нет в большинстве древних рукописей. Он встречается в части более поздней рукописной традиции и, вероятно, был добавлен переписчиками. Его отсутствие не меняет основную мысль окружающего отрывка.";
+
+
 ---
 
 <BaseLayout
@@ -438,6 +458,17 @@ const verseLookup = {
                         </>
                       )}
                       {text}{" "}
+                      {textualNoteAnchors
+                        .filter((note) => note.anchor === Number(number) && !isContinuation)
+                        .map((note) => (
+                          <button
+                            type="button"
+                            class="textual-note-trigger"
+                            aria-label={`Tekstualna bilješka za stih ${chapter}:${note.target}`}
+                            data-note-reference={`${chapter}:${note.target}`}
+                            data-note-text={textualNoteText}
+                          >✳</button>
+                        ))}
                     </span>
                   );
                 })}
@@ -483,6 +514,10 @@ const verseLookup = {
       ) : null}
     </div>
 
+    <div class="textual-note-popover" id="textual-note-popover" role="note" aria-live="polite" hidden>
+      <div class="textual-note-reference" id="textual-note-reference"></div>
+      <p id="textual-note-content"></p>
+    </div>
 
     {hasBelorussian ? (
       <dialog class="belorussian-license" id="belorussian-license" data-no-transliterate>
@@ -558,6 +593,53 @@ const verseLookup = {
 </BaseLayout>
 
 <script>
+  const textualNotePopover = document.querySelector<HTMLElement>("#textual-note-popover");
+  const textualNoteReference = document.querySelector<HTMLElement>("#textual-note-reference");
+  const textualNoteContent = document.querySelector<HTMLElement>("#textual-note-content");
+  let noteHideTimer: number | undefined;
+
+  function showTextualNote(trigger: HTMLElement) {
+    if (!textualNotePopover || !textualNoteReference || !textualNoteContent) return;
+    window.clearTimeout(noteHideTimer);
+    textualNoteReference.textContent = trigger.dataset.noteReference ?? "";
+    textualNoteContent.textContent = trigger.dataset.noteText ?? "";
+    textualNotePopover.hidden = false;
+  }
+
+  function hideTextualNoteSoon() {
+    window.clearTimeout(noteHideTimer);
+    noteHideTimer = window.setTimeout(() => {
+      if (textualNotePopover) textualNotePopover.hidden = true;
+    }, 120);
+  }
+
+  document.querySelectorAll<HTMLElement>(".textual-note-trigger").forEach((trigger) => {
+    trigger.addEventListener("mouseenter", () => {
+      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) showTextualNote(trigger);
+    });
+    trigger.addEventListener("mouseleave", () => {
+      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) hideTextualNoteSoon();
+    });
+    trigger.addEventListener("click", (event) => {
+      if (window.matchMedia("(hover: none), (pointer: coarse)").matches) {
+        event.stopPropagation();
+        if (textualNotePopover?.hidden || textualNoteReference?.textContent !== trigger.dataset.noteReference) {
+          showTextualNote(trigger);
+        } else if (textualNotePopover) {
+          textualNotePopover.hidden = true;
+        }
+      }
+    });
+  });
+
+  textualNotePopover?.addEventListener("mouseenter", () => window.clearTimeout(noteHideTimer));
+  textualNotePopover?.addEventListener("mouseleave", hideTextualNoteSoon);
+  document.addEventListener("click", (event) => {
+    if (!(event.target as HTMLElement).closest(".textual-note-trigger") && textualNotePopover) {
+      textualNotePopover.hidden = true;
+    }
+  });
+
   const verseNumbers = document.querySelectorAll<HTMLElement>(".verse-number");
   const lookupElement = document.querySelector<HTMLScriptElement>("#verse-lookup");
   const comparisonReference = document.querySelector<HTMLElement>("#comparison-reference");
@@ -676,6 +758,13 @@ const verseLookup = {
   .chapter-text p,
   .reading-layout.has-comparison .chapter-text p { margin-block:0 !important; text-indent:1.5em !important; }
   .verse { border-radius:3px; }
+  .textual-note-trigger { display:inline; margin:0 0 0 2px; padding:0 1px; border:0; background:transparent; color:#aaa58f; font:700 .68em/1 var(--font-main); vertical-align:super; cursor:pointer; }
+  .textual-note-trigger:hover,.textual-note-trigger:focus-visible { color:var(--color-primary); outline:none; }
+  .textual-note-popover { position:fixed; z-index:1300; left:50%; bottom:18px; width:min(690px,calc(100vw - 32px)); padding:24px 32px; transform:translateX(-50%); border:1px solid var(--color-border); border-radius:4px; background:var(--color-surface); color:var(--color-text); box-shadow:0 12px 38px rgba(35,28,24,.18); font-family:var(--font-main); }
+  .textual-note-popover[hidden] { display:none; }
+  .textual-note-reference { margin-bottom:8px; color:var(--color-text-muted); font-size:13px; }
+  .textual-note-popover p { margin:0; font-size:17px; line-height:1.55; text-indent:0; }
+  @media(max-width:600px) { .textual-note-popover { left:0; bottom:0; width:100%; padding:24px 32px; transform:none; border-right:0; border-bottom:0; border-left:0; border-radius:4px 4px 0 0; } }
   .verse-number { padding:0 3px; color:var(--color-primary); font-family:var(--font-main); font-size:.68em; font-weight:700; vertical-align:super; cursor:pointer; }
   .verse-number:hover,.verse-number:focus-visible { border-radius:3px; background:var(--color-primary-soft); outline:none; }
   .comparison-panel { position:sticky; top:98px; height:calc(100vh - 118px); height:calc(100dvh - 118px); max-height:none; overflow-y:auto; padding:26px; border:1px solid var(--color-border); border-radius:4px; background:var(--color-surface); box-shadow:var(--shadow-soft); }
