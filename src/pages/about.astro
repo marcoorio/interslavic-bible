@@ -3,51 +3,40 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
 <BaseLayout
-  title="О проекте — Svečeno Pismo"
+  title="O projektu — Svečeno Pismo"
   description="Цели, устройство и принципы проекта межславянской Библии."
 >
   <article class="about-page" data-no-transliterate>
     <div class="about-container">
-      <a class="home-link" href={import.meta.env.BASE_URL}>На главную</a>
+      <a class="home-link" href={import.meta.env.BASE_URL}>Na glavnu</a>
 
       <header class="page-heading">
-        <span class="eyebrow">ПРОЕКТ</span>
-        <h1>О проекте</h1>
+        <span class="eyebrow">PROJEKT</span>
+        <h1>O projektu</h1>
         <p class="lead">
-          Svečeno Pismo — независимый проект, посвящённый межславянскому переводу Библии
-          и знакомству с библейским наследием славянских народов.
+          Svečeno Pismo jest nezavisny projekt, posvečeny medžuslovjanskomu prěkladu Biblije i poznavanju biblijskogo naslědstva slovjanskyh narodov.
         </p>
       </header>
 
       <section class="article-section" aria-labelledby="project-heading">
-        <h2 id="project-heading">Задача проекта</h2>
+        <h2 id="project-heading">Zadača projekta</h2>
         <p>
-          Цель проекта — сделать библейский текст доступным на межславянском языке,
-          который может служить мостом между носителями разных славянских языков.
-          Межславянский не заменяет национальные языки и их библейские традиции:
-          он предлагает общее пространство для чтения и сопоставления.
+          Cěljem projekta jest sdělati biblijsky tekst dostupnym na medžuslovjanskom jezyku, ktory može služiti mostom medžu nositeljami različnyh slovjanskyh jezykov. Medžuslovjansky jezyk ne zaměnjaje nacionalne jezyky abo jihne biblijske tradicije, ale proponuje obče prostranstvo za čitanje i sravnjenje.
         </p>
         <p>
-          Сайт развивается как электронная библиотека и справочный портал. Здесь
-          публикуются подготовленные межславянские книги, доступны параллельные
-          переводы там, где их размещение разрешено, а также материалы о переводе,
-          славянской библейской истории и именах.
+          Sajt razvivaje se kako elektronična biblioteka i priručny portal. Tut objavjajut se gotove medžuslovjanske knigy, dostupne sut paralelne prěklady tam, kde jihno publikovanje jest dozvoljenym, a takože različne materialy o prěkladu, slovjanskoj biblijskoj historiji i imenah.
         </p>
-        <h3>Состояние перевода</h3>
+        <h3>Stanje prěklada</h3>
         <p>
-          Работа ведётся постепенно, книга за книгой. На сайте представлены только
-          те межславянские тексты, которые уже подготовлены и опубликованы; отсутствие
-          книги в читательском разделе не означает, что её нет в библейском каноне.
-          Актуальное состояние корпуса можно посмотреть на странице
-          <a href={`${import.meta.env.BASE_URL}progress/`}>прогресса перевода</a>.
+          Rabota vede se postupno, kniga za knigoju. Na sajtu sut prědstavjene jedino te medžuslovjanske teksty, ktore juž sut gotove i opublikovane. Odsutnost někoj knigy v čitateljniku ne znači, že jej ne ma v biblijskom kanonu.
         </p>
-        <h3>Разделы сайта</h3>
+        <h3>Razděly sajta</h3>
         <div class="info-links">
-          <a href={`${import.meta.env.BASE_URL}translation-principles/`}><strong>Принципы перевода</strong><span>Текстовая основа и общие подходы к переводу.</span></a>
-          <a href={`${import.meta.env.BASE_URL}biblical-names/`}><strong>Библейские имена и названия</strong><span>Правила выбора и написания имён и географических названий.</span></a>
-          <a href={`${import.meta.env.BASE_URL}slavic-bible-history/`}><strong>Славянские переводы Библии</strong><span>Краткий обзор истории библейских текстов на славянских языках.</span></a>
-          <a href={`${import.meta.env.BASE_URL}sources/`}><strong>Источники и права</strong><span>Литература, справочные материалы и сведения об использовании переводов.</span></a>
-          <a href={`${import.meta.env.BASE_URL}progress/`}><strong>Прогресс перевода</strong><span>Опубликованные книги, главы и стихи.</span></a>
+          <a href={`${import.meta.env.BASE_URL}translation-principles/`}><strong>Principy prěklada</strong><span>Tekstova osnova i obče podhody k prěkladu.</span></a>
+          <a href={`${import.meta.env.BASE_URL}biblical-names/`}><strong>Biblijske imena i nazvy</strong><span>Pravila izbora i pisanja imen i geografičnyh nazv.</span></a>
+          <a href={`${import.meta.env.BASE_URL}slavic-bible-history/`}><strong>Slovjanske prěklady Biblije</strong><span>Kratky prědgled historije biblijskyh tekstov na slovjanskyh jezykah.</span></a>
+          <a href={`${import.meta.env.BASE_URL}sources/`}><strong>Iztočniky i prava</strong><span>Literatura, spravočne materialy i informacija o koristanju prěkladov.</span></a>
+          <a href={`${import.meta.env.BASE_URL}progress/`}><strong>Progres prěklada</strong><span>Opublikovane knigy, glavy i stihy.</span></a>
         </div>
       </section>
 
