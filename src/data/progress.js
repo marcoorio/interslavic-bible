@@ -18,9 +18,15 @@ const verseTotals = {
   "3-john":14, jude:25, revelation:404
 };
 
+const publishedBookSlugs = new Set([
+  "ruth", "jonah", "ecclesiastes", "matthew", "mark", "luke", "john",
+  "acts", "song-of-solomon", "obadiah", "nahum"
+]);
 const chapterModules = import.meta.glob("./chapters/*.js", { eager: true });
 const chapterData = Object.fromEntries(
-  Object.entries(chapterModules).map(([path, module]) => {
+  Object.entries(chapterModules)
+    .filter(([path]) => publishedBookSlugs.has(path.split("/").pop().replace(/\\.js$/, "")))
+    .map(([path, module]) => {
     const slug = path.split("/").pop().replace(/\.js$/, "");
     const data = Object.values(module).find(
       (value) => value && typeof value === "object"
