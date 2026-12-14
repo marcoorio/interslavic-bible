@@ -1,6 +1,10 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { oldTestament, newTestament } from "../data/books.js";
+import { getTranslationProgress } from "../data/progress.js";
+
+const translationProgress = getTranslationProgress();
+const progressPercent = translationProgress.percentage.toLocaleString("ru-RU", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 ---
 
 <BaseLayout
@@ -33,6 +37,28 @@ import { oldTestament, newTestament } from "../data/books.js";
     >
       <span data-no-transliterate>Illustration by Magnific</span>
     </a>
+  </section>
+
+  <section class="progress-preview" aria-labelledby="progress-preview-title">
+    <div class="container progress-preview-inner">
+      <div class="progress-preview-heading">
+        <div>
+          <span class="section-label">ХОД РАБОТЫ</span>
+          <h2 id="progress-preview-title">Прогресс перевода</h2>
+        </div>
+        <a href={`${import.meta.env.BASE_URL}progress/`} class="progress-more">Подробная статистика <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="preview-overall">
+        <div class="preview-overall-label"><strong>{progressPercent}%</strong><span>Библия в целом</span></div>
+        <div class="preview-track" role="progressbar" aria-label="Общий прогресс перевода" aria-valuemin="0" aria-valuemax="100" aria-valuenow={translationProgress.percentage}>
+          <span style={`width: ${translationProgress.percentage}%`}></span>
+        </div>
+      </div>
+      <div class="preview-testaments">
+        <div><span>Ветхий Завет</span><strong>{translationProgress.old.percentage.toLocaleString("ru-RU", { maximumFractionDigits: 1 })}%</strong></div>
+        <div><span>Новый Завет</span><strong>{translationProgress.new.percentage.toLocaleString("ru-RU", { maximumFractionDigits: 1 })}%</strong></div>
+      </div>
+    </div>
   </section>
 
   <section class="bible-section" id="bible-library">
@@ -174,6 +200,23 @@ import { oldTestament, newTestament } from "../data/books.js";
   .hero-button:hover span { transform:translateX(4px); }
   .photo-credit { position:absolute; right:28px; bottom:22px; z-index:2; color:rgba(255,255,255,.55); font-size:10px; letter-spacing:.04em; }
   .photo-credit:hover { color:#fff; }
+  .progress-preview { padding:48px 0 52px; border-bottom:1px solid var(--color-border); background:var(--color-background); }
+  .progress-preview-inner { max-width:920px; }
+  .progress-preview-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:20px; margin-bottom:24px; }
+  .progress-preview-heading .section-label { margin:0 0 8px; text-align:left; }
+  .progress-preview-heading h2 { margin:0; color:var(--color-text); font:400 clamp(27px,3vw,36px)/1.2 var(--font-main); letter-spacing:-.04em; }
+  .progress-more { flex:0 0 auto; color:var(--color-primary); font-size:12px; font-weight:600; }
+  .progress-more span { display:inline-block; margin-left:7px; transition:transform .2s ease; }
+  .progress-more:hover span { transform:translateX(4px); }
+  .preview-overall { padding:20px 22px; border:1px solid var(--color-border); border-radius:4px; background:var(--color-surface); }
+  .preview-overall-label { display:flex; align-items:baseline; gap:12px; margin-bottom:14px; }
+  .preview-overall-label strong { color:var(--color-primary); font:400 29px/1 var(--font-main); }
+  .preview-overall-label span,.preview-testaments span { color:var(--color-text-muted); font-size:12px; }
+  .preview-track { height:7px; overflow:hidden; border-radius:20px; background:var(--color-primary-soft); }
+  .preview-track span { display:block; height:100%; border-radius:inherit; background:var(--color-primary); }
+  .preview-testaments { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:12px; }
+  .preview-testaments > div { display:flex; justify-content:space-between; gap:12px; padding:13px 16px; border:1px solid var(--color-border); border-radius:4px; background:var(--color-surface); }
+  .preview-testaments strong { color:var(--color-primary); font:400 16px/1 var(--font-main); }
   .bible-section { min-height:600px; padding:104px 0 112px; background:var(--color-background); scroll-margin-top:96px; }
   .section-label { display:block; margin-bottom:16px; color:var(--color-primary); font-size:10px; font-weight:700; letter-spacing:.22em; text-align:center; }
   .bible-heading { margin-bottom:42px; color:var(--color-text); font-family:var(--font-main); font-size:clamp(36px,4vw,52px); font-weight:400; letter-spacing:-.045em; text-align:center; }
@@ -203,6 +246,11 @@ import { oldTestament, newTestament } from "../data/books.js";
     .hero-content { padding-top:136px; padding-bottom:76px; }
     .hero h1 { font-size:clamp(48px,13vw,72px); }
     .hero p { max-width:340px; font-size:14px; }
+    .progress-preview { padding:36px 0 40px; }
+    .progress-preview-heading { align-items:flex-start; flex-direction:column; gap:13px; }
+    .preview-overall { padding:17px; }
+    .preview-testaments { gap:7px; }
+    .preview-testaments > div { align-items:flex-start; flex-direction:column; padding:12px; }
     .bible-section { padding:76px 0 82px; }
     .books-grid { grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; }
     .book-tile { min-height:0; aspect-ratio:1; justify-content:center; padding:6px 3px; }
