@@ -12,9 +12,9 @@ const formatPercent = (value) => value.toLocaleString("ru-RU", {
 });
 
 function statusLabel(book) {
-  if (book.isComplete) return "Перевод опубликован";
+  if (book.isComplete) return "Prěklad jest opublikovany";
   if (book.translatedVerses > 0) return "Опубликована часть текста";
-  return "Текст пока не опубликован";
+  return "Tekstvješče ne jest opublikovany";
 }
 ---
 
@@ -24,16 +24,16 @@ function statusLabel(book) {
 >
   <main class="progress-page">
     <header class="page-heading">
-      <a class="home-link" href={import.meta.env.BASE_URL}>На главную</a>
-      <span class="eyebrow">СТАТИСТИКА ПРОЕКТА</span>
+      <a class="home-link" href={import.meta.env.BASE_URL}>Na glavnu</a>
+      <span class="eyebrow">Statistika projekta</span>
       <h1>Прогресс перевода Библии</h1>
-      <p>Здесь показан объём межславянского библейского текста, опубликованного на сайте.</p>
+      <p>Tu jest vidny objem medžuslovjanskogo biblijskogo teksta, opublikovanogo na sajtu.</p>
     </header>
 
     <section class="overall-card" aria-labelledby="overall-title">
       <div class="overall-top">
         <div>
-          <span class="card-label">Весь библейский корпус</span>
+          <span class="card-label">Ves biblijsky korpus</span>
           <h2 id="overall-title">Библия</h2>
         </div>
         <strong class="overall-percent">{formatPercent(progress.percentage)}%</strong>
@@ -42,15 +42,15 @@ function statusLabel(book) {
         <span style={`width: ${progress.percentage}%`}></span>
       </div>
       <div class="overall-meta">
-        <span>{formatNumber(progress.translatedVerses)} из {formatNumber(progress.totalVerses)} стихов</span>
-        <span>{progress.booksWithText} из {progress.totalBooks} книг представлены</span>
+        <span>{formatNumber(progress.translatedVerses)} iz {formatNumber(progress.totalVerses)} stihov</span>
+        <span>{progress.booksWithText} iz {progress.totalBooks} knig opublikovano</span>
       </div>
     </section>
 
     <section class="testaments" aria-label="Прогресс по Заветам">
       {[
-        { title: "Ветхий Завет", data: progress.old },
-        { title: "Новый Завет", data: progress.new }
+        { title: "Stary Zakon", data: progress.old },
+        { title: "Novy Zakon", data: progress.new }
       ].map(({ title, data }) => (
         <article class="testament-card">
           <div class="card-heading">
@@ -60,7 +60,7 @@ function statusLabel(book) {
           <div class="progress-track" role="progressbar" aria-label={`Прогресс: ${title}`} aria-valuemin="0" aria-valuemax="100" aria-valuenow={data.percentage}>
             <span style={`width: ${data.percentage}%`}></span>
           </div>
-          <p>{formatNumber(data.translatedVerses)} из {formatNumber(data.totalVerses)} стихов · {data.booksWithText} из {data.totalBooks} книг представлены</p>
+          <p>{formatNumber(data.translatedVerses)} iz {formatNumber(data.totalVerses)} stihov · {data.booksWithText} iz {data.totalBooks} knig opublikovano</p>
         </article>
       ))}
     </section>
@@ -68,10 +68,10 @@ function statusLabel(book) {
     <section class="book-list-section">
       <div class="list-heading">
         <div>
-          <span class="eyebrow">ПО КНИГАМ</span>
-          <h2>Ветхий Завет</h2>
+          <span class="eyebrow">Po knigam</span>
+          <h2>Stary Zakon</h2>
         </div>
-        <span>{progress.old.completedBooks} из {progress.old.totalBooks} полностью опубликовано</span>
+        <span>{progress.old.completedBooks} iz {progress.old.totalBooks} cělkom opublikovano</span>
       </div>
       <div class="book-list">
         {progress.old.books.map((book) => (
@@ -84,8 +84,8 @@ function statusLabel(book) {
               <span style={`width: ${book.percentage}%`}></span>
             </div>
             <div class="book-progress-meta">
-              <span>{formatNumber(book.translatedVerses)} / {formatNumber(book.totalVerses)} стихов</span>
-              <span>{book.chaptersWithText} / {book.totalChapters} глав с текстом</span>
+              <span>{formatNumber(book.translatedVerses)} / {formatNumber(book.totalVerses)} stihov</span>
+              <span>{book.chaptersWithText} / {book.totalChapters} glav s tekstov</span>
             </div>
             <span class="book-status">{statusLabel(book)}</span>
           </article>
@@ -96,10 +96,10 @@ function statusLabel(book) {
     <section class="book-list-section new-testament-list">
       <div class="list-heading">
         <div>
-          <span class="eyebrow">ПО КНИГАМ</span>
-          <h2>Новый Завет</h2>
+          <span class="eyebrow">Po knigam</span>
+          <h2>Novy Zakon</h2>
         </div>
-        <span>{progress.new.completedBooks} из {progress.new.totalBooks} полностью опубликовано</span>
+        <span>{progress.new.completedBooks} iz {progress.new.totalBooks} cělkom opublikovano</span>
       </div>
       <div class="book-list">
         {progress.new.books.map((book) => (
@@ -112,8 +112,8 @@ function statusLabel(book) {
               <span style={`width: ${book.percentage}%`}></span>
             </div>
             <div class="book-progress-meta">
-              <span>{formatNumber(book.translatedVerses)} / {formatNumber(book.totalVerses)} стихов</span>
-              <span>{book.chaptersWithText} / {book.totalChapters} глав с текстом</span>
+              <span>{formatNumber(book.translatedVerses)} / {formatNumber(book.totalVerses)} stihov</span>
+              <span>{book.chaptersWithText} / {book.totalChapters} glav s tekstov</span>
             </div>
             <span class="book-status">{statusLabel(book)}</span>
           </article>
@@ -122,8 +122,7 @@ function statusLabel(book) {
     </section>
 
     <p class="method-note">
-      Расчёт основан на количестве опубликованных стихов и традиционном составе протестантского канона из 66 книг.
-      Учитывается только текст, доступный на сайте; черновики и неопубликованные материалы в статистику не входят.
+      Izčisljenje jest osnovano na kolikosti opublikovanyh stihov v tradicijnom sostavu protestantskogo kanona iz 66 knig. Uvažaje se jedino tekst, dostupny na sajtu; skice i neopublikovane materialy ne vhodet v statistiku.
     </p>
   </main>
 </BaseLayout>
