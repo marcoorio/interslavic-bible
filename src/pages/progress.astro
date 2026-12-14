@@ -1,0 +1,177 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { oldTestament, newTestament } from "../data/books.js";
+import { getTranslationProgress } from "../data/progress.js";
+
+const progress = getTranslationProgress();
+
+const formatNumber = (value) => new Intl.NumberFormat("ru-RU").format(value);
+const formatPercent = (value) => value.toLocaleString("ru-RU", {
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 1
+});
+
+function statusLabel(book) {
+  if (book.isComplete) return "Перевод опубликован";
+  if (book.translatedVerses > 0) return "Опубликована часть текста";
+  return "Текст пока не опубликован";
+}
+---
+
+<BaseLayout
+  title="Прогресс перевода — Svečeno Pismo"
+  description="Статистика опубликованного межславянского перевода Библии."
+>
+  <main class="progress-page">
+    <header class="page-heading">
+      <a class="home-link" href={import.meta.env.BASE_URL}>На главную</a>
+      <span class="eyebrow">СТАТИСТИКА ПРОЕКТА</span>
+      <h1>Прогресс перевода Библии</h1>
+      <p>Здесь показан объём межславянского библейского текста, опубликованного на сайте.</p>
+    </header>
+
+    <section class="overall-card" aria-labelledby="overall-title">
+      <div class="overall-top">
+        <div>
+          <span class="card-label">Весь библейский корпус</span>
+          <h2 id="overall-title">Библия</h2>
+        </div>
+        <strong class="overall-percent">{formatPercent(progress.percentage)}%</strong>
+      </div>
+      <div class="progress-track overall-track" role="progressbar" aria-label="Общий прогресс перевода" aria-valuemin="0" aria-valuemax="100" aria-valuenow={progress.percentage}>
+        <span style={`width: ${progress.percentage}%`}></span>
+      </div>
+      <div class="overall-meta">
+        <span>{formatNumber(progress.translatedVerses)} из {formatNumber(progress.totalVerses)} стихов</span>
+        <span>{progress.booksWithText} из {progress.totalBooks} книг представлены</span>
+      </div>
+    </section>
+
+    <section class="testaments" aria-label="Прогресс по Заветам">
+      {[
+        { title: "Ветхий Завет", data: progress.old },
+        { title: "Новый Завет", data: progress.new }
+      ].map(({ title, data }) => (
+        <article class="testament-card">
+          <div class="card-heading">
+            <h2>{title}</h2>
+            <strong>{formatPercent(data.percentage)}%</strong>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label={`Прогресс: ${title}`} aria-valuemin="0" aria-valuemax="100" aria-valuenow={data.percentage}>
+            <span style={`width: ${data.percentage}%`}></span>
+          </div>
+          <p>{formatNumber(data.translatedVerses)} из {formatNumber(data.totalVerses)} стихов · {data.booksWithText} из {data.totalBooks} книг представлены</p>
+        </article>
+      ))}
+    </section>
+
+    <section class="book-list-section">
+      <div class="list-heading">
+        <div>
+          <span class="eyebrow">ПО КНИГАМ</span>
+          <h2>Ветхий Завет</h2>
+        </div>
+        <span>{progress.old.completedBooks} из {progress.old.totalBooks} полностью опубликовано</span>
+      </div>
+      <div class="book-list">
+        {progress.old.books.map((book) => (
+          <article class="book-progress">
+            <div class="book-progress-heading">
+              <a href={`${import.meta.env.BASE_URL}/bible/${book.slug}/`}>{book.name}</a>
+              <strong>{formatPercent(book.percentage)}%</strong>
+            </div>
+            <div class="progress-track small-track" role="progressbar" aria-label={`Прогресс книги ${book.name}`} aria-valuemin="0" aria-valuemax="100" aria-valuenow={book.percentage}>
+              <span style={`width: ${book.percentage}%`}></span>
+            </div>
+            <div class="book-progress-meta">
+              <span>{formatNumber(book.translatedVerses)} / {formatNumber(book.totalVerses)} стихов</span>
+              <span>{book.chaptersWithText} / {book.totalChapters} глав с текстом</span>
+            </div>
+            <span class="book-status">{statusLabel(book)}</span>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="book-list-section new-testament-list">
+      <div class="list-heading">
+        <div>
+          <span class="eyebrow">ПО КНИГАМ</span>
+          <h2>Новый Завет</h2>
+        </div>
+        <span>{progress.new.completedBooks} из {progress.new.totalBooks} полностью опубликовано</span>
+      </div>
+      <div class="book-list">
+        {progress.new.books.map((book) => (
+          <article class="book-progress">
+            <div class="book-progress-heading">
+              <a href={`${import.meta.env.BASE_URL}/bible/${book.slug}/`}>{book.name}</a>
+              <strong>{formatPercent(book.percentage)}%</strong>
+            </div>
+            <div class="progress-track small-track" role="progressbar" aria-label={`Прогресс книги ${book.name}`} aria-valuemin="0" aria-valuemax="100" aria-valuenow={book.percentage}>
+              <span style={`width: ${book.percentage}%`}></span>
+            </div>
+            <div class="book-progress-meta">
+              <span>{formatNumber(book.translatedVerses)} / {formatNumber(book.totalVerses)} стихов</span>
+              <span>{book.chaptersWithText} / {book.totalChapters} глав с текстом</span>
+            </div>
+            <span class="book-status">{statusLabel(book)}</span>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <p class="method-note">
+      Расчёт основан на количестве опубликованных стихов и традиционном составе протестантского канона из 66 книг.
+      Учитывается только текст, доступный на сайте; черновики и неопубликованные материалы в статистику не входят.
+    </p>
+  </main>
+</BaseLayout>
+
+<style>
+  .progress-page { width:min(calc(100% - 56px),1080px); margin:0 auto; padding:64px 0 100px; }
+  .page-heading { margin-bottom:36px; }
+  .page-heading .home-link { display:inline-block; margin-bottom:34px; }
+  .eyebrow { display:block; margin-bottom:10px; color:var(--color-primary); font-size:10px; font-weight:700; letter-spacing:.2em; }
+  .page-heading h1 { margin:0 0 14px; color:var(--color-text); font:400 clamp(38px,5vw,58px)/1.12 var(--font-main); letter-spacing:-.05em; }
+  .page-heading p { max-width:650px; margin:0; color:var(--color-text-muted); font-size:14px; line-height:1.8; }
+  .overall-card,.testament-card,.book-progress { border:1px solid var(--color-border); border-radius:5px; background:var(--color-surface); }
+  .overall-card { padding:28px 30px; box-shadow:var(--shadow-soft); }
+  .overall-top,.card-heading,.book-progress-heading { display:flex; justify-content:space-between; align-items:flex-end; gap:18px; }
+  .card-label { color:var(--color-text-muted); font-size:12px; }
+  .overall-top h2 { margin:7px 0 0; color:var(--color-text); font:400 30px/1.2 var(--font-main); }
+  .overall-percent { color:var(--color-primary); font:400 clamp(32px,5vw,46px)/1 var(--font-main); }
+  .progress-track { height:8px; overflow:hidden; border-radius:20px; background:var(--color-primary-soft); }
+  .progress-track > span { display:block; height:100%; border-radius:inherit; background:var(--color-primary); transition:width .35s ease; }
+  .overall-track { height:11px; margin:24px 0 14px; }
+  .overall-meta,.book-progress-meta { display:flex; justify-content:space-between; gap:12px; color:var(--color-text-muted); font-size:12px; }
+  .testaments { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:16px 0 64px; }
+  .testament-card { padding:22px 24px; }
+  .card-heading { align-items:center; margin-bottom:18px; }
+  .card-heading h2 { margin:0; color:var(--color-text); font:400 23px/1.25 var(--font-main); }
+  .card-heading strong { color:var(--color-primary); font:400 25px/1 var(--font-main); }
+  .testament-card p { margin:12px 0 0; color:var(--color-text-muted); font-size:12px; line-height:1.6; }
+  .list-heading { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; margin-bottom:20px; }
+  .list-heading h2 { margin:0; color:var(--color-text); font:400 32px/1.2 var(--font-main); }
+  .list-heading > span { color:var(--color-text-muted); font-size:12px; }
+  .book-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .book-progress { min-width:0; padding:16px 18px; }
+  .book-progress-heading { align-items:center; margin-bottom:11px; }
+  .book-progress-heading a { overflow:hidden; color:var(--color-text); font:400 17px/1.35 var(--font-main); text-overflow:ellipsis; white-space:nowrap; }
+  .book-progress-heading a:hover { color:var(--color-primary); }
+  .book-progress-heading strong { flex:0 0 auto; color:var(--color-primary); font:400 17px/1 var(--font-main); }
+  .small-track { height:5px; }
+  .book-progress-meta { margin-top:9px; font-size:11px; }
+  .book-status { display:block; margin-top:8px; color:var(--color-text-muted); font-size:10px; }
+  .new-testament-list { margin-top:58px; }
+  .method-note { max-width:760px; margin:48px 0 0; color:var(--color-text-muted); font-size:12px; line-height:1.8; }
+  @media(max-width:700px) {
+    .progress-page { width:calc(100% - 36px); padding:44px 0 72px; }
+    .overall-card { padding:22px 19px; }
+    .testaments { grid-template-columns:1fr; margin-bottom:48px; }
+    .book-list { grid-template-columns:1fr; }
+    .overall-meta,.book-progress-meta { flex-wrap:wrap; }
+    .list-heading { align-items:flex-start; flex-direction:column; }
+    .list-heading h2 { font-size:28px; }
+  }
+</style>
