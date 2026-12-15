@@ -2,62 +2,61 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 <BaseLayout
-  title="Принципы перевода — Svečeno Pismo"
-  description="Текстовая основа и основные подходы межславянского перевода Библии."
+  title="Principy prěklada — Svečeno Pismo"
+  description="Tekstova osnova i glavne principy medžuslovjanskogo prěklada Biblije."
 >
   <article class="info-page" data-no-transliterate>
     <div class="info-container">
       <a class="home-link" href={`${import.meta.env.BASE_URL}about/`}>←O projektu</a>
       <header class="page-heading">
-        <span class="eyebrow">ПЕРЕВОД</span>
-        <h1>Принципы перевода</h1>
-        <p class="lead">Задача перевода — передать содержание библейского текста на понятном межславянском языке, сохраняя связь с источником и не отдавая предпочтения одной современной славянской традиции.</p>
+        <span class="eyebrow">PRĚKLAD</span>
+        <h1>Principy prěklada</h1>
+        <p class="lead">Cěljem prěklada jest prědati sodržanje biblijskogo teksta na razumljivom medžuslovjanskom jezyku, shranjujuči svez s originalnym tekstom i ne davajuči prědpočitanje nijednoj modernoj slovjanskoj tradiciji.</p>
       </header>
-      <nav class="page-summary" aria-label="Содержание статьи">
-        <h2>Содержание</h2>
+      <nav class="page-summary" aria-label="Sodržanje članka">
+        <h2>Sodržanje</h2>
         <ul>
-          <li><a href="#textual-basis">Текстовая основа</a></li>
-          <li><a href="#guiding-principles">Основные ориентиры</a></li>
-          <li><a href="#interslavic-language">Межславянский язык</a></li>
-          <li><a href="#names-and-places">Имена и географические названия</a></li>
+          <li><a href="#textual-basis">Tekstova osnova</a></li>
+          <li><a href="#guiding-principles">Glavne principy</a></li>
+          <li><a href="#interslavic-language">Medžuslovjansky jezyk</a></li>
+          <li><a href="#names-and-places">Imena i geografične nazvy</a></li>
         </ul>
       </nav>
 
-
       <section class="article-section">
-        <h2 id="textual-basis">Текстовая основа</h2>
-        <p>При переводе Ветхого Завета используются английский перевод Свидетелей Иеговы и его доступные славянские версии. Сопоставление этих согласованных между собой переводов помогает выявлять общие закономерности и сохранять последовательность терминологии. Для исследования древнееврейского текста применяются инструменты Bible Hub, в том числе конкорданция Стронга.</p>
-        <p>При переводе Евангелий и Деяний одним из основных текстовых ориентиров служит польская <em>Biblia Tysiąclecia</em>.</p>
+        <h2 id="textual-basis">Tekstova osnova</h2>
+        <p>Pri prěkladu Starogo Zakona koristajemo anglijsky prěklad Svědkov Jehovy i jegove dostupne slovjanske versije. Sravnjenje tyh vzajemno soglasnyh prěkladov pomagaje najdti obče zakonoměrnosti i shranjati doslednost terminologije. Za izučanje davnohebrejskogo teksta koristajemo instrumenty <em>Bible Hub</em>, vključno konkordanciju Stronga.</p>
+        <p>Pri prěkladu Evangelij i Dějanij apostolov jednym iz glavnyh tekstovyh iztočnikov jest poljska <em>Biblia Tysiąclecia</em>.</p>
       </section>
 
       <section class="article-section">
-        <h2 id="guiding-principles">Основные ориентиры</h2>
+        <h2 id="guiding-principles">Glavne principy</h2>
         <ol>
-          <li><strong>Точность содержания.</strong> В первую очередь важно передать смысл оригинала, а не механически воспроизвести порядок слов или грамматическую конструкцию другого языка.</li>
-          <li><strong>Понятность.</strong> Формулировка должна быть доступна читателю, знакомому с одним из славянских языков, и при этом оставаться естественной для межславянского.</li>
-          <li><strong>Последовательность.</strong> Повторяющиеся понятия, имена и выражения по возможности передаются единообразно. Если контекст требует другого решения, оно должно быть осмысленным, а не случайным.</li>
-          <li><strong>Сопоставление традиций.</strong> Славянские переводы рассматриваются как важный материал для сравнения. Ни один национальный перевод не принимается за универсальный образец.</li>
-          <li><strong>Осторожность в спорных местах.</strong> Если оригинал допускает несколько прочтений или рукописная традиция предлагает варианты, решение не должно скрывать сам факт неоднозначности.</li>
-          <li><strong>Уважение к жанру.</strong> Поэтические, повествовательные, пророческие и другие тексты требуют разного ритма и стиля, но ясность и верность содержанию остаются общими требованиями.</li>
+          <li><strong>Akuratnost sodržanja.</strong> Najvažněje jest prědati smysl originala, a ne mašinalno povtorjati red slov abo gramatičnu konstrukciju drugogo jezyka.</li>
+          <li><strong>Razumljivost.</strong> Formulovanje povino byti razumljivo čitatelju, ktory znaje hot by jedin iz slovjanskyh jezykov, i zajedno s tym ostavati se prirodnym v medžuslovjanskom jezyku.</li>
+          <li><strong>Doslednost.</strong> Povtorjajuče se pojetja, imena i izrazy po možlivosti prědajut se jednako. Ako kontekst trěbuje drugo rěšenje, ono povino byti osmysljeno, a ne slučajno.</li>
+          <li><strong>Sravnjenje tradicij.</strong> Slovjansky prěklady služet važnym materialom za sravnjenje. Nijedny nacionalny prěklad ne jest prědloženy kako universalny priklad.</li>
+          <li><strong>Ostražnost v spornyh městah.</strong> Ako original dopuskaje nekoliko interpretacij abo rukopisna tradicija sodrži različne varianty, prěklad ne dolžny skryvati fakt nejednoznačnosti.</li>
+          <li><strong>Považenje k žanru.</strong> Poetične, pripovědne, proročke i druge teksty zahtěvajut različny ritm i stil, ale jasnost i věrnost sodržanju ostajut se obče važnymi zahtěvanjami.</li>
         </ol>
       </section>
 
       <section class="article-section">
-        <h2 id="interslavic-language">Межславянский язык</h2>
-        <p>Межславянский язык создаёт общее языковое пространство для носителей разных славянских языков. При выборе слов и форм учитываются их распространённость, узнаваемость и соответствие межславянской грамматике и орфографии.</p>
-        <p>Цель — не смешивать языки произвольно и не копировать один из них, а использовать общеславянские элементы так, чтобы текст оставался последовательным и понятным. Для удобства чтения сайт поддерживает кириллическую и латинскую письменность.</p>
+        <h2 id="interslavic-language">Medžuslovjansky jezyk</h2>
+        <p>Medžuslovjansky jezyk tvori obče jezyčno prostranstvo za nositeljev različnyh slovjanskyh jezykov. Pri izbore slov i jezyčnyh form beremo v obzir jihnu razprostranjenost, razumlivost i soglasnost s medžuslovjanskoju gramatikoju i pravopisom.</p>
+        <p>Cěljem ne jest proizvoljno měšanje jezykov abo kopiovanje jednogo iz njih, ale koristanje občih slovjanskyh jezyčnyh elementov tako, da by tekst ostaval se doslednym i razumlivym. Za koristnot čitanja sajt podrživaje kirilično i latinično pismo.</p>
       </section>
 
       <section class="article-section">
-        <h2 id="names-and-places">Имена и географические названия</h2>
-        <p>Библейские имена в славянских языках часто имеют разные формы. Для межславянского текста важно выбрать вариант, который будет узнаваем для максимально широкого круга читателей.</p>
-        <p>В проекте для этого сопоставляются формы из основных библейских переводов на 13 славянских языках. При выборе учитываются распространённость формы, её звучание в оригинале и возможность привести её к межславянской орфографии.</p>
-        <p>Подробное описание процедуры, примеры и ограничения приведены в разделе <a href={`${import.meta.env.BASE_URL}biblical-names/`}>«Библейские имена и названия»</a>.</p>
+        <h2 id="names-and-places">Imena i geografične nazvy</h2>
+        <p>Biblijske imena v slovjanskyh jezykah često imajut različne formy. Za medžuslovjansky tekst važno jest izbrati variant, ktory bude razumlivy i uznavajemy kako možno večšemu krugu čitateljev.</p>
+        <p>V ramkah projekta sravnivajemo formy iz glavnyh biblijskyh prěkladov na 13 slovjanskyh jezykah. Pri izboru beremo v obzir razprostranjenost formy, jejino zvučanje v originalu i možlivost privedenja jej k medžuslovjanskomu pravopisu.</p>
+        <p>Podrobno opisanje procedury, priklady i ograničenja privedene sut v oddělu <a href={`${import.meta.env.BASE_URL}biblical-names/`}>«Biblijske imena i nazvy»</a>.</p>
       </section>
 
-      <nav class="related-links" aria-label="Другие информационные разделы">
-        <a href={`${import.meta.env.BASE_URL}slavic-bible-history/`}>История славянских переводов →</a>
-        <a href={`${import.meta.env.BASE_URL}sources/`}>Источники и права →</a>
+      <nav class="related-links" aria-label="Srodne informacijske razděly">
+        <a href={`${import.meta.env.BASE_URL}slavic-bible-history/`}>Historija slovjanskyh prěkladov →</a>
+        <a href={`${import.meta.env.BASE_URL}sources/`}>Iztočniky i prava →</a>
       </nav>
     </div>
   </article>
