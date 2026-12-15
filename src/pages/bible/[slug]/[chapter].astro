@@ -757,11 +757,7 @@ const textualNoteAnchors = chapterTextualNotes.map(({ target, text }) => ({
     trigger.addEventListener("click", (event) => {
       event.preventDefault();
       event.stopPropagation();
-      if (textualNotePopover?.hidden || textualNoteReference?.textContent !== trigger.dataset.noteReference) {
-        showTextualNote(trigger);
-      } else if (textualNotePopover) {
-        textualNotePopover.hidden = true;
-      }
+      showTextualNote(trigger);
     });
   });
 
