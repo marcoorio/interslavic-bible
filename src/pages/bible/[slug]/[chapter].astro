@@ -874,7 +874,7 @@ const textualNoteAnchors = chapterTextualNotes.map(({ target, text }) => ({
 
     translations.forEach((translation) => {
       const currentChapter = Number(
-        document.querySelector("h1")?.textContent?.match(/\\d+\\s*$/)?.[0]?.trim() ?? "1"
+        document.querySelector("h1")?.textContent?.match(/\d+\s*$/)?.[0]?.trim() ?? "1"
       );
       let sourceChapter = currentChapter;
       let sourceVerse = Number(number);
