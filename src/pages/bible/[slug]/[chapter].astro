@@ -433,6 +433,23 @@ const ecclesiastesFormattedParagraphs =
 const songOfSolomonFormattedParagraphs =
   formatParagraphs(songOfSolomonParagraphs);
 
+// Stilji paragrafov za odredžene intervaly stihov.
+// Intervaly vključajut oba kraja: from i to.
+const verseRangeStyles: Record<string, Record<number, { from: number; to: number; style: string }[]>> = {
+  jonah: {
+    2: [{ from: 2, to: 9, style: "hanging-indent" }]
+  },
+  obadiah: {
+    1: [{ from: 1, to: 21, style: "hanging-indent" }]
+  }
+};
+
+function getVerseParagraphStyle(rawNumber: string): string | null {
+  const number = Number(rawNumber.replace("~", ""));
+  return (verseRangeStyles[book.slug]?.[Number(chapter)] ?? [])
+    .find((range) => number >= range.from && number <= range.to)?.style ?? null;
+}
+
 const displayedParagraphs =
   book.slug === "ruth"
     ? paragraphs
@@ -546,13 +563,26 @@ const textualNoteAnchors = chapterTextualNotes.map(({ target, text }) => ({
                     const [rawNumber, text] = verse.split("|");
                     const isContinuation = rawNumber.startsWith("~");
                     const number = rawNumber.replace("~", "");
+                    const paragraphStyle = getVerseParagraphStyle(rawNumber);
                     return (
-                      <p
-                        class={isContinuation ? "obadiah-continuation-paragraph" : "obadiah-verse-paragraph"}
-                        style={isContinuation
-                          ? `margin-left: calc(3em + ${number.length * 0.5}em + 0.5em) !important; text-indent: -1.5em !important;`
-                          : "margin-left: 3em !important; text-indent: -1.5em !important;"}
-                      >
+                      <p class={paragraphStyle ? `verse-paragraph-style-${paragraphStyle}` : undefined}>
+                        <span class="verse" id={`verse-${number}`} data-number={number} data-book={book.name} data-chapter={chapter} data-language="interslavic">
+                          {isContinuation ? null : <><strong class="verse-number">{number}</strong>{" "}</>}
+                          {text}
+                        </span>
+                      </p>
+                    );
+                  })}
+                </>
+              ) : paragraph.some((verse) => getVerseParagraphStyle(verse.split("|")[0])) ? (
+                <>
+                  {paragraph.map((verse) => {
+                    const [rawNumber, text] = verse.split("|");
+                    const isContinuation = rawNumber.startsWith("~");
+                    const number = rawNumber.replace("~", "");
+                    const paragraphStyle = getVerseParagraphStyle(rawNumber);
+                    return (
+                      <p class={paragraphStyle ? `verse-paragraph-style-${paragraphStyle}` : undefined}>
                         <span class="verse" id={`verse-${number}`} data-number={number} data-book={book.name} data-chapter={chapter} data-language="interslavic">
                           {isContinuation ? null : <><strong class="verse-number">{number}</strong>{" "}</>}
                           {text}
@@ -928,8 +958,7 @@ const textualNoteAnchors = chapterTextualNotes.map(({ target, text }) => ({
   .chapter-text { margin-top:0; color:var(--color-text); font-family:var(--font-reading); font-size:19px; line-height:2.05; }
   .chapter-text p,
   .reading-layout.has-comparison .chapter-text p { margin-block:0 !important; text-indent:1.5em !important; }
-  .chapter-text .obadiah-verse-paragraph { margin-left:0 !important; text-indent:-1.5em !important; }
-  .chapter-text .obadiah-continuation-paragraph { margin-left:1.5em !important; text-indent:-1.5em !important; }
+  .chapter-text .verse-paragraph-style-hanging-indent { margin-left:3em !important; text-indent:-1.5em !important; }
   .verse { border-radius:3px; }
   .textual-note-trigger { display:inline; margin:0 0 0 2px; padding:0; border:0; background:transparent; color:var(--color-primary); font:inherit; font-weight:700; vertical-align:baseline; cursor:pointer; }
   .textual-note-trigger:hover,.textual-note-trigger:focus-visible { color:var(--color-primary); outline:none; }
