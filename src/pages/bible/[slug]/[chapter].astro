@@ -438,6 +438,19 @@ const songOfSolomonFormattedParagraphs =
 
 function getVerseParagraphStyle(rawNumber: string): string | null {
   const number = Number(rawNumber.replace("~", ""));
+
+  // In Jonah 2, verse 2 begins with the introductory words "On je skazal:".
+  // Keep that introduction in the preceding prose paragraph; the poetry
+  // style starts with the continuation marked "~2".
+  if (
+    book.slug === "jonah" &&
+    Number(chapter) === 2 &&
+    number === 2 &&
+    !rawNumber.startsWith("~")
+  ) {
+    return null;
+  }
+
   return (verseRangeStyles[book.slug]?.[Number(chapter)] ?? [])
     .find((range) => number >= range.from && number <= range.to)?.style ?? null;
 }
