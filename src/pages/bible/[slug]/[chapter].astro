@@ -903,14 +903,18 @@ const textualNoteAnchors = chapterTextualNotes.map(({ target, text }) => ({
       heading.setAttribute("data-no-transliterate", "");
       heading.textContent = translation.title + " · " + translation.language;
 
-      const reference = document.createElement("span");
-      reference.className = "comparison-verse-reference";
-      reference.setAttribute("data-no-transliterate", "");
-      reference.textContent = `<${sourceChapter}:${sourceVerse}> `;
-
       const paragraph = document.createElement("p");
       paragraph.setAttribute("data-no-transliterate", "");
-      paragraph.append(reference, document.createTextNode(text));
+
+      if (sourceChapter !== currentChapter || sourceVerse !== Number(number)) {
+        const reference = document.createElement("span");
+        reference.className = "comparison-verse-reference";
+        reference.setAttribute("data-no-transliterate", "");
+        reference.textContent = `<${sourceChapter}:${sourceVerse}> `;
+        paragraph.append(reference);
+      }
+
+      paragraph.append(document.createTextNode(text));
 
       article.append(heading);
 
