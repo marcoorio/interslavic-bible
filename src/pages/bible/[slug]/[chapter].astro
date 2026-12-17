@@ -541,12 +541,14 @@ const textualNoteAnchors = chapterTextualNotes.map(({ target, text }) => ({
           {displayedParagraphs.length > 0 ? (
             displayedParagraphs.map((paragraph) => (
               <p>
-                {paragraph.map((verse) => {
+                {paragraph.map((verse, index) => {
                   const [rawNumber, text] = verse.split("|");
                   const isContinuation = rawNumber.startsWith("~");
                   const number = rawNumber.replace("~", "");
 
                   return (
+                    <>
+                      {book.slug === "obadiah" && isContinuation ? <br /> : null}
                     <span
                       class="verse"
                       id={`verse-${number}`}
@@ -586,6 +588,7 @@ const textualNoteAnchors = chapterTextualNotes.map(({ target, text }) => ({
                         return <>{text}{notes.map(marker)}</>;
                       })()}
                     </span>
+                    </>
                   );
                 })}
               </p>
