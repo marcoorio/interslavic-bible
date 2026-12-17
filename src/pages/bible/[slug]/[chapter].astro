@@ -836,6 +836,22 @@ const textualNoteAnchors = chapterTextualNotes.map(({ target, text }) => ({
     paragraph.style.setProperty("--verse-prefix-width", `${prefixWidth}px`);
   });
 
+  // Indent unnumbered poetry lines by the rendered width of verse 21 and its NBSP.
+  const poetryReferenceNumber = document.querySelector<HTMLElement>(
+    '.verse[data-number="21"] .verse-number'
+  );
+  if (poetryReferenceNumber?.nextSibling?.textContent?.startsWith(" ")) {
+    const poetryPrefixRange = document.createRange();
+    poetryPrefixRange.setStartBefore(poetryReferenceNumber);
+    poetryPrefixRange.setEnd(poetryReferenceNumber.nextSibling, 1);
+    const poetryPrefixWidth = poetryPrefixRange.getBoundingClientRect().width;
+    document.querySelectorAll<HTMLElement>(
+      ".verse-paragraph-style-poetry-verses.is-continuation"
+    ).forEach((paragraph) => {
+      paragraph.style.setProperty("--poetry-prefix-width", `${poetryPrefixWidth}px`);
+    });
+  }
+
   const verseNumbers = document.querySelectorAll<HTMLElement>(".verse-number");
   const lookupElement = document.querySelector<HTMLScriptElement>("#verse-lookup");
   const comparisonReference = document.querySelector<HTMLElement>("#comparison-reference");
@@ -956,6 +972,7 @@ const textualNoteAnchors = chapterTextualNotes.map(({ target, text }) => ({
   .chapter-text .verse-paragraph-style-hanging-indent { margin-left:3em !important; text-indent:-1.5em !important; }
   .chapter-text .verse-paragraph-style-poetry-verses,
   .reading-layout.has-comparison .chapter-text p.verse-paragraph-style-poetry-verses { margin-left:0 !important; text-indent:0 !important; }
+  .chapter-text .verse-paragraph-style-poetry-verses.is-continuation { margin-left:var(--poetry-prefix-width, 0px) !important; }
   .chapter-text .verse-paragraph-style-hanging-indent.is-continuation { margin-left:calc(3em + var(--verse-prefix-width, 1em)) !important; }
   .verse { border-radius:3px; }
   .textual-note-trigger { display:inline; margin:0 0 0 2px; padding:0; border:0; background:transparent; color:var(--color-primary); font:inherit; font-weight:700; vertical-align:baseline; cursor:pointer; }
