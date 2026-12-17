@@ -547,7 +547,12 @@ const textualNoteAnchors = chapterTextualNotes.map(({ target, text }) => ({
                     const isContinuation = rawNumber.startsWith("~");
                     const number = rawNumber.replace("~", "");
                     return (
-                      <p class={isContinuation ? "obadiah-continuation-paragraph" : "obadiah-verse-paragraph"}>
+                      <p
+                        class={isContinuation ? "obadiah-continuation-paragraph" : "obadiah-verse-paragraph"}
+                        style={isContinuation
+                          ? "margin-left: 1.5em !important; text-indent: -1.5em !important;"
+                          : "margin-left: 0 !important; text-indent: -1.5em !important;"}
+                      >
                         <span class="verse" id={`verse-${number}`} data-number={number} data-book={book.name} data-chapter={chapter} data-language="interslavic">
                           {isContinuation ? null : <><strong class="verse-number">{number}</strong>{" "}</>}
                           {text}
