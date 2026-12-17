@@ -15,6 +15,7 @@ import { obadiah } from "../../../data/chapters/obadiah.js";
 import { nahum } from "../../../data/chapters/nahum.js";
 import { synodal } from "../../../data/synodal.js";
 import { belorussian } from "../../../data/belorussian.js";
+import { verseRangeStyles } from "../../../data/paragraph-styles.js";
 
 export function getStaticPaths() {
   return allBooks.flatMap((book) =>
@@ -433,16 +434,7 @@ const ecclesiastesFormattedParagraphs =
 const songOfSolomonFormattedParagraphs =
   formatParagraphs(songOfSolomonParagraphs);
 
-// Stilji paragrafov za odredžene intervaly stihov.
-// Intervaly vključajut oba kraja: from i to.
-const verseRangeStyles: Record<string, Record<number, { from: number; to: number; style: string }[]>> = {
-  jonah: {
-    2: [{ from: 2, to: 9, style: "hanging-indent" }]
-  },
-  obadiah: {
-    1: [{ from: 1, to: 21, style: "hanging-indent" }]
-  }
-};
+
 
 function getVerseParagraphStyle(rawNumber: string): string | null {
   const number = Number(rawNumber.replace("~", ""));
