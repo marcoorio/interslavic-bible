@@ -493,8 +493,8 @@ function createVerseLookup(sourceParagraphs: string[][]) {
 
 const verseLookup = {
   interslavic: createVerseLookup(displayedParagraphs),
-  synodal: synodalChapter ?? {},
-  belorussian: belorussianChapter ?? {}
+  synodal: synodal[book.slug] ?? {},
+  belorussian: belorussian[book.slug] ?? {}
 };
 
 const textualNotes: Record<string, Record<string, string>> = {
@@ -545,7 +545,7 @@ const textualNoteAnchors = chapterTextualNotes.map(({ target, text }) => ({
   title={`${book.name ?? `Kniga ${book.name}`} — glava ${chapter}`}
   description={`${book.name ?? `Kniga ${book.name}`}, glava ${chapter}`}
 >
-  <main class="chapter-page">
+  <main class="chapter-page" data-book-slug={book.slug}>
     <a class="home-link" href={`${import.meta.env.BASE_URL}/bible/${book.slug}/`}>Nazadno</a>
 
     <h1>
@@ -848,6 +848,7 @@ const textualNoteAnchors = chapterTextualNotes.map(({ target, text }) => ({
 
   const chapterHeading =
     document.querySelector("h1")?.textContent?.trim() ?? "Руфь";
+  const bookSlug = document.querySelector<HTMLElement>(".chapter-page")?.dataset.bookSlug ?? "";
 
   function showComparison(number: string, numberElement: HTMLElement) {
     if (
@@ -872,8 +873,27 @@ const textualNoteAnchors = chapterTextualNotes.map(({ target, text }) => ({
     ];
 
     translations.forEach((translation) => {
-      const text = verseLookup[translation.key]?.[number];
+      const currentChapter = Number(
+        document.querySelector("h1")?.textContent?.match(/\\d+\\s*$/)?.[0]?.trim() ?? "1"
+      );
+      let sourceChapter = currentChapter;
+      let sourceVerse = Number(number);
 
+      if (bookSlug === "song-of-solomon" && currentChapter === 1 && translation.key === "synodal") {
+        if (sourceVerse === 1) return;
+        sourceVerse -= 1;
+      }
+
+      if (bookSlug === "jonah") {
+        if (currentChapter === 1 && sourceVerse === 17) {
+          sourceChapter = 2;
+          sourceVerse = 1;
+        } else if (currentChapter === 2) {
+          sourceVerse += 1;
+        }
+      }
+
+      const text = verseLookup[translation.key]?.[sourceChapter]?.[sourceVerse];
       if (!text) return;
 
       const article = document.createElement("article");
@@ -883,9 +903,14 @@ const textualNoteAnchors = chapterTextualNotes.map(({ target, text }) => ({
       heading.setAttribute("data-no-transliterate", "");
       heading.textContent = translation.title + " · " + translation.language;
 
+      const reference = document.createElement("span");
+      reference.className = "comparison-verse-reference";
+      reference.setAttribute("data-no-transliterate", "");
+      reference.textContent = `<${sourceChapter}:${sourceVerse}> `;
+
       const paragraph = document.createElement("p");
       paragraph.setAttribute("data-no-transliterate", "");
-      paragraph.textContent = text;
+      paragraph.append(reference, document.createTextNode(text));
 
       article.append(heading);
 
@@ -987,6 +1012,7 @@ const textualNoteAnchors = chapterTextualNotes.map(({ target, text }) => ({
   :global(.comparison-translation + .comparison-translation) { margin-top:16px; padding-top:20px; border-top:1px solid var(--color-border); }
   :global(.comparison-translation h3) { margin:0 0 12px; color:var(--color-primary); font:600 17px/1.4 var(--font-main); letter-spacing:0; text-transform:none; }
   :global(.comparison-translation p) { margin:0; color:var(--color-text); font:14px/1.65 var(--font-main); }
+  :global(.comparison-verse-reference) { color:var(--color-primary); font:inherit; }
   .comparison-empty { padding:24px 0; }
   :global(.belorussian-license-link) { display:block; margin:-5px 0 12px; padding:0; border:0; background:none; color:var(--color-text-muted); font:12px/1.5 var(--font-main); text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
   :global(.belorussian-license-link:hover) { color:var(--color-primary); }
