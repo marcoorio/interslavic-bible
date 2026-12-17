@@ -547,6 +547,8 @@ const textualNoteAnchors = chapterTextualNotes.map(({ target, text }) => ({
                   const number = rawNumber.replace("~", "");
 
                   return (
+                    <>
+                      {book.slug === "nahum" && isContinuation ? <br /> : null}
                     <span
                       class="verse"
                       id={`verse-${number}`}
@@ -586,6 +588,7 @@ const textualNoteAnchors = chapterTextualNotes.map(({ target, text }) => ({
                         return <>{text}{notes.map(marker)}</>;
                       })()}
                     </span>
+                    </>
                   );
                 })}
               </p>
