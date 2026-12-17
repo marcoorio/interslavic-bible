@@ -884,6 +884,15 @@ const textualNoteAnchors = chapterTextualNotes.map(({ target, text }) => ({
         sourceVerse -= 1;
       }
 
+      if (bookSlug === "song-of-solomon") {
+        if (currentChapter === 6 && sourceVerse === 13) {
+          sourceChapter = 7;
+          sourceVerse = 1;
+        } else if (currentChapter === 7) {
+          sourceVerse += 1;
+        }
+      }
+
       if (bookSlug === "jonah") {
         if (currentChapter === 1 && sourceVerse === 17) {
           sourceChapter = 2;
