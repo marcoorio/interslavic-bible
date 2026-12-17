@@ -523,7 +523,7 @@ const textualNoteAnchors = chapterTextualNotes.map(({ target, text }) => ({
   title={`${book.name ?? `Kniga ${book.name}`} — glava ${chapter}`}
   description={`${book.name ?? `Kniga ${book.name}`}, glava ${chapter}`}
 >
-  <main class={`chapter-page ${book.slug === "obadiah" ? "obadiah-page" : ""}`}>
+  <main class="chapter-page">
     <a class="home-link" href={`${import.meta.env.BASE_URL}/bible/${book.slug}/`}>Nazadno</a>
 
     <h1>
@@ -547,8 +547,6 @@ const textualNoteAnchors = chapterTextualNotes.map(({ target, text }) => ({
                   const number = rawNumber.replace("~", "");
 
                   return (
-                    <>
-                      {book.slug === "obadiah" && isContinuation ? <br /> : null}
                     <span
                       class="verse"
                       id={`verse-${number}`}
@@ -588,7 +586,6 @@ const textualNoteAnchors = chapterTextualNotes.map(({ target, text }) => ({
                         return <>{text}{notes.map(marker)}</>;
                       })()}
                     </span>
-                    </>
                   );
                 })}
               </p>
@@ -889,7 +886,6 @@ const textualNoteAnchors = chapterTextualNotes.map(({ target, text }) => ({
   .chapter-text { margin-top:0; color:var(--color-text); font-family:var(--font-reading); font-size:19px; line-height:2.05; }
   .chapter-text p,
   .reading-layout.has-comparison .chapter-text p { margin-block:0 !important; text-indent:1.5em !important; }
-  .obadiah-page .chapter-text p { padding-left:2.5em; text-indent:-1.25em !important; }
   .verse { border-radius:3px; }
   .textual-note-trigger { display:inline; margin:0 0 0 2px; padding:0; border:0; background:transparent; color:var(--color-primary); font:inherit; font-weight:700; vertical-align:baseline; cursor:pointer; }
   .textual-note-trigger:hover,.textual-note-trigger:focus-visible { color:var(--color-primary); outline:none; }
