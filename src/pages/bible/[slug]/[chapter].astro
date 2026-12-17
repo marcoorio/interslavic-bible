@@ -565,7 +565,13 @@ const textualNoteAnchors = chapterTextualNotes.map(({ target, text }) => ({
                     const number = rawNumber.replace("~", "");
                     const paragraphStyle = getVerseParagraphStyle(rawNumber);
                     return (
-                      <p class={paragraphStyle ? `verse-paragraph-style-${paragraphStyle}` : undefined}>
+                      <p
+                        class={[
+                          paragraphStyle ? `verse-paragraph-style-${paragraphStyle}` : "",
+                          isContinuation ? "is-continuation" : ""
+                        ].filter(Boolean).join(" ") || undefined}
+                        data-continuation-number={isContinuation ? number : undefined}
+                      >
                         <span class="verse" id={`verse-${number}`} data-number={number} data-book={book.name} data-chapter={chapter} data-language="interslavic">
                           {isContinuation ? null : <><strong class="verse-number">{number}</strong>{" "}</>}
                           {text}
@@ -582,7 +588,13 @@ const textualNoteAnchors = chapterTextualNotes.map(({ target, text }) => ({
                     const number = rawNumber.replace("~", "");
                     const paragraphStyle = getVerseParagraphStyle(rawNumber);
                     return (
-                      <p class={paragraphStyle ? `verse-paragraph-style-${paragraphStyle}` : undefined}>
+                      <p
+                        class={[
+                          paragraphStyle ? `verse-paragraph-style-${paragraphStyle}` : "",
+                          isContinuation ? "is-continuation" : ""
+                        ].filter(Boolean).join(" ") || undefined}
+                        data-continuation-number={isContinuation ? number : undefined}
+                      >
                         <span class="verse" id={`verse-${number}`} data-number={number} data-book={book.name} data-chapter={chapter} data-language="interslavic">
                           {isContinuation ? null : <><strong class="verse-number">{number}</strong>{" "}</>}
                           {text}
@@ -841,6 +853,20 @@ const textualNoteAnchors = chapterTextualNotes.map(({ target, text }) => ({
     }
   });
 
+  // Align continuation lines with the text after the verse number, using its actual rendered width.
+  document.querySelectorAll<HTMLElement>(".verse-paragraph-style-hanging-indent.is-continuation").forEach((paragraph) => {
+    const number = paragraph.dataset.continuationNumber;
+    if (!number) return;
+    const numberedVerse = document.querySelector<HTMLElement>(`.verse[data-number="${number}"] .verse-number`);
+    const verse = numberedVerse?.parentElement;
+    if (!numberedVerse || !verse) return;
+    const range = document.createRange();
+    range.setStartAfter(numberedVerse);
+    range.setEnd(numberedVerse.nextSibling ?? numberedVerse, numberedVerse.nextSibling?.textContent?.startsWith(" ") ? 1 : 0);
+    const prefixWidth = numberedVerse.getBoundingClientRect().width + range.getBoundingClientRect().width;
+    paragraph.style.setProperty("--verse-prefix-width", `${prefixWidth}px`);
+  });
+
   const verseNumbers = document.querySelectorAll<HTMLElement>(".verse-number");
   const lookupElement = document.querySelector<HTMLScriptElement>("#verse-lookup");
   const comparisonReference = document.querySelector<HTMLElement>("#comparison-reference");
@@ -959,6 +985,7 @@ const textualNoteAnchors = chapterTextualNotes.map(({ target, text }) => ({
   .chapter-text p,
   .reading-layout.has-comparison .chapter-text p { margin-block:0 !important; text-indent:1.5em !important; }
   .chapter-text .verse-paragraph-style-hanging-indent { margin-left:3em !important; text-indent:-1.5em !important; }
+  .chapter-text .verse-paragraph-style-hanging-indent.is-continuation { margin-left:calc(3em + var(--verse-prefix-width, 1em)) !important; }
   .verse { border-radius:3px; }
   .textual-note-trigger { display:inline; margin:0 0 0 2px; padding:0; border:0; background:transparent; color:var(--color-primary); font:inherit; font-weight:700; vertical-align:baseline; cursor:pointer; }
   .textual-note-trigger:hover,.textual-note-trigger:focus-visible { color:var(--color-primary); outline:none; }
