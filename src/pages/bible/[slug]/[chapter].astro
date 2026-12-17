@@ -953,8 +953,9 @@ const textualNoteAnchors = chapterTextualNotes.map(({ target, text }) => ({
   .reading-layout.has-comparison .chapter-text p { margin-block:0 !important; text-indent:1.5em !important; }
   .chapter-text p.verse-paragraph-style-poetry-verses:not(.is-continuation),
   .reading-layout.has-comparison .chapter-text p.verse-paragraph-style-poetry-verses:not(.is-continuation) {
-    margin-left:0 !important;
-    text-indent:0 !important;
+    margin-left:4ch !important;
+    padding-left:0ch;
+    text-indent:-4ch !important;
   }
   .chapter-text .verse-paragraph-style-poetry-verses.is-continuation,
   .reading-layout.has-comparison .chapter-text p.verse-paragraph-style-poetry-verses.is-continuation {
