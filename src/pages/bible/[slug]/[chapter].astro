@@ -540,6 +540,23 @@ const textualNoteAnchors = chapterTextualNotes.map(({ target, text }) => ({
         <div class="chapter-text">
           {displayedParagraphs.length > 0 ? (
             displayedParagraphs.map((paragraph) => (
+              book.slug === "nahum" ? (
+                <>
+                  {paragraph.map((verse) => {
+                    const [rawNumber, text] = verse.split("|");
+                    const isContinuation = rawNumber.startsWith("~");
+                    const number = rawNumber.replace("~", "");
+                    return (
+                      <p>
+                        <span class="verse" id={`verse-${number}`} data-number={number} data-book={book.name} data-chapter={chapter} data-language="interslavic">
+                          {isContinuation ? null : <><strong class="verse-number">{number}</strong>{"\\u00A0"}</>}
+                          {text}
+                        </span>
+                      </p>
+                    );
+                  })}
+                </>
+              ) : (
               <p>
                 {paragraph.map((verse, index) => {
                   const [rawNumber, text] = verse.split("|");
@@ -592,6 +609,7 @@ const textualNoteAnchors = chapterTextualNotes.map(({ target, text }) => ({
                   );
                 })}
               </p>
+              )
             ))
           ) : (
             <p>Tuta glava ješče ne jest prěloženoju</p>
