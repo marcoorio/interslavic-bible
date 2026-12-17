@@ -886,7 +886,9 @@ const textualNoteAnchors = chapterTextualNotes.map(({ target, text }) => ({
   .chapter-text { margin-top:0; color:var(--color-text); font-family:var(--font-reading); font-size:19px; line-height:2.05; }
   .chapter-text p,
   .reading-layout.has-comparison .chapter-text p { margin-block:0 !important; text-indent:1.5em !important; }
-  .obadiah-page .chapter-text p { padding-left:3em; text-indent:-1.5em !important; }
+  .obadiah-page .chapter-text p { padding-left:0; text-indent:1.25em !important; }
+  .obadiah-page .chapter-text p .verse { margin-left:1.25em; }
+  .obadiah-page .chapter-text p .verse:first-child { margin-left:0; }
   .verse { border-radius:3px; }
   .textual-note-trigger { display:inline; margin:0 0 0 2px; padding:0; border:0; background:transparent; color:var(--color-primary); font:inherit; font-weight:700; vertical-align:baseline; cursor:pointer; }
   .textual-note-trigger:hover,.textual-note-trigger:focus-visible { color:var(--color-primary); outline:none; }
