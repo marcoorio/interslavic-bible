@@ -1,12 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-const categories = [
-  { id: "people", label: "Люди" },
-  { id: "places", label: "Географические названия" },
-  { id: "peoples", label: "Народы и группы жителей" },
-  { id: "divine", label: "Божественные наименования" }
-];
+const alphabet = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "R", "S", "Š", "T", "U", "V", "Z"];
 ---
 
 <BaseLayout
@@ -25,30 +20,30 @@ const categories = [
         </p>
       </header>
 
-      <nav class="category-tabs" aria-label="Категории ономастикона" role="tablist">
-        {categories.map((category, index) => (
+      <nav class="alphabet" aria-label="Содержание по алфавиту" role="tablist">
+        {alphabet.map((letter) => (
           <button
             type="button"
-            class:list={["category-tab", index === 0 ? "active" : ""]}
-            id={`tab-${category.id}`}
+            class:list={["alphabet-tab", letter === "A" ? "active" : ""]}
+            id={`tab-${letter}`}
             role="tab"
-            aria-selected={index === 0 ? "true" : "false"}
-            aria-controls={`panel-${category.id}`}
-            data-category={category.id}
-          >{category.label}</button>
+            aria-selected={letter === "A" ? "true" : "false"}
+            aria-controls={`panel-${letter}`}
+            data-letter={letter}
+          >{letter}</button>
         ))}
       </nav>
 
-      <div class="category-panels">
-        {categories.map((category, index) => (
+      <div class="letter-panels">
+        {alphabet.map((letter) => (
           <section
-            id={`panel-${category.id}`}
-            class="category-panel"
+            id={`panel-${letter}`}
+            class="letter-panel"
             role="tabpanel"
-            aria-labelledby={`tab-${category.id}`}
-            hidden={index !== 0}
+            aria-labelledby={`tab-${letter}`}
+            hidden={letter !== "A"}
           >
-            {category.id === "people" && (
+            {letter === "R" && (
               <a class="name-entry" href={`${import.meta.env.BASE_URL}onomastikon/rut/`}>
                 <span class="name-entry-title">Rut</span>
                 <span class="name-entry-meta" lang="he" dir="rtl" data-no-transliterate>רוּת</span>
@@ -63,19 +58,19 @@ const categories = [
 </BaseLayout>
 
 <script>
-  const tabs = document.querySelectorAll<HTMLButtonElement>(".category-tab");
-  const panels = document.querySelectorAll<HTMLElement>(".category-panel");
+  const tabs = document.querySelectorAll<HTMLButtonElement>(".alphabet-tab");
+  const panels = document.querySelectorAll<HTMLElement>(".letter-panel");
 
   tabs.forEach((tab) => {
     tab.addEventListener("click", () => {
-      const category = tab.dataset.category;
+      const letter = tab.dataset.letter;
       tabs.forEach((item) => {
         const active = item === tab;
         item.classList.toggle("active", active);
         item.setAttribute("aria-selected", String(active));
       });
       panels.forEach((panel) => {
-        panel.hidden = panel.id !== `panel-${category}`;
+        panel.hidden = panel.id !== `panel-${letter}`;
       });
     });
   });
@@ -88,13 +83,13 @@ const categories = [
   .eyebrow { display:block; margin-bottom:15px; color:var(--color-primary); font-size:10px; font-weight:700; letter-spacing:.2em; }
   .page-heading h1 { margin:0 0 18px; color:var(--color-text); font:400 clamp(40px,6vw,60px)/1.08 var(--font-main); letter-spacing:-.055em; }
   .lead { max-width:680px; margin:0; color:var(--color-text-muted); font-size:16px; line-height:1.8; }
-  .category-tabs { display:flex; gap:8px; margin:28px auto 30px; padding:0 0 12px; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:thin; scrollbar-color:var(--color-border) transparent; }
-  .category-tab { flex:0 0 auto; padding:11px 20px; border:1px solid transparent; border-radius:4px; color:var(--color-text-muted); background:transparent; font-size:12px; font-weight:600; cursor:pointer; transition:.2s ease; }
-  .category-tab:hover { color:var(--color-primary); }
-  .category-tab.active { border-color:var(--color-primary-soft); color:var(--color-primary); background:var(--color-surface); box-shadow:0 3px 12px rgba(49,39,33,.04); }
-  .category-tab:focus-visible { outline:2px solid var(--color-primary); outline-offset:2px; }
-  .category-panel { min-height:150px; padding:22px 0; border-top:1px solid var(--color-border); }
-  .category-panel[hidden] { display:none; }
+  .alphabet { display:flex; justify-content:center; gap:8px; margin:28px auto 30px; padding:0 0 12px; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:thin; scrollbar-color:var(--color-border) transparent; }
+  .alphabet-tab { flex:0 0 auto; padding:11px 22px; border:1px solid transparent; border-radius:4px; color:var(--color-text-muted); background:transparent; font-size:12px; font-weight:600; cursor:pointer; transition:.2s ease; }
+  .alphabet-tab:hover { color:var(--color-primary); }
+  .alphabet-tab.active { border-color:var(--color-primary-soft); color:var(--color-primary); background:var(--color-surface); box-shadow:0 3px 12px rgba(49,39,33,.04); }
+  .alphabet-tab:focus-visible { outline:2px solid var(--color-primary); outline-offset:2px; }
+  .letter-panel { min-height:150px; padding:22px 0; border-top:1px solid var(--color-border); }
+  .letter-panel[hidden] { display:none; }
   .name-entry { position:relative; display:flex; align-items:center; gap:18px; max-width:100%; padding:15px 48px 15px 18px; border:1px solid var(--color-border); border-radius:5px; color:var(--color-text); background:var(--color-surface); transition:border-color .2s ease,transform .2s ease; }
   .name-entry:hover { border-color:var(--color-primary); transform:translateY(-1px); }
   .name-entry-title { font:500 19px/1.3 var(--font-main); }
@@ -105,8 +100,8 @@ const categories = [
     .onomastikon-container { width:calc(100% - 36px); }
     .page-heading { padding:12px 0 32px; }
     .lead { font-size:14px; }
-    .category-tabs { margin:22px 0 24px; }
-    .category-tab { padding:10px 17px; font-size:11px; }
-    .category-panel { min-height:130px; padding:18px 0; }
+    .alphabet { justify-content:flex-start; margin:22px 0 24px; }
+    .alphabet-tab { padding:10px 17px; font-size:11px; }
+    .letter-panel { min-height:130px; padding:18px 0; }
   }
 </style>
