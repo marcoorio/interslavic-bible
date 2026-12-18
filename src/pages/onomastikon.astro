@@ -20,22 +20,62 @@ const alphabet = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M
         </p>
       </header>
 
-      <nav class="alphabet" aria-label="Содержание по алфавиту">
+      <nav class="alphabet" aria-label="Содержание по алфавиту" role="tablist">
         {alphabet.map((letter) => (
-          <a href={`#letter-${letter}`} aria-label={`Буква ${letter}`}>{letter}</a>
+          <button
+            type="button"
+            class:list={["alphabet-tab", letter === "A" ? "active" : ""]}
+            id={`tab-${letter}`}
+            role="tab"
+            aria-selected={letter === "A" ? "true" : "false"}
+            aria-controls={`panel-${letter}`}
+            data-letter={letter}
+          >{letter}</button>
         ))}
       </nav>
 
-      <div class="letter-sections">
+      <div class="letter-panels">
         {alphabet.map((letter) => (
-          <section id={`letter-${letter}`} class="letter-section" aria-label={`Буква ${letter}`}>
+          <section
+            id={`panel-${letter}`}
+            class="letter-panel"
+            role="tabpanel"
+            aria-labelledby={`tab-${letter}`}
+            hidden={letter !== "A"}
+          >
             <h2>{letter}</h2>
+            {letter === "R" && (
+              <a class="name-entry" href={`${import.meta.env.BASE_URL}onomastikon/rut/`}>
+                <span class="name-entry-title">Rut</span>
+                <span class="name-entry-meta">Žensko ime · Moavica, žena Mahlona</span>
+                <span class="name-entry-arrow" aria-hidden="true">→</span>
+              </a>
+            )}
           </section>
         ))}
       </div>
     </div>
   </main>
 </BaseLayout>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>(".alphabet-tab");
+  const panels = document.querySelectorAll<HTMLElement>(".letter-panel");
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const letter = tab.dataset.letter;
+      tabs.forEach((item) => {
+        const active = item === tab;
+        item.classList.toggle("active", active);
+        item.setAttribute("aria-selected", String(active));
+      });
+      panels.forEach((panel) => {
+        panel.hidden = panel.id !== `panel-${letter}`;
+      });
+    });
+  });
+</script>
 
 <style>
   .onomastikon-page { min-height:70vh; padding:64px 0 100px; background:var(--color-background); }
@@ -45,17 +85,22 @@ const alphabet = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M
   .page-heading h1 { margin:0 0 18px; color:var(--color-text); font:400 clamp(40px,6vw,60px)/1.08 var(--font-main); letter-spacing:-.055em; }
   .lead { max-width:680px; margin:0; color:var(--color-text-muted); font-size:16px; line-height:1.8; }
   .alphabet { display:flex; gap:5px; margin:28px 0 30px; padding:0 0 12px; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:thin; scrollbar-color:var(--color-border) transparent; }
-  .alphabet a { flex:0 0 36px; display:grid; place-items:center; min-height:36px; border:1px solid var(--color-border); border-radius:4px; color:var(--color-text-muted); background:var(--color-surface); font:500 14px/1 var(--font-main); transition:color .2s ease,border-color .2s ease,background .2s ease; }
-  .alphabet a:hover,.alphabet a:focus-visible { border-color:var(--color-primary); color:var(--color-primary); background:var(--color-primary-soft); outline:none; }
-  .letter-sections { border-top:1px solid var(--color-border); }
-  .letter-section { min-height:88px; padding:20px 0; border-bottom:1px solid var(--color-border); scroll-margin-top:110px; }
-  .letter-section h2 { margin:0; color:var(--color-primary); font:400 28px/1.2 var(--font-main); }
+  .alphabet-tab { flex:0 0 36px; display:grid; place-items:center; min-height:36px; padding:0; border:1px solid var(--color-border); border-radius:4px; color:var(--color-text-muted); background:var(--color-surface); font:500 14px/1 var(--font-main); cursor:pointer; transition:color .2s ease,border-color .2s ease,background .2s ease; }
+  .alphabet-tab:hover,.alphabet-tab:focus-visible,.alphabet-tab.active { border-color:var(--color-primary); color:var(--color-primary); background:var(--color-primary-soft); outline:none; }
+  .letter-panel { min-height:150px; padding:22px 0; border-top:1px solid var(--color-border); }
+  .letter-panel[hidden] { display:none; }
+  .letter-panel h2 { margin:0 0 18px; color:var(--color-primary); font:400 28px/1.2 var(--font-main); }
+  .name-entry { position:relative; display:flex; flex-direction:column; gap:5px; max-width:100%; padding:16px 48px 16px 18px; border:1px solid var(--color-border); border-radius:5px; color:var(--color-text); background:var(--color-surface); transition:border-color .2s ease,transform .2s ease; }
+  .name-entry:hover { border-color:var(--color-primary); transform:translateY(-1px); }
+  .name-entry-title { font:500 19px/1.3 var(--font-main); }
+  .name-entry-meta { color:var(--color-text-muted); font-size:12px; line-height:1.6; }
+  .name-entry-arrow { position:absolute; top:50%; right:18px; color:var(--color-primary); transform:translateY(-50%); }
   @media(max-width:600px) {
     .onomastikon-page { padding:36px 0 70px; }
     .onomastikon-container { width:calc(100% - 36px); }
     .page-heading { padding:12px 0 32px; }
     .lead { font-size:14px; }
     .alphabet { margin:22px 0 24px; }
-    .letter-section { min-height:72px; padding:17px 0; }
+    .letter-panel { min-height:130px; padding:18px 0; }
   }
 </style>
