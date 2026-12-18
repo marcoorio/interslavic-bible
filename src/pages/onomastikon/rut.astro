@@ -1,0 +1,91 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Rut — Onomastikon"
+  description="Biblijsko ime Rut: medžuslovjanska forma, originalno pisanje, transkripcija i značenje."
+>
+  <article class="name-page">
+    <div class="name-container">
+      <a class="back-link" href={`${import.meta.env.BASE_URL}onomastikon/`}>← Onomastikon</a>
+
+      <header class="page-heading">
+        <span class="eyebrow">ŽENSKO IME</span>
+        <h1>Rut</h1>
+        <p class="name-subtitle">Moavica · žena Mahlona</p>
+      </header>
+
+      <section class="article-section" aria-labelledby="biography-heading">
+        <h2 id="biography-heading">Opis</h2>
+        <p class="description">
+          Moavica, ktora omužila se s Mahlonom po smrti jegovogo otca Elimeleha. V toj čas Mahlon, jego mati Noemi i brat Kiljon sut žili v zemji Moav. V jedin čas iz-za glada tuta rodina nevoljno je odšla rodny grad Betlehem, ktory v Judeji. Moavica Orpa je byla ženoju Kiljona, děverem Ruty. Po někaky čas oba brata sut umrěli i ostavili poslě sebe dvoh bezdětnyh vdov. Kogda Noemi je uznala, že Jehova ponovno stal je blagosklonnym k Izraelu, ona s dvoma svojimi snahami odpravila se nazadno do Judeje.
+        </p>
+        <p class="references">
+          (<a href={`${import.meta.env.BASE_URL}bible/ruth/1/#verse-1`}>Rt 1:1—7</a>;
+          <a href={`${import.meta.env.BASE_URL}bible/ruth/4/#verse-9`}>4:9</a>,
+          <a href={`${import.meta.env.BASE_URL}bible/ruth/4/#verse-10`}>10</a>)
+        </p>
+      </section>
+
+      <section class="article-section" aria-labelledby="forms-heading">
+        <h2 id="forms-heading">Ime i jego formy</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Jezik / izvor</th><th>Forma</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Medžuslovjansky</td><td><strong>Rut</strong></td></tr>
+              <tr><td>Rusky</td><td data-no-transliterate>Руфь</td></tr>
+              <tr><td>Ukrajinsky</td><td data-no-transliterate>Рут</td></tr>
+              <tr><td>Bělorusky</td><td data-no-transliterate>Рут</td></tr>
+              <tr><td>Poljsky</td><td data-no-transliterate>Rut</td></tr>
+              <tr><td>Češsky</td><td data-no-transliterate>Rút</td></tr>
+              <tr><td>Slovačsky</td><td data-no-transliterate>Rút</td></tr>
+              <tr><td>Slovinsky</td><td data-no-transliterate>Ruta</td></tr>
+              <tr><td>Hrvatsky</td><td data-no-transliterate>Ruta</td></tr>
+              <tr><td>Serbsky</td><td data-no-transliterate>Рута / Ruta</td></tr>
+              <tr><td>Makedonsky</td><td data-no-transliterate>Рут</td></tr>
+              <tr><td>Bolgar sky</td><td data-no-transliterate>Рут</td></tr>
+              <tr><td>Hebrejsky original</td><td class="hebrew" lang="he" dir="rtl">רוּת</td></tr>
+              <tr><td>Transkripcija</td><td data-no-transliterate>Rut [ʁuːt]</td></tr>
+              <tr><td>Značenje</td><td>Točno značenje ne jest ustanovjeno. Često se povezujе s hebrejskim rĕʿut — «prijateljstvo», «prijateljica», ale etimologija ostaje sporna.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .name-page { min-height:70vh; padding:64px 0 100px; background:var(--color-background); }
+  .name-container { width:min(calc(100% - 56px), 860px); margin:0 auto; }
+  .back-link { display:inline-block; margin-bottom:28px; color:var(--color-text-muted); font-size:12px; transition:color .2s ease; }
+  .back-link:hover { color:var(--color-primary); }
+  .page-heading { padding:8px 0 38px; border-bottom:1px solid var(--color-border); }
+  .eyebrow { display:block; margin-bottom:14px; color:var(--color-primary); font-size:10px; font-weight:700; letter-spacing:.2em; }
+  .page-heading h1 { margin:0 0 10px; color:var(--color-text); font:400 clamp(42px,6vw,62px)/1.08 var(--font-main); letter-spacing:-.055em; }
+  .name-subtitle { margin:0; color:var(--color-text-muted); font-size:14px; }
+  .article-section { padding-top:42px; }
+  .article-section h2 { margin:0 0 20px; color:var(--color-text); font:400 clamp(26px,4vw,34px)/1.2 var(--font-main); letter-spacing:-.035em; }
+  .description { margin:0 0 14px; color:var(--color-text); font-size:15px; line-height:1.95; }
+  .references { margin:0; color:var(--color-text-muted); font-size:13px; }
+  .references a { color:var(--color-primary); text-decoration:underline; text-underline-offset:3px; }
+  .table-wrap { width:100%; overflow-x:auto; border:1px solid var(--color-border); border-radius:5px; background:var(--color-surface); }
+  table { width:100%; border-collapse:collapse; text-align:left; font-size:13px; line-height:1.7; }
+  th,td { padding:12px 16px; border-bottom:1px solid var(--color-border); vertical-align:top; }
+  th { color:var(--color-text-muted); background:var(--color-surface-muted); font-size:10px; font-weight:700; letter-spacing:.06em; }
+  td:first-child { width:36%; color:var(--color-text-muted); }
+  tbody tr:last-child td { border-bottom:0; }
+  .hebrew { font-family:serif; font-size:21px; }
+  @media(max-width:600px) {
+    .name-page { padding:36px 0 70px; }
+    .name-container { width:calc(100% - 36px); }
+    .page-heading { padding-bottom:30px; }
+    .article-section { padding-top:32px; }
+    .description { font-size:14px; }
+    th,td { padding:10px 12px; }
+  }
+</style>
