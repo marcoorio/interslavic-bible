@@ -84,9 +84,11 @@ const alphabet = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M
   .eyebrow { display:block; margin-bottom:15px; color:var(--color-primary); font-size:10px; font-weight:700; letter-spacing:.2em; }
   .page-heading h1 { margin:0 0 18px; color:var(--color-text); font:400 clamp(40px,6vw,60px)/1.08 var(--font-main); letter-spacing:-.055em; }
   .lead { max-width:680px; margin:0; color:var(--color-text-muted); font-size:16px; line-height:1.8; }
-  .alphabet { display:flex; gap:5px; margin:28px 0 30px; padding:0 0 12px; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:thin; scrollbar-color:var(--color-border) transparent; }
-  .alphabet-tab { flex:0 0 36px; display:grid; place-items:center; min-height:36px; padding:0; border:1px solid var(--color-border); border-radius:4px; color:var(--color-text-muted); background:var(--color-surface); font:500 14px/1 var(--font-main); cursor:pointer; transition:color .2s ease,border-color .2s ease,background .2s ease; }
-  .alphabet-tab:hover,.alphabet-tab:focus-visible,.alphabet-tab.active { border-color:var(--color-primary); color:var(--color-primary); background:var(--color-primary-soft); outline:none; }
+  .alphabet { display:flex; justify-content:center; gap:8px; margin:28px auto 30px; padding:0 0 12px; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:thin; scrollbar-color:var(--color-border) transparent; }
+  .alphabet-tab { flex:0 0 auto; padding:11px 22px; border:1px solid transparent; border-radius:4px; color:var(--color-text-muted); background:transparent; font-size:12px; font-weight:600; cursor:pointer; transition:.2s ease; }
+  .alphabet-tab:hover { color:var(--color-primary); }
+  .alphabet-tab.active { border-color:var(--color-primary-soft); color:var(--color-primary); background:var(--color-surface); box-shadow:0 3px 12px rgba(49,39,33,.04); }
+  .alphabet-tab:focus-visible { outline:2px solid var(--color-primary); outline-offset:2px; }
   .letter-panel { min-height:150px; padding:22px 0; border-top:1px solid var(--color-border); }
   .letter-panel[hidden] { display:none; }
   .letter-panel h2 { margin:0 0 18px; color:var(--color-primary); font:400 28px/1.2 var(--font-main); }
@@ -100,7 +102,8 @@ const alphabet = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M
     .onomastikon-container { width:calc(100% - 36px); }
     .page-heading { padding:12px 0 32px; }
     .lead { font-size:14px; }
-    .alphabet { margin:22px 0 24px; }
+    .alphabet { justify-content:flex-start; margin:22px 0 24px; }
+    .alphabet-tab { padding:10px 17px; font-size:11px; }
     .letter-panel { min-height:130px; padding:18px 0; }
   }
 </style>
