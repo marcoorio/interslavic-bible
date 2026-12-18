@@ -1,0 +1,61 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const alphabet = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "R", "S", "Š", "T", "U", "V", "Z"];
+---
+
+<BaseLayout
+  title="Onomastikon — Svečeno Pismo"
+  description="Oznamny spisok biblijskyh imen i nazv na medžuslovjanskom jezyku."
+>
+  <main class="onomastikon-page">
+    <div class="onomastikon-container">
+      <a class="home-link" href={import.meta.env.BASE_URL}>Na glavnu</a>
+
+      <header class="page-heading">
+        <span class="eyebrow">SPRAVOČNIK</span>
+        <h1>Onomastikon</h1>
+        <p class="lead">
+          Ономастикон — справочник библейских имён и названий. Здесь будут собраны их межславянские формы, написание в оригинале, происхождение и значения.
+        </p>
+      </header>
+
+      <nav class="alphabet" aria-label="Содержание по алфавиту">
+        {alphabet.map((letter) => (
+          <a href={`#letter-${letter}`} aria-label={`Буква ${letter}`}>{letter}</a>
+        ))}
+      </nav>
+
+      <div class="letter-sections">
+        {alphabet.map((letter) => (
+          <section id={`letter-${letter}`} class="letter-section" aria-label={`Буква ${letter}`}>
+            <h2>{letter}</h2>
+          </section>
+        ))}
+      </div>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .onomastikon-page { min-height:70vh; padding:64px 0 100px; background:var(--color-background); }
+  .onomastikon-container { width:min(calc(100% - 56px), 860px); margin:0 auto; }
+  .page-heading { padding:20px 0 40px; border-bottom:1px solid var(--color-border); }
+  .eyebrow { display:block; margin-bottom:15px; color:var(--color-primary); font-size:10px; font-weight:700; letter-spacing:.2em; }
+  .page-heading h1 { margin:0 0 18px; color:var(--color-text); font:400 clamp(40px,6vw,60px)/1.08 var(--font-main); letter-spacing:-.055em; }
+  .lead { max-width:680px; margin:0; color:var(--color-text-muted); font-size:16px; line-height:1.8; }
+  .alphabet { display:flex; gap:5px; margin:28px 0 30px; padding:0 0 12px; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:thin; scrollbar-color:var(--color-border) transparent; }
+  .alphabet a { flex:0 0 36px; display:grid; place-items:center; min-height:36px; border:1px solid var(--color-border); border-radius:4px; color:var(--color-text-muted); background:var(--color-surface); font:500 14px/1 var(--font-main); transition:color .2s ease,border-color .2s ease,background .2s ease; }
+  .alphabet a:hover,.alphabet a:focus-visible { border-color:var(--color-primary); color:var(--color-primary); background:var(--color-primary-soft); outline:none; }
+  .letter-sections { border-top:1px solid var(--color-border); }
+  .letter-section { min-height:88px; padding:20px 0; border-bottom:1px solid var(--color-border); scroll-margin-top:110px; }
+  .letter-section h2 { margin:0; color:var(--color-primary); font:400 28px/1.2 var(--font-main); }
+  @media(max-width:600px) {
+    .onomastikon-page { padding:36px 0 70px; }
+    .onomastikon-container { width:calc(100% - 36px); }
+    .page-heading { padding:12px 0 32px; }
+    .lead { font-size:14px; }
+    .alphabet { margin:22px 0 24px; }
+    .letter-section { min-height:72px; padding:17px 0; }
+  }
+</style>
