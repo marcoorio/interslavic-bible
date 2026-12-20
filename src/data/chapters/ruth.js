@@ -1,8 +1,8 @@
 /** @type {Record<number, string>} */
 export const ruth = {
   1: `
-1 V dnje, kogda pravosudje sut provodili sudji, v krajine je počel se glad. Jedin člověk je ušedl so svojeju ženoju i dvoma synami iz Bejt-Lehema, ktory v Judeji, i poselil se v Moavu.
-2 Ime tutogo člověka je bylo Elimeleh, ime jegovoj ženy — Naomi, a synov — Mahlon i Kiljon. Tuti ljudi sut byli efrataně iz Bejt-Lehema, ktory v Judeje. Oni sut prišli do Moava i poselili se tam.
+1 V dnje, kogda pravosudje sut provodili sudji, v krajine je počel se glad. Jedin člověk je ušedl so svojeju ženoju i dvoma synami iz Betlehema, ktory v Judeji, i poselil se v Moavu.
+2 Ime tutogo člověka je bylo Elimeleh, ime jegovoj ženy — Naomi, a synov — Mahlon i Kiljon. Tuti ljudi sut byli efrataně iz Betlehema, ktory v Judeje. Oni sut prišli do Moava i poselili se tam.
 3 Poslě někakogo časa Elimeleh, muž Naomi, umrěl, i ona je ostala se s dvoma synami.
 4 Pozdněje oni sut ženili na moavicah: ime jednoj je bylo Orpa, a drugoj — Rut. Oni sut prožili tam okolo 10 lět.
 5 Potom Mahlon i Kiljon tož sut umrěli, i Naomi je ostala se bez dětij i bez muža.
@@ -19,16 +19,16 @@ export const ruth = {
 16 Ale Rut je odpověděla: «Ne prosi, da byh ja ostavila tebe i vratila se nazadno. Dokud ty budeš pojdti, tam budu pojdti i ja, i kde ty budeš žiti, tam i ja budu žiti. Tvoj narod bude mojim narodom, i tvoj Bog — mojim Bogom.
 17 Kde budeš umrěti ty, tam budu umrěti i ja, i tam mene budut pogrebti. Nehaj Jehova bude mene težko nakazati, ako li něčto kromě smrti bude razlučiti mene s toboju».
 18 Kogda Naomi je uviděla, že Rut silno hče idti s njeju, to prěstala ju odgovarjati.
-19 One sut prodolžili put zajedno i prišli do Bejt-Lehema. Kogda one sut vošli v Bejt-Lehem, ves grad je prišel v nespokojstvo. Ženy sut zapytyvali: «Či to Naomi?»
+19 One sut prodolžili put zajedno i prišli do Betlehema. Kogda one sut vošli v Betlehem, ves grad je prišel v nespokojstvo. Ženy sut zapytyvali: «Či to Naomi?»
 20 A ona je govorila: «Ne zovite mene Naomi. Zovite mene Maroju, tomu že Vsemoguči je sodějal moj život velmi gorkym.
 21 Kogda ja jesm uhodila, u mene bylo vsečto, ale Jehova je sodějal tak, že ja jesm vratila se s pustymi rukami. Začto zvati mene Naomi, ako li Jehova je stanul protiv mene i Vsemoguči je navedl na mene bědu?»
-22 Tak Naomi vratila se iz Moava zajedno so svojeju snahoju, maoviceju Rutju. One sut prišli do Bejt-Lehema v početku žetvy ječmenja.
+22 Tak Naomi vratila se iz Moava zajedno so svojeju snahoju, maoviceju Rutju. One sut prišli do Betlehema v početku žetvy ječmenja.
 `,
   2: `
 1 U Naomi je byl srodnik iz rodiny Elimeleha, jejinogo muža. Jego imenovali Boaz, i on je byl velmi bogaty.
 2 Moavica Rut je skazala do Naomi: «Dozvoli mně, prošu, pojdti na polje i sbirati tam klasy za tymi, kto bude gleděti na mene blagoprijatno». I Naomi je skazala jej: «Idi, moja dočo».
 3 Rut je pošla i stala sbirati klasy za kosarami. Ona slučajno je okazala se na udělu polja Boaza, ktory je byl iz rodiny Elimeleha.
-4 A Boaz točno v toj čas je vratil se iz Bejt-Lehema. On je privital kosarev: «Nehaj Jehova bude s vami!» Oni sut odpověděli: «Nehaj Jehova bude blagosloviti tebe!»
+4 A Boaz točno v toj čas je vratil se iz Betlehema. On je privital kosarev: «Nehaj Jehova bude s vami!» Oni sut odpověděli: «Nehaj Jehova bude blagosloviti tebe!»
 5 Poslě Boaz zapytal u načelnika kosarev: «Čija je tuta mlada žena?»
 6 Toj je odpověděl: «Ona jest moaviceju, ktora zajedno s Naomi je prišla iz Moava.
 7 Ona je poprosila: „Dozvoli mně podbirati za kosarami vsrěd požetyh klasov“. Ona s ranjejšego jutra na nogah i jedino tutčas je prišla pod těnjek».
@@ -80,7 +80,7 @@ export const ruth = {
 8 Zatom, kogda srodnik skazal Boazu: «Odkupaj ty», on sjel sandalu.
 9 Boaz je skazal starějšim grada: «Vy dnes svědki, že ja kupovaju u Naomi vsu svojnost Eimeleha i vsu svojnost Kiljona i Mahlona.
 10 Tož ja beru sobě za ženu maovicu Rut, vdovu Mahlona, da by shraniti ime umrlogo v jegovom naslědstvě i da by jegovo ime ne je propalo srěd bratov i vsrěd žiteljev jegovogo grada. Dnes vy tomu svědki».
-11 Vsi ljudi u gradskyh vrat i starějši grada je odpověděli: «Da, jesmo svědki! Nehaj Jehova bude sdělati ženu, vhodeču v tvoj dom, kako Rahel i Leu, od ktoryh je vozniknul veliky rod Israelja. Nehaj u tebe bude dostatok v Efratě i dobro ime v Bejt-Lehemu.
+11 Vsi ljudi u gradskyh vrat i starějši grada je odpověděli: «Da, jesmo svědki! Nehaj Jehova bude sdělati ženu, vhodeču v tvoj dom, kako Rahel i Leu, od ktoryh je vozniknul veliky rod Israelja. Nehaj u tebe bude dostatok v Efratě i dobro ime v Betlehemu.
 12 Nehaj prěz potomkov, ktoryh Jehova bude dati tobě od tutoj mladoj ženy, tvoj dom bude stati kako dom Pereca, ktorogo Tamar je rodila dlja Judy».
 13 Boaz je vzel Rut i ona je stala jegovoj ženoju. Potom Jehova je blagoslovil ju, ona je stala brěmenna i narodila syna.
 14 Ženy sut govorili Naomi: «Hvala Jehově, ktory je ne ostavil tebe dnes bez odkupnika! Nehaj v Israelju budut slaviti jegovo ime!
