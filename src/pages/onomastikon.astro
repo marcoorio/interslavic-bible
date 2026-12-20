@@ -43,6 +43,13 @@ const alphabet = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M
             aria-labelledby={`tab-${letter}`}
             hidden={letter !== "A"}
           >
+            {letter === "N" && (
+              <a class="name-entry" href={`${import.meta.env.BASE_URL}onomastikon/noemi/`}>
+                <span class="name-entry-title">Noemi</span>
+                <span class="name-entry-meta" lang="he" dir="rtl" data-no-transliterate>נָעֳמִי</span>
+                <span class="name-entry-arrow" aria-hidden="true">→</span>
+              </a>
+            )}
             {letter === "R" && (
               <a class="name-entry" href={`${import.meta.env.BASE_URL}onomastikon/rut/`}>
                 <span class="name-entry-title">Rut</span>
